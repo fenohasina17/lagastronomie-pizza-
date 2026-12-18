@@ -79,6 +79,7 @@ window.GASTRO = {
     ["Mahajanga", "Bord de mer"], ["Mahajanga", "Cathédrale"], ["Mahajanga", "Tsaramandroso"],
     ["Nosy Be", "Hell-Ville"], ["Nosy Be", "Hell-Ville Centre (parking Dar es Salam)"],
     ["Antsiranana", "Diégo"], ["Fianarantsoa", "Fianarantsoa"], ["Toliara", "Tuléar"],
-    ["Antsirabe", "Impérial"], ["Antsirabe", "Cathédrale"]
+    ["Antsirabe", "Impérial"], ["Antsirabe", "Cathédrale"], ["Antsirabe", "Ambohimena"],
+    ["Morondava", "Morondava"], ["Ihosy", "Ihosy"]
   ]
 };
