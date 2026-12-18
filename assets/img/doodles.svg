@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="pizza" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 15 Q32 4 56 15 L33 60 Q31 62 30 59 Z"/><path d="M10.5 20.5 Q32 11 53.5 20.5"/>
+    <circle cx="25" cy="25" r="4"/><circle cx="38" cy="29" r="4.2"/><circle cx="31" cy="41" r="3.6"/>
+    <path d="M44 23 l2 1 M21 34 l2 -1 M36 48 l1 2"/><path d="M45 37 q2 6 -1 9"/></symbol>
+<symbol id="burger" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 30 Q9 11 32 11 Q55 11 55 30 Z"/><path d="M21 19 l2 -1 M31 16 l2 0 M41 19 l2 1 M26 24 l2 -1 M37 24 l2 0"/>
+    <path d="M7 35 q4 5 8 0 t8 0 t8 0 t8 0 t8 0 t8 0"/><rect x="8" y="39" width="48" height="8" rx="4"/>
+    <path d="M10 51 h44 q0 8 -8 8 h-28 q-8 0 -8 -8 z"/></symbol>
+<symbol id="fries" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 29 L20 8 M28 29 L27.5 5 M33.5 29 L35 7 M39 29 L43 10 M45 30 L50 15"/>
+    <path d="M15 29 L21 59 H43 L49 29 Z"/><path d="M25 42 q7 6 14 0"/><circle cx="27" cy="36" r="1"/><circle cx="37" cy="36" r="1"/></symbol>
+<symbol id="tomato" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="37" r="19"/><path d="M32 19 v-9 M32 19 l-8 -5 M32 19 l8 -5 M32 19 l-10 2 M32 19 l10 2"/>
+    <path d="M21 31 q2 -6 8 -7"/></symbol>
+<symbol id="mushroom" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 33 Q8 11 32 11 Q56 11 56 33 Z"/><path d="M23 33 v13 q0 10 9 10 q9 0 9 -10 v-13"/>
+    <circle cx="22" cy="23" r="3"/><circle cx="36" cy="18" r="2.5"/><circle cx="44" cy="27" r="3"/></symbol>
+<symbol id="chili" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 52 Q17 31 38 21 Q51 15 54 23 Q56 31 44 35 Q27 43 12 52 Z"/><path d="M50 18 q1 -9 9 -11"/>
+    <path d="M24 39 q8 -5 16 -9"/></symbol>
+<symbol id="basil" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 55 Q11 21 53 9 Q51 47 10 55 Z"/><path d="M10 55 Q30 35 53 9"/>
+    <path d="M22 41 l-3 -9 M30 33 l-2 -10 M38 25 l-1 -9 M27 45 l9 1 M36 37 l9 0"/></symbol>
+<symbol id="olive" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="32" rx="15" ry="12"/><ellipse cx="32" cy="32" rx="5" ry="4"/></symbol>
+<symbol id="icecream" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 33 L32 61 L44 33"/><path d="M24 40 l12 9 M27 47 l7 5 M40 40 l-12 9"/>
+    <path d="M17 33 q-3 -8 4 -12 q1 -12 11 -12 q10 0 11 12 q7 4 4 12 z"/><path d="M27 33 v5 q0 3 2 0 M38 33 v7 q0 3 2 0"/></symbol>
+<symbol id="cup" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21 h30 l-4 37 h-22 z"/><path d="M14 21 h36 v-5 h-36 z"/><path d="M36 16 l5 -12 h7"/>
+    <path d="M22 33 h20 M23 45 h18"/></symbol>
+<symbol id="sparkle" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6 Q35 29 58 32 Q35 35 32 58 Q29 35 6 32 Q29 29 32 6 Z"/></symbol>
+<symbol id="star" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 7 l7 16 17 2 -13 11 4 17 -15 -9 -15 9 4 -17 -13 -11 17 -2 z"/></symbol>
+<symbol id="squiggle" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 34 q6 -12 13 0 t13 0 t13 0 t13 0"/></symbol>
+<symbol id="heart" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 54 Q8 38 10 22 Q13 10 25 13 Q30 15 32 21 Q34 15 39 13 Q51 10 54 22 Q56 38 32 54 Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 52 Q19 17 51 16"/><path d="M42 8 L52 16 L42 25"/></symbol>
+<symbol id="swirl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 32 m-2 0 a2 2 0 1 1 4 0 a6 6 0 1 1 -12 0 a10 10 0 1 1 20 0 a14 14 0 1 1 -28 0"/></symbol>
+</svg>

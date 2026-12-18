@@ -1,1498 +1,455 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>La Gartonomie Pizza</title>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Gastronomie Pizza – Bon appétit ! | Pizzas, burgers & tacos à Madagascar</title>
+  <meta name="description" content="La Gastronomie Pizza, la chaîne de restauration rapide née à Antanimena en 2001. Pizzas, burgers, tacos, glaces et jus naturels dans une trentaine de restaurants à Madagascar. Sur place, livraison, à emporter et drive.">
+  <meta name="theme-color" content="#E61B21">
+  <meta property="og:title" content="La Gastronomie Pizza – Bon appétit !">
+  <meta property="og:description" content="Pizzas, burgers, tacos, glaces et jus naturels depuis 2001, dans une trentaine de restaurants à Madagascar.">
+  <meta property="og:image" content="assets/img/girl-pizza-boxes.webp">
+  <link rel="icon" href="assets/img/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/girl-pizza-boxes.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
 
-    <link
-      href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css?family=Josefin+Sans"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css?family=Nothing+You+Could+Do"
-      rel="stylesheet"
-    />
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand" aria-label="La Gastronomie Pizza – accueil">
+        <img src="assets/img/logo.webp" alt="La Gastronomie Pizza – Bon appétit !" width="150" height="93">
+      </a>
+      <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav" class="nav">
+        <a href="#produits">Nos produits</a>
+        <a href="#menu">Menu</a>
+        <a href="#histoire">Notre histoire</a>
+        <a href="#restos">Restaurants</a>
+        <a href="#franchise">Franchise</a>
+        <a href="tel:+261320735026" class="btn btn-yellow nav-cta">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg>
+          Commander
+        </a>
+      </nav>
+    </div>
+  </header>
 
-    <link rel="stylesheet" href="css/open-iconic-bootstrap.min.css" />
-    <link rel="stylesheet" href="css/animate.css" />
-
-    <link rel="stylesheet" href="css/owl.carousel.min.css" />
-    <link rel="stylesheet" href="css/owl.theme.default.min.css" />
-    <link rel="stylesheet" href="css/magnific-popup.css" />
-
-    <link rel="stylesheet" href="css/aos.css" />
-
-    <link rel="stylesheet" href="css/ionicons.min.css" />
-
-    <link rel="stylesheet" href="css/bootstrap-datepicker.css" />
-    <link rel="stylesheet" href="css/jquery.timepicker.css" />
-
-    <link rel="stylesheet" href="css/flaticon.css" />
-    <link rel="stylesheet" href="css/icomoon.css" />
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
-  <body>
-    <nav
-      class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light"
-      id="ftco-navbar"
-    >
-      <div class="container" >
-        <a class="navbar-brand" href="index.html"
-          ><img
-            src="./images/gastrologo.png"
-            style="width: 100px; height: 60px"
-            alt=""
-        /></a>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-toggle="collapse"
-          data-target="#ftco-nav"
-          aria-controls="ftco-nav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="oi oi-menu"></span> Menu
-        </button>
-        <div class="collapse navbar-collapse" id="ftco-nav">
-          <ul class="navbar-nav ml-auto">
-            <li class="nav-item active">
-              <a href="index.html" class="nav-link">Accueil</a>
-            </li>
-            <li class="nav-item">
-              <a href="about.html" class="nav-link">A propos</a>
-            </li>
-            <li class="nav-item">
-              <a href="menu.html" class="nav-link">Menu</a>
-            </li>
-            <li class="nav-item">
-              <a href="services.html" class="nav-link">Point de vente</a>
-            </li>
-            <li class="nav-item">
-              <a href="blog.html" class="nav-link">Franchise</a>
-            </li>
-
-            <li class="nav-item">
-              <a href="contact.html" class="nav-link">Contact</a>
-            </li>
+  <main id="contenu">
+    <!-- ============ HERO ============ -->
+    <section class="hero" data-parallax-root>
+      <div class="hero-clip" aria-hidden="true"><div class="hero-rays"></div></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker"><span class="dot"></span> Depuis 2001 · Né à Antanimena</p>
+          <h1 class="display" aria-label="La pizza qui régale Madagascar">
+            <span data-split>La pizza qui</span>
+            <span class="hl-yellow" data-split>régale
+              <svg class="scribble" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 C60 6 120 26 170 12 S260 8 296 16"/></svg>
+            </span>
+            <span data-split>Madagascar</span>
+          </h1>
+          <p class="lead">Pizzas généreuses, burgers, tacos et plats maison, dans une trentaine de restaurants de la Grande Île. Sur place, en livraison, à emporter ou au drive.</p>
+          <div class="hero-ctas">
+            <a href="#menu" class="btn btn-yellow btn-lg">Voir le menu</a>
+            <a href="#restos" class="btn btn-white btn-lg">Trouver un resto</a>
+          </div>
+          <ul class="hero-proof">
+            <li><strong>~30</strong> restaurants</li>
+            <li><strong>8</strong> villes</li>
+            <li><strong>7j/7</strong> 10h – 21h</li>
           </ul>
         </div>
-      </div>
-    </nav>
-    <!-- END nav -->
 
-    <section
-      class="home-slider owl-carousel img"
-      
-    >
-      <div class="slider-item" style="background-image: url(images/p1.jpeg)">
-        <div class="overlay"></div>
-        <div class="container">
-          <div
-            class="row slider-text justify-content-center align-items-center"
-            data-scrollax-parent="true"
-          >
-            <div class="col-md-7 col-sm-12 text-center ftco-animate">
-              <span class="subheading">Bienvenue</span>
-              <h1 class="mb-4">LA GASTRONOMIE PIZZA</h1>
-              <p class="mb-4 mb-md-5">
-                Que vous soyez un amoureux des recettes généreuses ou que vous cherchiez à découvrir de nouvelles inspirations, vous êtes au bon endroit
-              </p>
-              <p>
-                <a
-                  href="#"
-                  class="btn btn-white btn-outline-white p-3 px-xl-4 py-xl-3"
-                  >Voir Menu</a
-                >
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="slider-item"  style="background-image: url(images/p2.jpeg)">
-        <div class="overlay"></div>
-        <div class="container">
-          <div
-            class="row slider-text align-items-center"
-            data-scrollax-parent="true"
-          >
-            <div class="col-md-6 col-sm-12 ftco-animate">
-              <span class="subheading">Bienvenue</span>
-              <h1 class="mb-4">LA GASTRONOMIE PIZZA </h1>
-              <p class="mb-4 mb-md-5">
-                Préparez-vous à découvrir un monde de saveurs audacieuses et de plats réconfortants.
-              </p>
-              <p>
-                <a
-                  href="#"
-                  class="btn btn-white btn-outline-white p-3 px-xl-4 py-xl-3"
-                  >Voir Menu</a
-                >
-              </p>
-            </div>
-            <!-- <div class="col-md-6 ftco-animate">
-              <img src="images/bg_1.png" class="img-fluid" alt="" />
-            </div> -->
-          </div>
+        <div class="hero-visual">
+          <div class="sunburst" aria-hidden="true"></div>
+          <div class="hero-plate" aria-hidden="true"></div>
+          <img class="hero-girl" src="assets/img/girl-pizza-boxes.webp" alt="Cliente souriante avec une pile de boîtes La Gastronomie Pizza" width="1100" height="1482" fetchpriority="high">
+
+          <!-- ingrédients qui flottent (profondeur = data-depth) -->
+          <img class="float-food f-burger" data-depth="0.6" src="assets/img/burger.webp" alt="" width="600" height="600" aria-hidden="true">
+          <img class="float-food f-fries" data-depth="0.9" src="assets/img/fries.webp" alt="" width="500" height="857" aria-hidden="true">
+          <span class="sticker-doodle d1" data-depth="1.2" aria-hidden="true"><svg><use href="assets/img/doodles.svg#tomato"/></svg></span>
+          <span class="sticker-doodle d2" data-depth="0.4" aria-hidden="true"><svg><use href="assets/img/doodles.svg#basil"/></svg></span>
+          <span class="sticker-doodle d3" data-depth="1.5" aria-hidden="true"><svg><use href="assets/img/doodles.svg#chili"/></svg></span>
+          <span class="sticker-doodle d4" data-depth="0.8" aria-hidden="true"><svg><use href="assets/img/doodles.svg#mushroom"/></svg></span>
+          <svg class="doodle-free df1" aria-hidden="true"><use href="assets/img/doodles.svg#sparkle"/></svg>
+          <svg class="doodle-free df2" aria-hidden="true"><use href="assets/img/doodles.svg#star"/></svg>
+          <svg class="doodle-free df3" aria-hidden="true"><use href="assets/img/doodles.svg#swirl"/></svg>
+
+          <a class="sticker-price" href="#menu" data-depth="0.3">
+            <small>Pizza grande</small>
+            <b>dès 30 000 <span>Ar</span></b>
+          </a>
+          <p class="note note-hero" aria-hidden="true">fait maison&nbsp;!<svg><use href="assets/img/doodles.svg#arrow"/></svg></p>
         </div>
       </div>
 
-      <div class="slider-item"  style="background-image: url(images/p3.jpeg)">
-        <div class="overlay"></div>
-        <div class="container">
-          <div
-            class="row slider-text align-items-center"
-            data-scrollax-parent="true"
-          >
-            <div class="col-md-6 col-sm-12 order-md-last ftco-animate">
-              <span class="subheading">Bienvenue</span>
-              <h1 class="mb-4">La Gastronomie Pizza</h1>
-              <p class="mb-4 mb-md-5">
-                Nous savons que la cuisine en famille est un moment précieux, où le partage et la convivialité sont essentiels.
-              </p>
-              <p>
-                <a
-                  href="#"
-                  class="btn btn-white btn-outline-white p-3 px-xl-4 py-xl-3"
-                  >Voir Menu</a
-                >
-              </p>
-            </div>
-            <!-- <div class="col-md-6 ftco-animate">
-              <img src="images/bg_2.png" class="img-fluid" alt="" />
-            </div> -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="ftco-intro">
-      <div class="container-wrap">
-        <div class="wrap">
-          <div class="row no-gutters ftco-animate">
-            <div class="info col-md-10">
-              <div class="row no-gutters">
-                <div class="col-md-4 d-flex ftco-animate">
-                  <div class="icon"><span class="icon-phone"></span></div>
-                  <div class="text">
-                    <h3>+261 32 07 350 26</h3>
-                    <p>Service commerciale et Marketing</p>
-                  </div>
-                </div>
-                <div class="col-md-4 d-flex ftco-animate">
-                  <div class="icon"><span class="icon-my_location"></span></div>
-                  <div class="text">
-                    <h3>Partout a Madagascar</h3>
-                    <p>vous pouvez voir dans la section Point de vente</p>
-                  </div>
-                </div>
-                <div class="col-md-4 d-flex ftco-animate">
-                  <div class="icon"><span class="icon-clock-o"></span></div>
-                  <div class="text">
-                    <h3>Ouvert du Lundi-Dimanche</h3>
-                    <p>10:00 - 21:00</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div style="background-color: red !important;" class="social col-md-2 d-md-flex p-4 align-items-center">
-              <ul class="social-icon">
-                <li class="ftco-animate">
-                  <a href="https://www.tiktok.com/@lagastronomiepizza"
-                    ><span
-                      ><svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="16"
-                        height="16"
-                        fill="currentColor"
-                        class="bi bi-tiktok"
-                        viewBox="0 0 16 16"
-                      >
-                        <path
-                          d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"
-                        /></svg></span
-                  ></a>
-                </li>
-                <li class="ftco-animate">
-                  <a href="https://www.facebook.com/@la.gastronomie.pizza"
-                    ><span class="icon-facebook"></span
-                  ></a>
-                </li>
-                <li class="ftco-animate">
-                  <a href="https://www.instagram.com/lagastronomie_pizza/"
-                    ><span class="icon-instagram"></span
-                  ></a>
-                </li>
-                <li class="ftco-animate">
-                  <a
-                    href="https://www.linkedin.com/company/la-gastronomie-pizza-officiel/"
-                    ><span class=""
-                      ><svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="16"
-                        height="16"
-                        fill="currentColor"
-                        class="bi bi-linkedin"
-                        viewBox="0 0 16 16"
-                      >
-                        <path
-                          d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"
-                        /></svg></span
-                  ></a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="ftco-about d-md-flex">
-      <div
-        class="one-half img"
-        style="background-image: url(images/about.jpg); "
-      ></div>
-      <div class="one-half ftco-animate">
-        <div class="heading-section ftco-animate">
-          <h2 class="mb-4">
-            Bienvenue chez <span class="flaticon-pizza"> La Gastronomie Pizza</span> 
-          </h2>
-        </div>
-        <div>
-          <p>
-            La Gastronomie Pizza est l'un des établissements de restauration rapide le plus célèbre de Madagascar, fondé en 2001 par M.RANDRIANAIVO Ambinintsoa Arson, également connu sous le nom de Chef Mbinina. Depuis, La Gastronomie Pizza est la première chaîne de restauration rapide de notre pays
-          </p>
-          <p>
-            La Gastronomie Pizza a marqué son histoire avec l’ouverture de son premier point de vente à Antanimena en 2001. Grâce à un succès croissant, l'enseigne a rapidement élargi son empreinte, s'implantant dans toute la ville d'Antananarivo et au-delà, à travers Madagascar. 
-La Gastronomie Pizza est désormais présente dans toutes les grandes villes de  Madagascar : Antsirabe, Tamatave, Majunga, Tuléar, Nosy Be Hell Ville, Diégo, Fianarantsoa et à pour ambition  de s'étendre à l’international avec l'ouverture prochaine de La Gastronomie Pizza à “La Réunion “.
-
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="ftco-section ftco-services">
-      <div class="overlay"></div>
-      <div class="container">
-        <div class="row justify-content-center mb-5 pb-3">
-          <div class="col-md-7 heading-section ftco-animate text-center">
-            <h2 class="mb-4" >Nos Services</h2>
-            <p style="color: black !important;">
-              Pizzeria, glace; Plat rapide, Pâtisserie, Sur place , a emporter, sur commande/livraison
-            </p>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-md-3 ftco-animate">
-            <div class="media d-block text-center block-6 services">
-              <div
-                class="icon d-flex justify-content-center align-items-center mb-5"
-              >
-                <span ><img src="./images/portion.png" style=" height: 60px;" alt=""></span>
-              </div>
-              <div class="media-body">
-                <h3 class="heading" >Commande sur place</h3>
-                <p style="color: black !important;">
-                  Dégustez nos spécialités dans un cadre convivial et chaleureux
-
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-3 ftco-animate">
-            <div class="media d-block text-center block-6 services">
-              <div
-                class="icon d-flex justify-content-center align-items-center mb-5"
-              >
-                <span ></span><img src="./images/fast-delivery.png" style=" height: 60px;" alt="">
-              </div>
-              <div class="media-body">
-                <h3 class="heading" >Livraison </h3>
-                <p style="color: black !important;">
-                  Faites vous livrer vos plats préférés en un temps record
-
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-3 ftco-animate">
-            <div class="media d-block text-center block-6 services">
-              <div
-                class="icon d-flex justify-content-center align-items-center mb-5"
-              >
-                <span class=""><img src="./images/a-emporter.png" style=" height: 60px;" alt=""></span>
-              </div>
-              <div class="media-body">
-                <h3  >A emporter</h3>
-                <p style="color: black !important;">
-                  Commandez et emportez vos plats favoris
-
-
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-3 ftco-animate">
-            <div class="media d-block text-center block-6 services">
-              <div
-                class="icon d-flex justify-content-center align-items-center mb-5"
-              >
-                <span class=""><img src="./images/driving.png" style=" height: 60px;" alt=""></span>
-              </div>
-              <div class="media-body">
-                <h3  >Drive</h3>
-                <p style="color: black !important;">
-                  Commandez et récupérez en toute simplicité, sans sortir de votre voiture
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="ftco-section">
-      <div class="container">
-        <div class="row justify-content-center mb-5 pb-3">
-          <div class="col-md-7 heading-section ftco-animate text-center">
-            <h2 class="mb-4">NOS MENUS</h2>
-            <p>
-              Nos points de vente vous proposent différents produits fait maison (Pizza, Pommes frites, Hamburger, Sandwich,
-              Assiette Kebab, Soupe Tamatave, Plats rapides, Assiette Big love, Jus naturel, Glaces, Yaourt)
-            </p>
-          </div>
-        </div>
-      </div>
-      <div class="container-wrap">
-        <div class="row no-gutters d-flex">
-          <div class="col-lg-4 d-flex ftco-animate">
-            <div class="services-wrap d-flex" style=" height: 400px;">
-              <a
-                href="#"
-                class="img"
-                style="background-image: url(images/pizza.jpeg); height: 400px;"
-              ></a>
-              <div class="text p-4">
-                <h3>Pizza</h3>
-                <p>
-                  Découvrez nos pizzas cuite au feu de bois, préparées avec des ingrédients frais et locaux.
-                </p>
-                <!-- <p class="price">
-                  <span>$2.90</span>
-                  <a href="#" class="ml-2 btn btn-white btn-outline-white"
-                    >Order</a
-                  >
-                </p> -->
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 d-flex ftco-animate">
-            <div class="services-wrap d-flex" style=" height: 400px;">
-              <a
-                href="#"
-                class="img"
-                style="background-image: url(images/tacos.jpeg);"
-              ></a>
-              <div class="text p-4">
-                <h3>Tacos</h3>
-                <p>
-                  Savourez nos tacos généreusement garnis. Parfaits pour une pause gourmande entre amis ou famille
-
-                </p>
-                <!-- <p class="price">
-                  <span>$2.90</span>
-                  <a href="#" class="ml-2 btn btn-white btn-outline-white"
-                    >Order</a
-                  >
-                </p> -->
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 d-flex ftco-animate">
-            <div class="services-wrap d-flex" style=" height: 400px;">
-              <a
-                href="#"
-                class="img"
-                style="background-image: url(images/sandwitch.jpeg); height: 400px;"
-              ></a>
-              <div class="text p-4">
-                <h3>Sandwitch</h3>
-                <p>
-                  Dégustez des sandwiches préparés avec du pain moelleux et des ingrédients sélectionnés avec soin
-
-                </p>
-                <!-- <p class="price">
-                  <span>$2.90</span>
-                  <a href="#" class="ml-2 btn btn-white btn-outline-white"
-                    >Order</a
-                  >
-                </p> -->
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 d-flex ftco-animate">
-            <div class="services-wrap d-flex" style=" height: 400px;">
-              <a
-                href="#"
-                class="img order-lg-last"
-                style="background-image: url(images/fritte.jpeg)"
-              ></a>
-              <div class="text p-4">
-                <h3>Fritte</h3>
-                <p>
-                  Craquez pour nos frites dorées, croustillantes à l’extérieur et moelleuses à l’intérieur.
-
-                </p>
-                <!-- <p class="price">
-                  <span>$2.90</span>
-                  <a href="#" class="ml-2 btn btn-white btn-outline-white"
-                    >Order</a
-                  >
-                </p> -->
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 d-flex ftco-animate">
-            <div class="services-wrap d-flex" style=" height: 400px;">
-              <a
-                href="#"
-                class="img order-lg-last"
-                style="background-image: url(images/plat.jpeg)"
-              ></a>
-              <div class="text p-4">
-                <h3>Plat rapide</h3>
-                <p>
-Découvrez nos spécialités qui vous feront voyager en alliant rapidité et saveurs
-                </p>
-                <!-- <p class="price">
-                  <span>$2.90</span>
-                  <a href="#" class="ml-2 btn btn-white btn-outline-white"
-                    >Order</a
-                  >
-                </p> -->
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 d-flex ftco-animate">
-            <div class="services-wrap d-flex" style=" height: 400px;">
-              <a
-                href="#"
-                class="img order-lg-last"
-                style="background-image: url(images/kebab.jpeg)"
-              ></a>
-              <div class="text p-4">
-                <h3>Assiette kebab</h3>
-                <p>
-                  Laissez-vous tenter par nos assiettes kebabs, généreuses et savoureuses, accompagnées d’achard maison et de frites.
-
-                </p>
-                <!-- <p class="price">
-                  <span>$2.90</span>
-                  <a href="#" class="ml-2 btn btn-white btn-outline-white"
-                    >Order</a
-                  >
-                </p> -->
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 d-flex ftco-animate">
-            <div class="services-wrap d-flex" style=" height: 400px;">
-              <a
-                href="#"
-                class="img"
-                style="background-image: url(images/hamburger.jpeg)"
-              ></a>
-              <div class="text p-4">
-                <h3>Hamburger</h3>
-                <p>
-                  Régalez-vous avec nos hamburgers préparés avec des steaks juteux et des ingrédients de qualité pour une explosion de saveurs.
-
-                </p>
-                <!-- <p class="price">
-                  <span>$2.90</span>
-                  <a href="#" class="ml-2 btn btn-white btn-outline-white"
-                    >Order</a
-                  >
-                </p> -->
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 d-flex ftco-animate">
-            <div class="services-wrap d-flex" style=" height: 400px;">
-              <a
-                href="#"
-                class="img"
-                style="background-image: url(images/dessert.jpeg)"
-              ></a>
-              <div class="text p-4">
-                <h3>Dessert</h3>
-                <p>
-                  Terminez vos repas en douceur avec nos desserts faits maison.
-                </p>
-                <!-- <p class="price">
-                  <span>$2.90</span>
-                  <a href="#" class="ml-2 btn btn-white btn-outline-white"
-                    >Order</a
-                  >
-                </p> -->
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 d-flex ftco-animate">
-            <div class="services-wrap d-flex" style=" height: 400px;">
-              <a
-                href="#"
-                class="img"
-                style="background-image: url(images/jus.jpeg)"
-              ></a>
-              <div class="text p-4">
-                <h3>Jus naturel</h3>
-                <p>
-                  Dégustez nos jus 100% naturels
-                </p>
-                <!-- <p class="price">
-                  <span>$2.90</span>
-                  <a href="#" class="ml-2 btn btn-white btn-outline-white"
-                    >Order</a
-                  >
-                </p> -->
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 d-flex ftco-animate">
-            <div class="services-wrap d-flex" style=" height: 400px;">
-              <a
-                href="#"
-                class="img order-lg-last"
-                style="background-image: url(images/yaourt.jpeg)"
-              ></a>
-              <div class="text p-4">
-                <h3>Yaourt</h3>
-                <p>
-                  Yaourt 100% naturels
-                </p>
-                <!-- <p class="price">
-                  <span>$2.90</span>
-                  <a href="#" class="ml-2 btn btn-white btn-outline-white"
-                    >Order</a
-                  >
-                </p> -->
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 d-flex ftco-animate">
-            <div class="services-wrap d-flex" style=" height: 400px;">
-              <a
-                href="#"
-                class="img order-lg-last"
-                style="background-image: url(images/glace.jpeg)"
-              ></a>
-              <div class="text p-4">
-                <h3>Glace</h3>
-                <p>
-                  Plongez dans un monde de fraîcheur et de gourmandise avec nos créations uniques aux fruits tropicaux de Madagascar
-
-                </p>
-                <!-- <p class="price">
-                  <span>$2.90</span>
-                  <a href="#" class="ml-2 btn btn-white btn-outline-white"
-                    >Order</a
-                  >
-                </p> -->
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 d-flex ftco-animate">
-            <div class="services-wrap d-flex" style=" height: 400px;">
-              <a
-                href="#"
-                class="img order-lg-last"
-                style="background-image: url(images/soupe.jpeg)"
-              ></a>
-              <div class="text p-4">
-                <h3>Soupe</h3>
-                <p>
-                  Far far away, behind the word mountains, far from the
-                  countries Vokalia and Consonantia
-                </p>
-                <!-- <p class="price">
-                  <span>$2.90</span>
-                  <a href="#" class="ml-2 btn btn-white btn-outline-white"
-                    >Order</a
-                  >
-                </p> -->
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="ftco-gallery">
-      <div class=" heading-section ftco-animate text-center">
-        <h2 class="mb-4">CELEBREZ VOS MOMENTS</h2>
-        <p>
-          Nos points de ventew peuvent accueillir la célébration de toutes vos festivités (anniversaire,  dîplome, anniversaire mariage, etc...)
-        </p>
-      </div>
-      <div class="container-wrap">
-        
-        <div class="row no-gutters">
-          <div class="col-md-3 ftco-animate">
-            <a
-              href="#"
-              class="gallery img d-flex align-items-center"
-              style="background-image: url(images/cel-1.jpeg)"
-            >
-              <div
-                class="icon mb-4 d-flex align-items-center justify-content-center"
-              >
-                <span class="icon-search"></span>
-              </div>
-            </a>
-          </div>
-          <div class="col-md-3 ftco-animate">
-            <a
-              href="#"
-              class="gallery img d-flex align-items-center"
-              style="background-image: url(images/cel-2.jpeg)"
-            >
-              <div
-                class="icon mb-4 d-flex align-items-center justify-content-center"
-              >
-                <span class="icon-search"></span>
-              </div>
-            </a>
-          </div>
-          <div class="col-md-3 ftco-animate">
-            <a
-              href="#"
-              class="gallery img d-flex align-items-center"
-              style="background-image: url(images/cel-3.jpeg)"
-            >
-              <div
-                class="icon mb-4 d-flex align-items-center justify-content-center"
-              >
-                <span class="icon-search"></span>
-              </div>
-            </a>
-          </div>
-          <div class="col-md-3 ftco-animate">
-            <a
-              href="#"
-              class="gallery img d-flex align-items-center"
-              style="background-image: url(images/cel-4.jpeg)"
-            >
-              <div
-                class="icon mb-4 d-flex align-items-center justify-content-center"
-              >
-                <span class="icon-search"></span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section
-      class="ftco-counter ftco-bg-dark img"
-      id="section-counter"
-      style="background-image: url(images/moto-1.jpeg)"
-      data-stellar-background-ratio="0.5"
-    >
-      <div class="overlay"></div>
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-md-10">
-            <div class="row">
-              <div
-                class="col-md-6 col-lg-3 d-flex justify-content-center counter-wrap ftco-animate"
-              >
-                <div class="block-18 text-center">
-                  <div class="text">
-                    <div class="icon">
-                      <span class="flaticon-pizza-1"></span>
-                    </div>
-                    <strong class="number" data-number="100">0</strong>
-                    <span>Pizza Branches</span>
-                  </div>
-                </div>
-              </div>
-              <div
-                class="col-md-6 col-lg-3 d-flex justify-content-center counter-wrap ftco-animate"
-              >
-                <div class="block-18 text-center">
-                  <div class="text">
-                    <div class="icon"><span class="flaticon-medal"></span></div>
-                    <strong class="number" data-number="85">0</strong>
-                    <span>Number of Awards</span>
-                  </div>
-                </div>
-              </div>
-              <div
-                class="col-md-6 col-lg-3 d-flex justify-content-center counter-wrap ftco-animate"
-              >
-                <div class="block-18 text-center">
-                  <div class="text">
-                    <div class="icon"><span class="flaticon-laugh"></span></div>
-                    <strong class="number" data-number="10567">0</strong>
-                    <span>Happy Customer</span>
-                  </div>
-                </div>
-              </div>
-              <div
-                class="col-md-6 col-lg-3 d-flex justify-content-center counter-wrap ftco-animate"
-              >
-                <div class="block-18 text-center">
-                  <div class="text">
-                    <div class="icon"><span class="flaticon-chef"></span></div>
-                    <strong class="number" data-number="900">0</strong>
-                    <span>Staff</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="ftco-menu">
-      <div class="container-fluid">
-        <div class="row d-md-flex">
-	    		<div class="col-lg-4 ftco-animate img f-menu-img mb-5 mb-md-0" style="background-image: url(images/about-aaccu.jpeg);">
-	    		</div>
-	    		<div class="col-lg-8 ftco-animate p-md-5">
-          <div class="row">
-            <div class=" col-md-12  nav-link-wrap mb-5" >
-              <div
-                class="nav ftco-animate nav-pills"
-                id="v-pills-tab"
-                role="tablist"
-                aria-orientation="vertical"
-              >
-                <a
-                  class="nav-link active"
-                  id="v-pills-1-tab"
-                  data-toggle="pill"
-                  href="#v-pills-1"
-                  role="tab"
-                  aria-controls="v-pills-1"
-                  aria-selected="true"
-                  >Pizza</a
-                >
-
-                <a
-                  class="nav-link"
-                  id="v-pills-2-tab"
-                  data-toggle="pill"
-                  href="#v-pills-2"
-                  role="tab"
-                  aria-controls="v-pills-2"
-                  aria-selected="false"
-                  >Fast Food</a
-                >
-
-                <a
-                  class="nav-link"
-                  id="v-pills-3-tab"
-                  data-toggle="pill"
-                  href="#v-pills-3"
-                  role="tab"
-                  aria-controls="v-pills-3"
-                  aria-selected="false"
-                  >Boisson</a
-                >
-
-                <a
-                  class="nav-link"
-                  id="v-pills-4-tab"
-                  data-toggle="pill"
-                  href="#v-pills-4"
-                  role="tab"
-                  aria-controls="v-pills-4"
-                  aria-selected="false"
-                  >Glace</a
-                >
-              </div>
-            </div>
-            <div class="col-md-12 d-flex align-items-center">
-              <div class="tab-content ftco-animate" id="v-pills-tabContent">
-                <div
-                  class="tab-pane fade show active"
-                  id="v-pills-1"
-                  role="tabpanel"
-                  aria-labelledby="v-pills-1-tab"
-                >
-                <div class="row">
-                  <div class="col-md-6">
-                    <div class="pricing-entry d-flex ftco-animate">
-                  
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Pizza Margherita GM</span></h3>
-                          <span class="price">28.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Pizza Speciale La Gastronomie Pizza GM</span></h3>
-                          <span class="price">30.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Pizza Speciale Fummé GM</span></h3>
-                          <span class="price">30.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Pizza 4 fromaggio GM</span></h3>
-                          <span class="price">30.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Pizza Turque GM</span></h3>
-                          <span class="price">30.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Pizza Frutta Di Mare GM</span></h3>
-                          <span class="price">30.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Pizza Forestière GM</span></h3>
-                          <span class="price">30.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Viande Gourmande GM</span></h3>
-                          <span class="price">30.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Pizza 3 Saucisses GM</span></h3>
-                          <span class="price">30.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Pizza Paysanne GM</span></h3>
-                          <span class="price">30.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                  </div>
-        
-                  <div class="col-md-6">
-                    <div class="pricing-entry d-flex ftco-animate">
-                  
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Pizza Margherita MM</span></h3>
-                          <span class="price">18.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Pizza Speciale La Gastronomie Pizza MM</span></h3>
-                          <span class="price">20.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Pizza Speciale Fummé MM</span></h3>
-                          <span class="price">20.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Pizza 4 fromaggio MM</span></h3>
-                          <span class="price">20.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Pizza Turque MM</span></h3>
-                          <span class="price">20.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Pizza Frutta Di Mare MM</span></h3>
-                          <span class="price">20.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Pizza Forestière MM</span></h3>
-                          <span class="price">20.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Viande Gourmande MM</span></h3>
-                          <span class="price">20.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Pizza 3 Saucisses MM</span></h3>
-                          <span class="price">20.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Pizza Paysanne MM</span></h3>
-                          <span class="price">20.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                </div>
-
-                <div
-                  class="tab-pane fade"
-                  id="v-pills-2"
-                  role="tabpanel"
-                  aria-labelledby="v-pills-2-tab"
-                >
-                <div class="row">
-                  <div class="col-md-6">
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Frittes</span></h3>
-                          <span class="price">4.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Beef Burger</span></h3>
-                          <span class="price">8.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Burger Double Steak</span></h3>
-                          <span class="price">13.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-          
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Sandwich Jambon Frommage / Kebab</span></h3>
-                          <span class="price">12.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-          
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Tacos Gourmande</span></h3>
-                          <span class="price">8.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-          
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>El Tacos</span></h3>
-                          <span class="price">14.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-          
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Tacosé</span></h3>
-                          <span class="price">16.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-          
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Assiette Big Love</span></h3>
-                          <span class="price">15.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-          
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Mine Sao Poulet / Spéciale</span></h3>
-                          <span class="price">14.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-
-                  </div>
-        
-                  <div class="col-md-6">
-                    <div class="pricing-entry d-flex ftco-animate">
-          
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Soupe Tamatave </span></h3>
-                          <span class="price">15.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-          
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Cuisse de poulet grillé + frittes</span></h3>
-                          <span class="price">16.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-          
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Steak Frittes</span></h3>
-                          <span class="price">17.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-          
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Pack BOMBA</span></h3>
-                          <span class="price">32.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
- 
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Assiette Kebab</span></h3>
-                          <span class="price">17.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Gratin de fruits dew mer</span></h3>
-                          <span class="price">12.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Assiette Sambos</span></h3>
-                          <span class="price">10.000Ariary</span>
-                        </div>
-  
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-    
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Crêpe salée</span></h3>
-                          <span class="price">14.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                  
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Crêpe sucrée</span></h3>
-                          <span class="price">12.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                </div>
-
-                <div
-                  class="tab-pane fade"
-                  id="v-pills-3"
-                  role="tabpanel"
-                  aria-labelledby="v-pills-3-tab"
-                >
-                <div class="row">
-                  <div class="col-md-6">
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Jus Naturel Mojito</span></h3>
-                          <span class="price">3.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Jus Naturel Fruits de la passion</span></h3>
-                          <span class="price">3.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Jus Naturel Tamarin</span></h3>
-                          <span class="price">3.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-          
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>THB en canette</span></h3>
-                          <span class="price">10.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-
-
-
-                  </div>
-        
-                  <div class="col-md-6">
-                    <div class="pricing-entry d-flex ftco-animate">
-          
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Gold en canette</span></h3>
-                          <span class="price">10.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-          
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>World Cola</span></h3>
-                          <span class="price">5.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-          
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Caprice</span></h3>
-                          <span class="price">5.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-          
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Jus Spéciale enfant</span></h3>
-                          <span class="price">7.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-
-                  </div>
-                </div>
-                </div>
-
-                <div
-                  class="tab-pane fade"
-                  id="v-pills-4"
-                  role="tabpanel"
-                  aria-labelledby="v-pills-4-tab"
-                >
-                <div class="row">
-                  <div class="col-md-6">
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Glace en pot PM</span></h3>
-                          <span class="price">4.500Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Glace en pot MM</span></h3>
-                          <span class="price">6.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Glace en pot GM</span></h3>
-                          <span class="price">10.000Ariary</span>
-                        </div>
-
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-          
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>PokPok</span></h3>
-                          <span class="price">12.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-
-
-
-                  </div>
-        
-                  <div class="col-md-6">
-                    <div class="pricing-entry d-flex ftco-animate">
-          
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Poungy</span></h3>
-                          <span class="price">1.500Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-          
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Yaourt fait maison</span></h3>
-                          <span class="price">2.000Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="pricing-entry d-flex ftco-animate">
-          
-                      <div class="desc pl-3">
-                        <div class="d-flex text align-items-center">
-                          <h3><span>Yaourt à boire</span></h3>
-                          <span class="price">1.500Ariary</span>
-                        </div>
-                      </div>
-                    </div>
-
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-<footer class="ftco-footer ftco-section img">
-      <div class="overlay"></div>
-      <div class="container">
-        <div class="row mb-5">
-          <div class="col-lg-3 col-md-6 mb-5 mb-md-5">
-            <div class="ftco-footer-widget mb-4">
-              <h2 class="ftco-heading-2">A propos</h2>
-              <p>La Gastronomie Pizza est l'un des établissements de restauration rapide le plus célèbre de Madagascar,
-              </p>
-            </div>
-          </div>
-          <div class="col-lg-2 col-md-6 mb-5 mb-md-5">
-            <div class="ftco-footer-widget mb-4 ml-md-4">
-              <h2 class="ftco-heading-2">Services</h2>
-              <ul class="list-unstyled">
-                <li><a href="#" class="py-2 d-block">Cuisiné</a></li>
-                <li><a href="#" class="py-2 d-block">Livraison</a></li>
-                <li>
-                  <a href="#" class="py-2 d-block">Aliments de qualité</a>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-6 mb-5 mb-md-5">
-            <div class="ftco-footer-widget mb-4">
-              <h2 class="ftco-heading-2">Des Questions?</h2>
-              <div class="block-23 mb-3">
-                <ul>
-                  <li>
-                    <span class="icon icon-map-marker"></span
-                    ><span class="text">Talatamaty 101 Antananarivo</span>
-                  </li>
-                  <li>
-                    <a href="#"
-                      ><span class="icon icon-phone"></span
-                      ><span class="text">+261 32 07 350 26</span></a
-                    >
-                  </li>
-                  <li>
-                    <a href="#"
-                      ><span class="icon icon-envelope"></span
-                      ><span class="text">info@lagastronomiepizza.com</span></a
-                    >
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-2 col-md-6 mb-5 mb-md-5">
-            <div class="ftco-footer-widget mb-4 ml-md-4">
-              <h2 class="ftco-heading-2">Reseaux</h2>
-            <ul
-              class="ftco-footer-social list-unstyled float-md-left float-lft mt-5"
-            >
-              <li class="ftco-animate">
-                <a href="https://www.facebook.com/@la.gastronomie.pizza"><span class="icon-facebook"></span></a>
-              </li>
-              <li class="ftco-animate">
-                <a href="https://www.instagram.com/lagastronomie_pizza/"><span class="icon-instagram"></span></a>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-md-12 text-center">
-            <p>
-              <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-              Copyright &copy;
-              <script>
-                document.write(new Date().getFullYear());
-              </script>
-              All rights reserved | La Gastronomie Pizza
-              <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-            </p>
-          </div>
-        </div>
-      </div>
-    </footer>
-
-    <!-- loader -->
-    <div id="ftco-loader" class="show fullscreen">
-      <svg class="circular" width="48px" height="48px">
-        <circle
-          class="path-bg"
-          cx="24"
-          cy="24"
-          r="22"
-          fill="none"
-          stroke-width="4"
-          stroke="#eeeeee"
-        />
-        <circle
-          class="path"
-          cx="24"
-          cy="24"
-          r="22"
-          fill="none"
-          stroke-width="4"
-          stroke-miterlimit="10"
-          stroke="#F96D00"
-        />
+      <!-- fromage fondu qui coule sur la section suivante -->
+      <svg class="drip" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H1440V28C1400 28 1392 70 1370 70C1348 70 1350 30 1310 30C1270 30 1262 52 1240 52C1220 52 1214 28 1170 28C1120 28 1112 84 1086 84C1060 84 1060 32 1010 32C960 32 952 46 930 46C908 46 902 26 860 26C812 26 806 64 782 64C758 64 758 30 712 30C664 30 660 76 634 76C608 76 606 30 560 30C516 30 510 50 488 50C466 50 462 26 420 26C376 26 370 68 346 68C322 68 320 30 276 30C234 30 228 56 206 56C184 56 180 28 140 28C96 28 90 80 64 80C38 80 40 28 0 28Z"/>
       </svg>
+    </section>
+
+    <!-- ============ BANDES CROISÉES ============ -->
+    <div class="tapes" aria-hidden="true">
+      <div class="tape tape-a"><div class="tape-track">
+        <span>Pizza</span><svg><use href="assets/img/doodles.svg#pizza"/></svg><span>Burger</span><svg><use href="assets/img/doodles.svg#burger"/></svg><span>Tacos</span><svg><use href="assets/img/doodles.svg#fries"/></svg><span>Glaces</span><svg><use href="assets/img/doodles.svg#icecream"/></svg><span>Jus naturels</span><svg><use href="assets/img/doodles.svg#cup"/></svg>
+        <span>Pizza</span><svg><use href="assets/img/doodles.svg#pizza"/></svg><span>Burger</span><svg><use href="assets/img/doodles.svg#burger"/></svg><span>Tacos</span><svg><use href="assets/img/doodles.svg#fries"/></svg><span>Glaces</span><svg><use href="assets/img/doodles.svg#icecream"/></svg><span>Jus naturels</span><svg><use href="assets/img/doodles.svg#cup"/></svg>
+      </div></div>
+      <div class="tape tape-b"><div class="tape-track">
+        <span>Bon appétit !</span><i>★</i><span>Sur place</span><i>★</i><span>Livraison</span><i>★</i><span>À emporter</span><i>★</i><span>Drive</span><i>★</i>
+        <span>Bon appétit !</span><i>★</i><span>Sur place</span><i>★</i><span>Livraison</span><i>★</i><span>À emporter</span><i>★</i><span>Drive</span><i>★</i>
+      </div></div>
     </div>
 
-    <script src="js/jquery.min.js"></script>
-    <script src="js/jquery-migrate-3.0.1.min.js"></script>
-    <script src="js/popper.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/jquery.easing.1.3.js"></script>
-    <script src="js/jquery.waypoints.min.js"></script>
-    <script src="js/jquery.stellar.min.js"></script>
-    <script src="js/owl.carousel.min.js"></script>
-    <script src="js/jquery.magnific-popup.min.js"></script>
-    <script src="js/aos.js"></script>
-    <script src="js/jquery.animateNumber.min.js"></script>
-    <script src="js/bootstrap-datepicker.js"></script>
-    <script src="js/jquery.timepicker.min.js"></script>
-    <script src="js/scrollax.min.js"></script>
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
-    <script src="js/google-map.js"></script>
-    <script src="js/main.js"></script>
-  </body>
+    <!-- ============ PRODUITS PHARES ============ -->
+    <section class="section stars-section" id="produits">
+      <div class="wrap">
+        <header class="title-center">
+          <p class="note" aria-hidden="true">les chouchous de la maison</p>
+          <h2 class="display-sm reveal">Nos <span class="hl-red marker-underline">incontournables</span></h2>
+        </header>
+        <div class="bento">
+          <a class="tile tile-pizza reveal" href="#menu" data-goto="pizzas" data-tilt>
+            <span class="tile-motif" aria-hidden="true"></span>
+            <span class="tile-tag">Cuites au feu de bois</span>
+            <h3>Pizzas</h3>
+            <p>De la Margherita à la Spéciale La Gastronomie Pizza, sans oublier la pizza du mois.</p>
+            <span class="tile-price">dès 20 000 Ar</span>
+            <img src="assets/img/pizza-top.webp" alt="Pizza garnie de champignons, poivrons et jambon" width="700" height="700" loading="lazy">
+            <svg class="tile-doodle" aria-hidden="true"><use href="assets/img/doodles.svg#basil"/></svg>
+          </a>
+          <a class="tile tile-burger reveal" href="#menu" data-goto="fastfood" data-tilt>
+            <span class="tile-motif" aria-hidden="true"></span>
+            <span class="tile-tag">Best-seller</span>
+            <h3>Burgers</h3>
+            <p>Beef Burger, Double Steak et le nouveau Chicken Burger.</p>
+            <span class="tile-price">dès 8 000 Ar</span>
+            <img src="assets/img/burger.webp" alt="Burger au steak, salade, tomate et oignon rouge" width="600" height="600" loading="lazy">
+          </a>
+          <a class="tile tile-tacos reveal" href="#menu" data-goto="fastfood" data-tilt>
+            <span class="tile-motif" aria-hidden="true"></span>
+            <h3>Tacos &amp; frites</h3>
+            <p>Tacos avec ou sans porc, frites croustillantes.</p>
+            <span class="tile-price">dès 4 000 Ar</span>
+            <img src="assets/img/fries.webp" alt="Cornet de frites La Gastronomie Pizza" width="500" height="857" loading="lazy">
+          </a>
+          <a class="tile tile-glace reveal" href="#menu" data-goto="desserts" data-tilt>
+            <span class="tile-motif" aria-hidden="true"></span>
+            <h3>Glaces</h3>
+            <p>En cornet, en pot ou en barquette.</p>
+            <span class="tile-price">dès 5 000 Ar</span>
+            <img src="assets/img/card-glace.webp" alt="Cornets de glace" width="500" height="569" loading="lazy">
+          </a>
+          <a class="tile tile-jus reveal" href="#menu" data-goto="boissons" data-tilt>
+            <span class="tile-motif" aria-hidden="true"></span>
+            <h3>Jus naturels</h3>
+            <p>Mojito, tamarin spécial, grenadelle.</p>
+            <span class="tile-price">3 500 Ar</span>
+            <img src="assets/img/card-jus.webp" alt="Gobelets de jus naturels La Gastronomie Pizza" width="400" height="455" loading="lazy">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section services">
+      <div class="wrap">
+        <header class="title-center">
+          <h2 class="display-sm reveal">Votre commande, <span class="hl-red">vous la préférez comment&nbsp;?</span></h2>
+        </header>
+        <ol class="service-path">
+          <li class="service reveal">
+            <span class="service-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V22h32v18M4 22l6-12h28l6 12M16 40V30h16v10"/></svg></span>
+            <h3>Sur place</h3>
+            <p>Nos restaurants vous accueillent tous les jours, en famille ou entre amis.</p>
+          </li>
+          <li class="service reveal">
+            <span class="service-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="36" r="5"/><circle cx="36" cy="36" r="5"/><path d="M17 36h14M12 31l6-13h10l4 9h6M24 12h8v6"/></svg></span>
+            <h3>Livraison</h3>
+            <p>Appelez-nous, on vous livre chaud et vite, chez vous ou au bureau.</p>
+          </li>
+          <li class="service reveal">
+            <span class="service-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 16h28l-3 26H13zM18 16v-4a6 6 0 0112 0v4"/></svg></span>
+            <h3>À emporter</h3>
+            <p>Commandez au comptoir et repartez avec votre repas en quelques minutes.</p>
+          </li>
+          <li class="service reveal">
+            <span class="service-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 32v-8l5-10h26l5 10v8zM6 32v6h6v-6M36 32v6h6v-6"/><circle cx="14" cy="27" r="2"/><circle cx="34" cy="27" r="2"/></svg></span>
+            <h3>Drive</h3>
+            <p>Service rapide sans sortir de la voiture, comme au By Pass.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section class="section menu" id="menu">
+      <div class="wrap">
+        <header class="title-center">
+          <p class="note" aria-hidden="true">prix en Ariary, dans tous nos restos</p>
+          <h2 class="display-sm reveal">Le <span class="hl-red marker-underline">menu</span></h2>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Catégories du menu">
+          <button role="tab" aria-selected="true" aria-controls="tab-panel" data-cat="pizzas"><svg aria-hidden="true"><use href="assets/img/doodles.svg#pizza"/></svg>Pizzas</button>
+          <button role="tab" aria-selected="false" aria-controls="tab-panel" data-cat="fastfood" tabindex="-1"><svg aria-hidden="true"><use href="assets/img/doodles.svg#burger"/></svg>Fast-food</button>
+          <button role="tab" aria-selected="false" aria-controls="tab-panel" data-cat="plats" tabindex="-1"><svg aria-hidden="true"><use href="assets/img/doodles.svg#heart"/></svg>Plats</button>
+          <button role="tab" aria-selected="false" aria-controls="tab-panel" data-cat="boissons" tabindex="-1"><svg aria-hidden="true"><use href="assets/img/doodles.svg#cup"/></svg>Boissons</button>
+          <button role="tab" aria-selected="false" aria-controls="tab-panel" data-cat="desserts" tabindex="-1"><svg aria-hidden="true"><use href="assets/img/doodles.svg#icecream"/></svg>Desserts</button>
+        </div>
+
+        <div class="menu-layout">
+          <div class="menu-board">
+            <span class="thumbtack" aria-hidden="true"></span>
+            <div id="tab-panel" role="tabpanel" aria-live="polite"></div>
+            <p class="menu-legend">Pizzas cuites au feu de bois · GM = grand modèle · MM = moyen modèle</p>
+          </div>
+          <aside class="menu-feature reveal" aria-label="Pizza à la une">
+            <span class="badge-tilt">La signature</span>
+            <div class="feature-plate"><img src="assets/img/pizza-top.webp" alt="Pizza garnie vue de dessus" width="700" height="700" loading="lazy" data-spin></div>
+            <h3>Spéciale La Gastronomie Pizza</h3>
+            <p>Crevettes, poulet, saucisse de volaille fumée, mozzarella, grana et crème fraîche : la recette signature de la maison.</p>
+            <p class="price-big">35 000 <small>Ar</small></p>
+            <svg class="feature-doodle" aria-hidden="true"><use href="assets/img/doodles.svg#heart"/></svg>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PACK BOMBA (explose au scroll) ============ -->
+    <section class="bomba" aria-labelledby="bomba-title" data-scroll>
+      <div class="wrap bomba-grid">
+        <div class="bomba-copy">
+          <span class="badge-tilt">À partager</span>
+          <h2 id="bomba-title" class="bomba-title"><span>Pack</span><span class="big">Bomba</span></h2>
+          <p>Tout un repas servi sur son plateau rouge, à partager ou à garder pour soi :</p>
+          <ul class="bomba-list">
+            <li>un burger</li>
+            <li>un tacos</li>
+            <li>des sambos</li>
+            <li>des frites</li>
+            <li>une boisson et ses sauces</li>
+          </ul>
+          <p class="bomba-price">32 000 <small>Ar</small></p>
+          <a href="#menu" class="btn btn-yellow btn-lg" data-goto="fastfood">Voir le fast-food</a>
+        </div>
+        <div class="bomba-visual">
+          <span class="boom" aria-hidden="true"></span>
+          <div class="pack-3d" data-tilt>
+            <span class="pack-floor" aria-hidden="true"></span>
+            <img class="b-pack" src="assets/img/pack-bomba-3d.webp" alt="Le Pack Bomba servi sur son plateau rouge" width="644" height="404" loading="lazy">
+          </div>
+          <p class="note note-pack" aria-hidden="true">le vrai plateau&nbsp;!<svg><use href="assets/img/doodles.svg#arrow"/></svg></p>
+          <svg class="b-bit b1" aria-hidden="true"><use href="assets/img/doodles.svg#cup"/></svg>
+          <svg class="b-bit b2" aria-hidden="true"><use href="assets/img/doodles.svg#chili"/></svg>
+          <svg class="b-bit b3" aria-hidden="true"><use href="assets/img/doodles.svg#fries"/></svg>
+          <svg class="b-bit b4" aria-hidden="true"><use href="assets/img/doodles.svg#sparkle"/></svg>
+          <svg class="b-bit b5" aria-hidden="true"><use href="assets/img/doodles.svg#heart"/></svg>
+          <svg class="b-bit b6" aria-hidden="true"><use href="assets/img/doodles.svg#star"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HISTOIRE ============ -->
+    <section class="section story" id="histoire">
+      <div class="wrap story-grid">
+        <div class="story-art reveal" aria-hidden="true">
+          <!-- Illustration : le kiosque de 2001 -->
+          <svg class="kiosk" viewBox="0 0 320 300">
+            <defs>
+              <pattern id="planks" width="18" height="300" patternUnits="userSpaceOnUse"><rect width="18" height="300" fill="#b0702f"/><path d="M17 0v300" stroke="#7a4518" stroke-width="2"/><path d="M6 40q2 6 0 12M10 160q2 6 0 12M5 240q2 6 0 12" stroke="#8a5220" stroke-width="1.5" fill="none"/></pattern>
+              <pattern id="stripes" width="40" height="60" patternUnits="userSpaceOnUse"><rect width="20" height="60" fill="#E61B21"/><rect x="20" width="20" height="60" fill="#fff"/></pattern>
+              <radialGradient id="glow" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ffd76b" stop-opacity=".55"/><stop offset="1" stop-color="#ffd76b" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse cx="160" cy="282" rx="150" ry="14" fill="#000" opacity=".35"/>
+            <circle cx="160" cy="150" r="150" fill="url(#glow)"/>
+            <rect x="50" y="110" width="220" height="168" fill="url(#planks)" stroke="#2a1608" stroke-width="4" rx="4"/>
+            <rect x="72" y="140" width="176" height="74" fill="#2a1608" rx="4"/>
+            <rect x="78" y="146" width="164" height="62" fill="#3d2010"/>
+            <path d="M110 196h18l4 12h-26zM150 190a14 6 0 1028 0a14 6 0 10-28 0" fill="#d9a400" stroke="#2a1608" stroke-width="3"/>
+            <path d="M190 172c8 0 14 6 14 14h-28c0-8 6-14 14-14z" fill="#E61B21" stroke="#2a1608" stroke-width="3"/>
+            <path d="M118 170q4-10 0-18M130 172q4-10 0-18" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"><animate attributeName="opacity" values=".2;.8;.2" dur="2.4s" repeatCount="indefinite"/></path>
+            <rect x="60" y="214" width="200" height="16" fill="#d9a400" stroke="#2a1608" stroke-width="4" rx="3"/>
+            <path d="M30 112 L60 60 H260 L290 112 Z" fill="url(#stripes)" stroke="#2a1608" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M30 112 q15 18 30 0 q15 18 30 0 q15 18 30 0 q15 18 30 0 q15 18 30 0 q15 18 30 0 q15 18 30 0 q15 18 30 0 q15 18 30 0" fill="#E61B21" stroke="#2a1608" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="96" y="22" width="128" height="40" rx="6" fill="#F1C534" stroke="#2a1608" stroke-width="4" transform="rotate(-3 160 42)"/>
+            <text x="160" y="51" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="26" fill="#2a1608" transform="rotate(-3 160 42)">PIZZA</text>
+            <path d="M262 150 l40 -90" stroke="#7a4518" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="306" cy="52" rx="16" ry="20" fill="#c98a4a" stroke="#2a1608" stroke-width="3" transform="rotate(24 306 52)"/>
+            <text x="160" y="262" text-anchor="middle" font-family="Permanent Marker, cursive" font-size="20" fill="#fff8e4">Antanimena · 2001</text>
+          </svg>
+          <p class="note note-kiosk">9 m², 3 marmites, 2 pelles à pizza</p>
+        </div>
+        <div>
+          <h2 class="display-sm reveal">D'une cabane de 9&nbsp;m² à <span class="hl-yellow-text">la plus grande chaîne</span> de Madagascar</h2>
+          <p class="reveal">En 2001, Ambinintsoa Randrianaivo, dit <strong>Chef Mbinina</strong>, ouvre un petit kiosque en bois à Antanimena avec sa femme : trois marmites de sauce, deux pelles à pizza et une idée fixe, la pizza à emporter pour tous.</p>
+          <p class="reveal">Vingt-cinq ans plus tard, La Gastronomie Pizza est présente dans une trentaine de restaurants et dans les grandes villes de l'île, avec ses propres unités de production. La recette, elle, n'a pas changé : des sauces au goût malgache, des portions généreuses et des prix pour tout le monde.</p>
+          <ol class="timeline">
+            <li class="reveal"><b>2001</b><span>Premier kiosque à Antanimena, Antananarivo.</span></li>
+            <li class="reveal"><b>2008</b><span>Chef Mbinina reçoit le Trophée des jeunes entrepreneurs.</span></li>
+            <li class="reveal"><b>Aujourd'hui</b><span>~30 restaurants, de Diégo à Tuléar, et 2 000 à 3 000 pizzas servies chaque jour.</span></li>
+            <li class="reveal"><b>Demain</b><span>La marque se développe en franchise, à Madagascar et à l'international.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESTAURANTS ============ -->
+    <section class="section restos" id="restos">
+      <div class="wrap">
+        <header class="title-center">
+          <p class="note" aria-hidden="true">ouverts 7j/7 · 10h – 21h</p>
+          <h2 class="display-sm reveal">Nos <span class="hl-red marker-underline">restaurants</span></h2>
+        </header>
+        <div class="restos-grid">
+          <figure class="map reveal">
+            <svg viewBox="0 0 356 633" role="group" aria-label="Carte de Madagascar : cliquez sur une ville pour filtrer les restaurants">
+              <defs>
+                <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v8" stroke="#E61B21" stroke-width="1.2" opacity=".18"/></pattern>
+                <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+              </defs>
+              <g class="sea" aria-hidden="true">
+                <path d="M300 420 q8 -8 16 0 t16 0" /><path d="M296 470 q8 -8 16 0 t16 0"/><path d="M10 330 q8 -8 16 0 t16 0"/><path d="M20 380 q8 -8 16 0 t16 0"/><path d="M250 590 q8 -8 16 0 t16 0"/>
+                <text x="330" y="380" transform="rotate(90 330 380)">Océan Indien</text>
+              </g>
+              <g filter="url(#rough)">
+                <path class="island-shadow" d="M272.9 33.1 C277.1 35.9 282.0 49.5 287.2 60.4 C292.4 71.2 299.8 84.2 304.0 98.2 C308.2 112.2 309.3 131.1 312.4 144.4 C315.6 157.7 323.6 168.9 322.9 178.0 C322.2 187.1 313.5 197.6 308.2 199.0 C303.0 200.4 293.5 182.9 291.4 186.4 C289.3 189.9 297.0 208.8 295.6 220.0 C294.2 231.2 285.7 241.7 283.0 253.6 C280.3 265.5 283.1 276.7 279.6 291.4 C276.1 306.1 268.4 325.0 262.0 341.8 C255.6 358.6 248.3 373.3 241.0 392.2 C233.7 411.1 224.9 437.0 217.9 455.2 C210.9 473.4 205.0 486.0 199.0 501.4 C193.0 516.8 186.1 533.9 182.2 547.6 C178.4 561.2 182.2 576.0 175.9 583.3 C169.6 590.7 157.0 587.8 144.4 591.7 C131.8 595.5 113.9 607.5 100.3 606.4 C86.6 605.4 72.3 595.2 62.5 585.4 C52.7 575.6 46.0 559.8 41.5 547.6 C37.0 535.3 35.2 526.6 35.2 511.9 C35.2 497.2 37.0 475.9 41.5 459.4 C46.0 443.0 58.7 427.2 62.5 413.2 C66.3 399.2 65.3 388.0 64.6 375.4 C63.9 362.8 60.7 352.3 58.3 337.6 C55.8 322.9 50.3 301.9 49.9 287.2 C49.6 272.5 52.7 261.7 56.2 249.4 C59.7 237.2 63.9 221.8 70.9 213.7 C77.9 205.6 85.3 204.9 98.2 201.1 C111.2 197.2 136.0 195.5 148.6 190.6 C161.2 185.7 164.7 179.4 173.8 171.7 C182.9 164.0 195.9 154.5 203.2 144.4 C210.6 134.2 212.7 119.2 217.9 110.8 C223.2 102.4 228.8 101.7 234.7 94.0 C240.7 86.3 249.0 73.0 253.6 64.6 C258.1 56.2 258.8 48.8 262.0 43.6 C265.2 38.3 268.7 30.3 272.9 33.1 Z" transform="translate(6 8)"/>
+                <path class="island" d="M272.9 33.1 C277.1 35.9 282.0 49.5 287.2 60.4 C292.4 71.2 299.8 84.2 304.0 98.2 C308.2 112.2 309.3 131.1 312.4 144.4 C315.6 157.7 323.6 168.9 322.9 178.0 C322.2 187.1 313.5 197.6 308.2 199.0 C303.0 200.4 293.5 182.9 291.4 186.4 C289.3 189.9 297.0 208.8 295.6 220.0 C294.2 231.2 285.7 241.7 283.0 253.6 C280.3 265.5 283.1 276.7 279.6 291.4 C276.1 306.1 268.4 325.0 262.0 341.8 C255.6 358.6 248.3 373.3 241.0 392.2 C233.7 411.1 224.9 437.0 217.9 455.2 C210.9 473.4 205.0 486.0 199.0 501.4 C193.0 516.8 186.1 533.9 182.2 547.6 C178.4 561.2 182.2 576.0 175.9 583.3 C169.6 590.7 157.0 587.8 144.4 591.7 C131.8 595.5 113.9 607.5 100.3 606.4 C86.6 605.4 72.3 595.2 62.5 585.4 C52.7 575.6 46.0 559.8 41.5 547.6 C37.0 535.3 35.2 526.6 35.2 511.9 C35.2 497.2 37.0 475.9 41.5 459.4 C46.0 443.0 58.7 427.2 62.5 413.2 C66.3 399.2 65.3 388.0 64.6 375.4 C63.9 362.8 60.7 352.3 58.3 337.6 C55.8 322.9 50.3 301.9 49.9 287.2 C49.6 272.5 52.7 261.7 56.2 249.4 C59.7 237.2 63.9 221.8 70.9 213.7 C77.9 205.6 85.3 204.9 98.2 201.1 C111.2 197.2 136.0 195.5 148.6 190.6 C161.2 185.7 164.7 179.4 173.8 171.7 C182.9 164.0 195.9 154.5 203.2 144.4 C210.6 134.2 212.7 119.2 217.9 110.8 C223.2 102.4 228.8 101.7 234.7 94.0 C240.7 86.3 249.0 73.0 253.6 64.6 C258.1 56.2 258.8 48.8 262.0 43.6 C265.2 38.3 268.7 30.3 272.9 33.1 Z"/>
+                <path class="island-hatch" d="M272.9 33.1 C277.1 35.9 282.0 49.5 287.2 60.4 C292.4 71.2 299.8 84.2 304.0 98.2 C308.2 112.2 309.3 131.1 312.4 144.4 C315.6 157.7 323.6 168.9 322.9 178.0 C322.2 187.1 313.5 197.6 308.2 199.0 C303.0 200.4 293.5 182.9 291.4 186.4 C289.3 189.9 297.0 208.8 295.6 220.0 C294.2 231.2 285.7 241.7 283.0 253.6 C280.3 265.5 283.1 276.7 279.6 291.4 C276.1 306.1 268.4 325.0 262.0 341.8 C255.6 358.6 248.3 373.3 241.0 392.2 C233.7 411.1 224.9 437.0 217.9 455.2 C210.9 473.4 205.0 486.0 199.0 501.4 C193.0 516.8 186.1 533.9 182.2 547.6 C178.4 561.2 182.2 576.0 175.9 583.3 C169.6 590.7 157.0 587.8 144.4 591.7 C131.8 595.5 113.9 607.5 100.3 606.4 C86.6 605.4 72.3 595.2 62.5 585.4 C52.7 575.6 46.0 559.8 41.5 547.6 C37.0 535.3 35.2 526.6 35.2 511.9 C35.2 497.2 37.0 475.9 41.5 459.4 C46.0 443.0 58.7 427.2 62.5 413.2 C66.3 399.2 65.3 388.0 64.6 375.4 C63.9 362.8 60.7 352.3 58.3 337.6 C55.8 322.9 50.3 301.9 49.9 287.2 C49.6 272.5 52.7 261.7 56.2 249.4 C59.7 237.2 63.9 221.8 70.9 213.7 C77.9 205.6 85.3 204.9 98.2 201.1 C111.2 197.2 136.0 195.5 148.6 190.6 C161.2 185.7 164.7 179.4 173.8 171.7 C182.9 164.0 195.9 154.5 203.2 144.4 C210.6 134.2 212.7 119.2 217.9 110.8 C223.2 102.4 228.8 101.7 234.7 94.0 C240.7 86.3 249.0 73.0 253.6 64.6 C258.1 56.2 258.8 48.8 262.0 43.6 C265.2 38.3 268.7 30.3 272.9 33.1 Z"/>
+                <ellipse class="island" cx="243.3" cy="89.1" rx="9" ry="6"/>
+              </g>
+              <g class="pin" data-ville="Antananarivo" transform="translate(199.8 325.4)" tabindex="0" role="button" aria-pressed="false">
+                <circle class="pin-pulse" cy="-20" r="13"/>
+                <path class="pin-shape" d="M0 0C-9-11-13-17-13-22a13 13 0 1 1 26 0c0 5-4 11-13 22z"/>
+                <circle class="pin-dot" cy="-22" r="5"/>
+                <text class="pin-label" x="16" y="-16" text-anchor="start">Antananarivo</text>
+              </g>
+              <g class="pin" data-ville="Toamasina" transform="translate(278.8 293.5)" tabindex="0" role="button" aria-pressed="false">
+                <circle class="pin-pulse" cy="-20" r="13"/>
+                <path class="pin-shape" d="M0 0C-9-11-13-17-13-22a13 13 0 1 1 26 0c0 5-4 11-13 22z"/>
+                <circle class="pin-dot" cy="-22" r="5"/>
+                <text class="pin-label" x="0" y="-42" text-anchor="middle">Toamasina</text>
+              </g>
+              <g class="pin" data-ville="Mahajanga" transform="translate(149.4 191.4)" tabindex="0" role="button" aria-pressed="false">
+                <circle class="pin-pulse" cy="-20" r="13"/>
+                <path class="pin-shape" d="M0 0C-9-11-13-17-13-22a13 13 0 1 1 26 0c0 5-4 11-13 22z"/>
+                <circle class="pin-dot" cy="-22" r="5"/>
+                <text class="pin-label" x="16" y="-16" text-anchor="start">Mahajanga</text>
+              </g>
+              <g class="pin" data-ville="Nosy Be" transform="translate(231.3 91.1)" tabindex="0" role="button" aria-pressed="false">
+                <circle class="pin-pulse" cy="-20" r="13"/>
+                <path class="pin-shape" d="M0 0C-9-11-13-17-13-22a13 13 0 1 1 26 0c0 5-4 11-13 22z"/>
+                <circle class="pin-dot" cy="-22" r="5"/>
+                <text class="pin-label" x="-16" y="-16" text-anchor="end">Nosy Be</text>
+              </g>
+              <g class="pin" data-ville="Antsiranana" transform="translate(274.2 47.0)" tabindex="0" role="button" aria-pressed="false">
+                <circle class="pin-pulse" cy="-20" r="13"/>
+                <path class="pin-shape" d="M0 0C-9-11-13-17-13-22a13 13 0 1 1 26 0c0 5-4 11-13 22z"/>
+                <circle class="pin-dot" cy="-22" r="5"/>
+                <text class="pin-label" x="-16" y="-16" text-anchor="end">Antsiranana</text>
+              </g>
+              <g class="pin" data-ville="Fianarantsoa" transform="translate(181.8 432.1)" tabindex="0" role="button" aria-pressed="false">
+                <circle class="pin-pulse" cy="-20" r="13"/>
+                <path class="pin-shape" d="M0 0C-9-11-13-17-13-22a13 13 0 1 1 26 0c0 5-4 11-13 22z"/>
+                <circle class="pin-dot" cy="-22" r="5"/>
+                <text class="pin-label" x="16" y="-16" text-anchor="start">Fianarantsoa</text>
+              </g>
+              <g class="pin" data-ville="Toliara" transform="translate(38.1 511.9)" tabindex="0" role="button" aria-pressed="false">
+                <circle class="pin-pulse" cy="-20" r="13"/>
+                <path class="pin-shape" d="M0 0C-9-11-13-17-13-22a13 13 0 1 1 26 0c0 5-4 11-13 22z"/>
+                <circle class="pin-dot" cy="-22" r="5"/>
+                <text class="pin-label" x="16" y="-16" text-anchor="start">Toliara</text>
+              </g>
+              <g class="pin" data-ville="Antsirabe" transform="translate(179.7 365.7)" tabindex="0" role="button" aria-pressed="false">
+                <circle class="pin-pulse" cy="-20" r="13"/>
+                <path class="pin-shape" d="M0 0C-9-11-13-17-13-22a13 13 0 1 1 26 0c0 5-4 11-13 22z"/>
+                <circle class="pin-dot" cy="-22" r="5"/>
+                <text class="pin-label" x="16" y="-16" text-anchor="start">Antsirabe</text>
+              </g>
+              <g class="compass" transform="translate(40 70)" aria-hidden="true"><circle r="22"/><path d="M0 -30 L6 0 L0 30 L-6 0Z"/><text y="-36" text-anchor="middle">N</text></g>
+            </svg>
+            <figcaption class="note">cliquez sur une ville&nbsp;!</figcaption>
+          </figure>
+          <div class="restos-side">
+            <div class="resto-tools">
+              <div class="chips" role="group" aria-label="Filtrer par ville"></div>
+              <label class="search">
+                <span class="sr-only">Rechercher un quartier</span>
+                <input type="search" placeholder="Rechercher un quartier…" autocomplete="off">
+              </label>
+            </div>
+            <p class="resto-count" aria-live="polite"></p>
+            <ul class="resto-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FRANCHISE ============ -->
+    <section class="franchise" id="franchise">
+      <div class="wrap franchise-inner">
+        <img src="assets/img/guy-phone.webp" alt="" width="600" height="338" loading="lazy">
+        <div>
+          <h2 class="display-sm">Ouvrez votre <span class="hl-red">Gastro Pizza</span></h2>
+          <p>Vous voulez porter la marque dans votre ville ou votre pays ? Rejoignez notre réseau de franchisés et profitez de 25 ans de savoir-faire.</p>
+        </div>
+        <a class="btn btn-black btn-lg" href="mailto:info@lagastronomiepizza.com?subject=Franchise%20La%20Gastronomie%20Pizza">Devenir franchisé</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <img src="assets/img/logo.webp" alt="La Gastronomie Pizza" width="150" height="93" class="footer-logo" loading="lazy">
+        <p class="note">Bon appétit&nbsp;!</p>
+        <p>Tous les jours, 10h – 21h.</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <a class="contact-line" href="tel:+261320735026">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg></span>
+          <span><small>Téléphone</small>+261 32 07 350 26</span>
+        </a>
+        <a class="contact-line" href="mailto:info@lagastronomiepizza.com">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+          <span><small>Email</small>info@lagastronomiepizza.com</span>
+        </a>
+      </div>
+      <div>
+        <h3>Informations</h3>
+        <ul class="footer-links">
+          <li><a href="#">Politique de confidentialité</a></li>
+          <li><a href="#">Conditions d'utilisation</a></li>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">Cookies et données</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Social</h3>
+        <p>Rejoignez-nous sur</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/la.gastronomie.pizza" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 00-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></a>
+          <a href="https://www.instagram.com/lagastronomie_pizza" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3"/></svg></a>
+          <a href="https://www.tiktok.com/@lagastronomiepizza" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16 3c.4 2.6 2 4.2 4.5 4.4v3.3a8 8 0 01-4.4-1.4V15a6 6 0 11-6-6v3.4a2.7 2.7 0 102.7 2.7V3z"/></svg></a>
+          <a href="https://www.linkedin.com/company/la-gastronomie-pizza-officiel" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 9h4v12H4zM6 3a2 2 0 110 4 2 2 0 010-4zM10 9h4v1.7c.6-1 1.9-2 3.8-2 3.6 0 4.2 2.4 4.2 5.4V21h-4v-6c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1V21h-4z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <p class="copyright">© <span id="year">2026</span> La Gastronomie Pizza – Tous droits réservés</p>
+  </footer>
+
+  <script src="assets/js/data.js?v=7"></script>
+  <script src="assets/js/main.js?v=6"></script>
+</body>
 </html>
