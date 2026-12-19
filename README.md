@@ -1,23 +1,48 @@
 # La Gastronomie Pizza – site vitrine
 
-Site statique (HTML, CSS et JavaScript sans dépendance) de lagastronomiepizza.com.
+Site de lagastronomiepizza.com, construit avec [Vue 3](https://vuejs.org/) et [Vite](https://vite.dev/).
 
-## Lancer en local
+## Prérequis
+
+Node.js 20 ou plus récent (`brew install node` sur Mac).
+
+## Commandes
 
 ```bash
-python3 -m http.server 5180
+npm install        # une seule fois, installe Vue et Vite
+npm run dev        # serveur de développement sur http://127.0.0.1:5180/ (rechargement automatique)
+npm run build      # version de production dans dist/
+npm run preview    # tester la version de production en local
 ```
 
-puis ouvrir http://127.0.0.1:5180/.
+Pour mettre le site en ligne, il suffit de publier le contenu du dossier `dist/` sur n'importe quel hébergement statique.
+
+## Organisation
+
+```
+index.html                 balises <head> (titre, description, polices)
+public/img/                images, doodles et motifs (servis tels quels sous /img/…)
+src/
+  main.js                  point d'entrée : crée l'application Vue
+  App.vue                  ordre des sections de la page
+  components/              une section = un composant
+  data/carte.js            plats, prix, notes du menu, liste des restaurants
+  data/villes.js           position des villes sur la carte de Madagascar
+  stores/menu.js           catégorie du menu affichée (partagée entre sections)
+  directives/              v-reveal (apparition au scroll), v-tilt (inclinaison 3D)
+  composables/             useScrollFrame (effets liés au défilement)
+  assets/style.css         tout le style, les couleurs et les animations
+```
 
 ## Où modifier quoi
 
 | Je veux changer… | Fichier |
 |---|---|
-| Les plats, les prix, les notes sous le menu, la liste des restaurants | `assets/js/data.js` |
-| Les textes et les sections de la page | `index.html` |
-| Le style, les couleurs, les animations | `assets/css/style.css` |
-| Les interactions (menu, carte, parallax, effets au scroll) | `assets/js/main.js` |
-| Les doodles et les motifs de fond | `assets/img/doodles.svg`, `assets/img/motif-*.svg` |
+| Les plats, les prix, les notes sous le menu, la liste des restaurants | `src/data/carte.js` |
+| Ajouter une ville sur la carte | `src/data/villes.js` (+ les restaurants dans `carte.js`) |
+| Le texte d'une section | `src/components/<Section>.vue` |
+| L'ordre des sections | `src/App.vue` |
+| Le style, les couleurs, les animations | `src/assets/style.css` |
+| Les doodles et les motifs de fond | `public/img/doodles.svg`, `public/img/motif-*.svg` |
 
-Après une modification de CSS ou de JS, augmenter le numéro `?v=` dans `index.html` pour que les navigateurs ne gardent pas l'ancienne version en cache.
+Vite ajoute une empreinte aux fichiers CSS et JS à chaque build : il n'y a plus de `?v=` à changer pour vider le cache des navigateurs.
