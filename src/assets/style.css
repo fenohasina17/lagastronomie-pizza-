@@ -96,7 +96,7 @@ svg use { pointer-events: none; }
 
 /* ---------- Header ---------- */
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--lumiere-rouge); box-shadow: 0 6px 20px -8px rgba(80, 0, 0, .55); }
-.site-header::before { content: ""; position: absolute; inset: 0; background: url(../img/motif-blanc.svg) 0 0 / 360px; opacity: .6; pointer-events: none; }
+.site-header::before { content: ""; position: absolute; inset: 0; background: url(/img/motif-blanc.svg) 0 0 / 360px; opacity: .6; pointer-events: none; }
 .header-inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 78px; }
 .brand img { width: 128px; margin-block: 6px; filter: drop-shadow(0 4px 6px rgba(60, 0, 0, .35)); transition: rotate .3s; }
 .brand:hover img { rotate: -4deg; }
@@ -116,7 +116,7 @@ svg use { pointer-events: none; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; z-index: 3; background: var(--lumiere-rouge); color: var(--blanc); isolation: isolate; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(../img/motif-blanc.svg) 0 0 / 360px; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(/img/motif-blanc.svg) 0 0 / 360px; }
 .hero-rays {
   position: absolute; z-index: -1; right: -25%; top: -45%; width: 130vmax; aspect-ratio: 1; opacity: .13; pointer-events: none;
   background: repeating-conic-gradient(from 0deg, #fff3c4 0 5deg, transparent 5deg 15deg);
@@ -183,7 +183,7 @@ svg use { pointer-events: none; }
 .drip { position: absolute; left: 0; right: 0; bottom: -86px; width: 100%; height: 88px; fill: #c8141b; filter: drop-shadow(0 10px 8px rgba(80, 0, 0, .25)); pointer-events: none; }
 
 /* ---------- Bandes croisées ---------- */
-.tapes { position: relative; height: 210px; overflow: hidden; background: var(--creme) url(../img/motif-rouge.svg) 0 0 / 360px; }
+.tapes { position: relative; height: 210px; overflow: hidden; background: var(--creme) url(/img/motif-rouge.svg) 0 0 / 360px; }
 .tape { position: absolute; left: -5%; right: -5%; padding: 14px 0; overflow: hidden; box-shadow: var(--sh-2); }
 .tape-a { top: 74px; background: linear-gradient(var(--jaune), #e8b51f); color: var(--brun); rotate: -3deg; z-index: 2; }
 .tape-b { top: 98px; background: linear-gradient(#2d1a10, var(--noir)); color: var(--blanc); rotate: 2.5deg; z-index: 1; }
@@ -194,7 +194,7 @@ svg use { pointer-events: none; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- Produits phares ---------- */
-.stars-section { background: var(--creme) url(../img/motif-rouge.svg) 180px 0 / 360px; padding-top: 40px; }
+.stars-section { background: var(--creme) url(/img/motif-rouge.svg) 180px 0 / 360px; padding-top: 40px; }
 .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, minmax(260px, auto)); gap: 26px; perspective: 1200px; }
 .tile {
   --rx: 0deg; --ry: 0deg;
@@ -204,7 +204,7 @@ svg use { pointer-events: none; }
   transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; transition: transform .25s ease-out, box-shadow .25s, opacity .7s;
 }
 .tile:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -40px 60px -30px rgba(0, 0, 0, .25), var(--sh-3); }
-.tile-motif { position: absolute; inset: 0; border-radius: inherit; z-index: -1; background: url(../img/motif-blanc.svg) 0 0 / 300px; opacity: .8; }
+.tile-motif { position: absolute; inset: 0; border-radius: inherit; z-index: -1; background: url(/img/motif-blanc.svg) 0 0 / 300px; opacity: .8; }
 .tile h3 { font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1; text-shadow: 0 3px 0 rgba(0, 0, 0, .18); transform: translateZ(30px); }
 .tile p { font-size: .9rem; max-width: 15ch; margin: 8px 0 16px; opacity: .95; transform: translateZ(20px); }
 .tile-tag { background: var(--jaune); color: var(--brun); padding: 3px 12px; rotate: -5deg; margin-bottom: 14px; border-radius: 4px; box-shadow: var(--sh-1); transform: translateZ(40px); }
@@ -222,7 +222,7 @@ svg use { pointer-events: none; }
 .tile-burger { background: radial-gradient(90% 90% at 80% 90%, #5a3220 0%, #2a170d 55%, #140a05 100%); }
 .tile-burger img { width: 58%; right: -14%; bottom: -24%; }
 .tile-tacos { background: radial-gradient(90% 90% at 80% 80%, #ffe27a, var(--jaune) 50%, #e3a414); color: var(--brun); }
-.tile-tacos .tile-motif, .tile-glace .tile-motif { background-image: url(../img/motif-rouge.svg); opacity: .9; }
+.tile-tacos .tile-motif, .tile-glace .tile-motif { background-image: url(/img/motif-rouge.svg); opacity: .9; }
 .tile-tacos img { width: 34%; right: 2%; bottom: -14%; rotate: 8deg; }
 .tile-glace { background: radial-gradient(90% 90% at 80% 80%, #ffe3ec, #f7c4d4 55%, #e99ab3); color: var(--brun); }
 .tile-glace img, .tile-jus img { width: 52%; right: -10%; bottom: -12%; border-radius: 18px; rotate: 9deg; }
@@ -249,10 +249,10 @@ svg use { pointer-events: none; }
 .service p { font-size: .92rem; color: var(--gris); margin: 0; }
 
 /* ---------- Menu (ardoise papier épinglée) ---------- */
-.menu { background: var(--creme) url(../img/motif-rouge.svg) 0 0 / 360px; }
+.menu { background: var(--creme) url(/img/motif-rouge.svg) 0 0 / 360px; }
 .menu::before { /* nappe vichy festonnée */
   content: ""; position: absolute; inset: 0 0 auto; height: 34px;
-  background: url(../img/pattern-vichy.webp) 0 0 / 110px;
+  background: url(/img/pattern-vichy.webp) 0 0 / 110px;
   -webkit-mask: radial-gradient(circle at 14px 34px, transparent 12px, #000 13px) 0 0 / 28px 34px repeat-x;
   mask: radial-gradient(circle at 14px 34px, transparent 12px, #000 13px) 0 0 / 28px 34px repeat-x;
 }
@@ -289,7 +289,7 @@ svg use { pointer-events: none; }
   position: sticky; top: 100px; text-align: center; color: var(--blanc); border-radius: 28px; padding: 26px 24px 30px; isolation: isolate;
   background: radial-gradient(100% 80% at 50% 30%, #ff5a4a, var(--rouge) 50%, var(--rouge-fonce)); box-shadow: var(--sh-3);
 }
-.menu-feature::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; background: url(../img/motif-blanc.svg) 0 0 / 300px; }
+.menu-feature::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; background: url(/img/motif-blanc.svg) 0 0 / 300px; }
 .feature-plate {
   width: 92%; aspect-ratio: 1; margin: 14px auto 14px; border-radius: 50%; display: grid; place-items: center;
   background: radial-gradient(circle at 40% 35%, #c98a4a, #8a5220 70%, #5a3210); box-shadow: inset 0 -10px 20px rgba(0, 0, 0, .35), 0 16px 26px -8px rgba(40, 0, 0, .6);
@@ -304,7 +304,7 @@ svg use { pointer-events: none; }
 
 /* ---------- Pack Bomba (explose au scroll, --p de 0 à 1) ---------- */
 .bomba { --p: 0; position: relative; background: var(--lumiere-rouge); color: var(--blanc); overflow: hidden; isolation: isolate; }
-.bomba::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(../img/motif-blanc.svg) 0 0 / 360px; }
+.bomba::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(/img/motif-blanc.svg) 0 0 / 360px; }
 .bomba-grid { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 30px; min-height: 560px; padding-block: 70px; }
 .bomba-title { font-family: var(--font-display); text-transform: uppercase; font-weight: 400; font-style: italic; line-height: .86; margin: 18px 0 18px; font-size: clamp(3rem, 7vw, 5.6rem); text-shadow: 0 4px 0 rgba(120, 0, 0, .4); }
 .bomba-title span { display: block; }
@@ -342,7 +342,7 @@ svg use { pointer-events: none; }
 
 /* ---------- Histoire ---------- */
 .story { background: radial-gradient(80% 70% at 20% 30%, #3b2114 0%, #1b0f0a 60%, #110905 100%); color: var(--blanc); overflow: hidden; }
-.story::before { content: ""; position: absolute; inset: 0; background: url(../img/motif-noir.svg) 0 0 / 360px; pointer-events: none; }
+.story::before { content: ""; position: absolute; inset: 0; background: url(/img/motif-noir.svg) 0 0 / 360px; pointer-events: none; }
 .story-grid { position: relative; display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
 .story-art { position: relative; }
 .kiosk { width: 100%; max-width: 460px; margin-inline: auto; display: block; overflow: visible; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .5)); }
@@ -357,7 +357,7 @@ svg use { pointer-events: none; }
 .timeline b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.8rem; color: var(--jaune); text-transform: uppercase; line-height: 1.1; }
 
 /* ---------- Restaurants + carte illustrée ---------- */
-.restos { background: var(--creme) url(../img/motif-rouge.svg) 90px 40px / 360px; }
+.restos { background: var(--creme) url(/img/motif-rouge.svg) 90px 40px / 360px; }
 .restos-grid { display: grid; grid-template-columns: minmax(280px, 400px) 1fr; gap: clamp(30px, 5vw, 60px); align-items: start; }
 .map { margin: 0; position: sticky; top: 100px; padding: 18px; border-radius: 30px; background: radial-gradient(circle at 50% 45%, #e3f2fb 0%, #c4e2f3 70%, #a8d2ea 100%); box-shadow: inset 0 0 0 6px #fff, var(--sh-2); }
 .map svg { width: 100%; height: auto; overflow: visible; display: block; }
@@ -401,7 +401,7 @@ svg use { pointer-events: none; }
 
 /* ---------- Franchise ---------- */
 .franchise { position: relative; background: radial-gradient(90% 120% at 20% 50%, #ffe27a, var(--jaune) 50%, #e3a414); isolation: isolate; box-shadow: inset 0 10px 20px -10px rgba(0, 0, 0, .2); }
-.franchise::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(../img/motif-rouge.svg) 0 0 / 360px; }
+.franchise::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(/img/motif-rouge.svg) 0 0 / 360px; }
 .franchise-inner { display: grid; grid-template-columns: 220px 1fr auto; gap: 30px; align-items: center; padding-block: 40px; }
 .franchise-inner img { align-self: end; margin-bottom: -40px; filter: drop-shadow(0 10px 14px rgba(100, 50, 0, .4)); }
 .franchise .display-sm { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 8px; color: var(--brun); }
@@ -409,7 +409,7 @@ svg use { pointer-events: none; }
 
 /* ---------- Footer ---------- */
 .site-footer { position: relative; background: var(--noir); color: var(--blanc); padding: 70px 0 24px; overflow: hidden; }
-.site-footer::before { content: ""; position: absolute; inset: 0; background: url(../img/motif-noir.svg) 0 0 / 360px; pointer-events: none; }
+.site-footer::before { content: ""; position: absolute; inset: 0; background: url(/img/motif-noir.svg) 0 0 / 360px; pointer-events: none; }
 .footer-grid { position: relative; display: grid; grid-template-columns: 1fr 1.2fr 1fr 1fr; gap: 36px; }
 .footer-logo { width: 150px; margin-bottom: 8px; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .5)); }
 .site-footer .note { color: var(--jaune); font-size: 1.3rem; }

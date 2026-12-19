@@ -4,7 +4,7 @@
 //   prix: [35000, 25000]             → pizza GM (grand modèle) / MM (moyen modèle)
 //   variantes: [["Sucrée", 12000]]   → plusieurs versions d'un même plat
 //   apartir: true                    → « à partir de »
-window.GASTRO = {
+const GASTRO = {
   menu: {
     pizzas: [
       { nom: "Pizza du mois : Pistou", desc: "Sauce pistou, saucisse fumée, terrine de viande, poivron rouge, fromage, pepperoni.", prix: 35000, tag: "Pizza du mois" },
@@ -83,3 +83,5 @@ window.GASTRO = {
     ["Morondava", "Morondava"], ["Ihosy", "Ihosy"]
   ]
 };
+
+export const { menu, notes, restos } = GASTRO;

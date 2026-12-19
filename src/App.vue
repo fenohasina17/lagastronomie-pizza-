@@ -1,0 +1,30 @@
+<script setup>
+import SiteHeader from "./components/SiteHeader.vue";
+import HeroSection from "./components/HeroSection.vue";
+import TapesBand from "./components/TapesBand.vue";
+import ProductsBento from "./components/ProductsBento.vue";
+import ServicesSection from "./components/ServicesSection.vue";
+import MenuSection from "./components/MenuSection.vue";
+import PackBomba from "./components/PackBomba.vue";
+import StorySection from "./components/StorySection.vue";
+import RestaurantsSection from "./components/RestaurantsSection.vue";
+import FranchiseSection from "./components/FranchiseSection.vue";
+import SiteFooter from "./components/SiteFooter.vue";
+</script>
+
+<template>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <SiteHeader />
+  <main id="contenu">
+    <HeroSection />
+    <TapesBand />
+    <ProductsBento />
+    <ServicesSection />
+    <MenuSection />
+    <PackBomba />
+    <StorySection />
+    <RestaurantsSection />
+    <FranchiseSection />
+  </main>
+  <SiteFooter />
+</template>
