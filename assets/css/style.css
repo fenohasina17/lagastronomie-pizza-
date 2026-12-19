@@ -31,7 +31,9 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; overflow-x: hidden; overflow-x: clip; }
+/* Rien ne doit dépasser sur les côtés (pas de balayage horizontal sur mobile) */
+main > section, .hero, .site-footer { overflow-x: clip; }
 body {
   margin: 0; font-family: var(--font-body); color: var(--noir); background: var(--creme);
   line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip;
@@ -449,7 +451,8 @@ svg use { pointer-events: none; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .bento { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: minmax(240px, auto); }
   .tile-pizza { grid-row: span 1; min-height: 360px; }
-  .restos-grid { grid-template-columns: 1fr; }
+  .restos-grid { grid-template-columns: minmax(0, 1fr); }
+  .restos-grid > * { min-width: 0; }
   .map { position: relative; top: 0; max-width: 420px; margin-inline: auto; width: 100%; }
 }
 
