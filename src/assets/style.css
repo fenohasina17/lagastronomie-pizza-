@@ -633,3 +633,7 @@ svg use { pointer-events: none; }
 .sans-whatsapp p { width: 100%; margin: 0; font: 400 1rem var(--font-hand); color: var(--rouge); }
 .sans-whatsapp .btn { flex: 1 1 140px; justify-content: center; padding: 11px 14px; font-size: 1rem; }
 .sans-whatsapp small { width: 100%; text-align: center; color: var(--gris); font-size: .8rem; }
+.commande-done .merci { padding: 14px 16px; border-radius: 16px; background: #fff; box-shadow: var(--sh-1); }
+.commande-done .merci p { margin: 0; }
+.commande-done .merci-titre { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.1; text-transform: uppercase; color: var(--rouge); margin-bottom: 8px !important; }
+.commande-done .merci-signature { margin-top: 12px !important; font: 400 1.15rem var(--font-hand); color: var(--rouge); }

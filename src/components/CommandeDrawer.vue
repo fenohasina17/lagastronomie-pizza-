@@ -110,7 +110,12 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
       <!-- ===== Confirmation ===== -->
       <section v-if="envoye" class="commande-body commande-done">
         <p class="big">Votre commande est prête {{ envoye === "sms" ? "en SMS" : "dans WhatsApp" }}&nbsp;!</p>
-        <p>Appuyez sur <strong>Envoyer</strong> dans {{ envoye === "sms" ? "vos Messages" : "WhatsApp" }} : le restaurant <strong>{{ resto.nom }}</strong> vous répondra pour confirmer la commande, le délai et les frais de livraison.</p>
+        <p>Appuyez sur <strong>Envoyer</strong> dans {{ envoye === "sms" ? "vos Messages" : "WhatsApp" }}.</p>
+        <div class="merci">
+          <p class="merci-titre">Merci, c'est presque dans votre assiette&nbsp;!</p>
+          <p>Notre équipe de <strong>{{ resto.nom }}</strong> vous appelle très vite pour confirmer votre commande et vous annoncer les frais de livraison. Pendant ce temps, on fait chauffer le four&nbsp;!</p>
+          <p class="merci-signature">Toute l'équipe La Gastronomie Pizza vous souhaite une excellente journée… et bon appétit&nbsp;!</p>
+        </div>
         <p class="muted">
           {{ envoye === "sms" ? "Les Messages ne se sont pas ouverts" : "WhatsApp ne s'est pas ouvert" }}&nbsp;?
           <a v-if="envoye === 'sms'" :href="lienSms()">Ouvrir le SMS</a>
@@ -208,7 +213,7 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
           <input v-model="joindrePosition" type="checkbox">
           <span>Joindre ma position GPS pour aider le livreur</span>
         </label>
-        <p class="pay">Paiement à la livraison. Le restaurant vous confirme le délai et les frais de livraison.</p>
+        <p class="pay">Paiement à la livraison. Le point de vente vous appellera pour confirmer la commande et les frais de livraison.</p>
         <div class="sans-whatsapp">
           <p>Pas de WhatsApp&nbsp;?</p>
           <button type="button" class="btn btn-white" @click="envoyer('sms')">
