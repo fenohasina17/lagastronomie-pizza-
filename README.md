@@ -38,11 +38,22 @@ src/
 
 | Je veux changer… | Fichier |
 |---|---|
-| Les plats, les prix, les notes sous le menu, la liste des restaurants | `src/data/carte.js` |
-| Ajouter une ville sur la carte | `src/data/villes.js` (+ les restaurants dans `carte.js`) |
+| Les plats, les prix, les notes sous le menu | `src/data/carte.js` |
+| Les restaurants, leur position GPS, leur numéro WhatsApp de commande | `src/data/restos.js` |
+| Ajouter une ville sur la carte | `src/data/villes.js` (+ les restaurants dans `restos.js`) |
+| Le message de commande envoyé sur WhatsApp | `src/stores/commande.js` |
 | Le texte d'une section | `src/components/<Section>.vue` |
 | L'ordre des sections | `src/App.vue` |
 | Le style, les couleurs, les animations | `src/assets/style.css` |
 | Les doodles et les motifs de fond | `public/img/doodles.svg`, `public/img/motif-*.svg` |
+
+## Commande en ligne
+
+Le client remplit son panier depuis le menu, choisit un restaurant (le site lui propose les plus proches s'il accepte d'être localisé, sinon il choisit sa ville), puis donne son adresse de livraison. Le site ouvre alors WhatsApp avec la commande déjà rédigée, adressée au numéro du restaurant choisi ; le client n'a plus qu'à appuyer sur Envoyer. Les clients sans WhatsApp peuvent envoyer la même commande par SMS (l'application Messages s'ouvre avec le texte prêt) ou appeler le restaurant. Paiement à la livraison. Aucun serveur n'est nécessaire.
+
+À compléter dans `src/data/restos.js` :
+- `whatsapp` : le numéro WhatsApp de chaque restaurant (sinon la commande part au numéro général `WHATSAPP_GENERAL`) ;
+- `telephone` : le numéro qui reçoit les SMS et les appels (sinon `TELEPHONE_GENERAL`) ;
+- `lat` / `lng` : les positions actuelles sont approximatives (centre du quartier).
 
 Vite ajoute une empreinte aux fichiers CSS et JS à chaque build : il n'y a plus de `?v=` à changer pour vider le cache des navigateurs.

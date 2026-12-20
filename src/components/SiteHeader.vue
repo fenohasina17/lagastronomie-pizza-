@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from "vue";
+import { ouvrir, nbArticles } from "../stores/commande.js";
 
 const open = ref(false);
 const onKey = (e) => { if (e.key === "Escape") open.value = false; };
@@ -27,9 +28,10 @@ const liens = [
       </button>
       <nav id="nav" class="nav" :class="{ open }" @click="(e) => { if (e.target.closest('a')) open = false }">
         <a v-for="[href, label] in liens" :key="href" :href="href">{{ label }}</a>
-        <a href="tel:+261320735026" class="btn btn-yellow nav-cta">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg>
-          Commander
+        <!-- panier vide : on emmène au menu ; sinon on ouvre la commande -->
+        <a href="#menu" class="btn btn-yellow nav-cta" @click="(e) => { if (nbArticles) { e.preventDefault(); ouvrir() } }">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 100 4 2 2 0 000-4zm10 0a2 2 0 100 4 2 2 0 000-4zM5.2 4H2V2h4.8l.9 2H21l-3.4 8.2a2 2 0 01-1.8 1.3H8.1l-.9 1.7V16H19v2H7a2 2 0 01-1.8-2.9l1.4-2.6L5.2 4z"/></svg>
+          Commander<span v-if="nbArticles" class="nav-count">{{ nbArticles }}</span>
         </a>
       </nav>
     </div>

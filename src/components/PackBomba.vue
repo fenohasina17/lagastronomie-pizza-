@@ -2,6 +2,10 @@
 import { ref } from "vue";
 import DoodleIcon from "./DoodleIcon.vue";
 import { categorie } from "../stores/menu.js";
+import { ajouter } from "../stores/commande.js";
+import { menu } from "../data/carte.js";
+
+const pack = menu.fastfood.find((p) => p.nom === "Pack Bomba");
 import { useScrollFrame } from "../composables/useScrollFrame.js";
 
 // --p passe de 0 à 1 pendant que la section traverse l'écran : le plateau pivote et les doodles « explosent ».
@@ -27,7 +31,10 @@ const bits = ["cup", "chili", "fries", "sparkle", "heart", "star"];
           <li v-for="item in contenu" :key="item">{{ item }}</li>
         </ul>
         <p class="bomba-price">32 000 <small>Ar</small></p>
-        <a href="#menu" class="btn btn-yellow btn-lg" @click="categorie = 'fastfood'">Voir le fast-food</a>
+        <div class="bomba-ctas">
+          <button v-if="pack" type="button" class="btn btn-yellow btn-lg" @click="ajouter(pack)">Ajouter au panier</button>
+          <a href="#menu" class="btn btn-white btn-lg" @click="categorie = 'fastfood'">Voir le fast-food</a>
+        </div>
       </div>
       <div class="bomba-visual">
         <span class="boom" aria-hidden="true"></span>
