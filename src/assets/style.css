@@ -504,3 +504,136 @@ svg use { pointer-events: none; }
   .resto h3 { font-size: .92rem; }
   .tape-track { font-size: 1.35rem; } .tape-track svg { width: 30px; height: 30px; }
 }
+
+/* =========================================================
+   Commande en ligne : boutons d'ajout, panier flottant, volet
+   ========================================================= */
+.dish-add { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.dish-add button {
+  display: inline-flex; align-items: center; gap: 5px; border: 0; cursor: pointer;
+  font: 700 .78rem var(--font-body); padding: 5px 12px 5px 9px; border-radius: 999px;
+  background: var(--rouge); color: #fff; box-shadow: 0 3px 0 #7e090e; transition: transform .12s, background .2s;
+}
+.dish-add button span { font-size: 1rem; line-height: 1; }
+.dish-add button:hover { transform: translateY(-1px); }
+.dish-add button:active { transform: translateY(2px); box-shadow: 0 1px 0 #7e090e; }
+.dish-add button.done { background: var(--vert); box-shadow: 0 3px 0 #0a5e27; }
+
+.nav-count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--rouge); color: #fff; font: 700 .75rem var(--font-body); }
+.bomba-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.resto-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 8px; }
+.resto-actions a { margin-top: 0; }
+.resto-order { border: 0; cursor: pointer; font: 700 .8rem var(--font-body); padding: 6px 12px; border-radius: 999px; background: var(--jaune); color: var(--brun); box-shadow: 0 3px 0 var(--jaune-fonce); }
+.resto-order:active { translate: 0 2px; box-shadow: 0 1px 0 var(--jaune-fonce); }
+
+/* Panier flottant */
+.cart-fab {
+  position: fixed; z-index: 60; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 10px; border: 0; cursor: pointer; padding: 12px 20px 12px 14px; border-radius: 999px;
+  background: linear-gradient(#ff4a3d, var(--rouge)); color: #fff; font: 700 1rem var(--font-body);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35), 0 5px 0 #7e090e, var(--sh-3);
+}
+.cart-fab svg { width: 24px; height: 24px; fill: currentColor; }
+.cart-count { display: grid; place-items: center; min-width: 26px; height: 26px; border-radius: 999px; background: var(--jaune); color: var(--brun); font-size: .85rem; }
+.cart-pop-enter-active { animation: cart-bump .45s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes cart-bump { from { scale: .7; } }
+
+/* Volet de commande (dialog natif : piège le focus et se ferme avec Échap) */
+.commande {
+  margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(460px, 100vw); max-width: none; padding: 0; border: 0;
+  background: var(--creme); color: var(--noir); box-shadow: var(--sh-3);
+}
+.commande[open] { animation: slide-in .35s cubic-bezier(.2, 1, .3, 1); }
+.commande::backdrop { background: rgba(27, 15, 10, .55); backdrop-filter: blur(3px); }
+@keyframes slide-in { from { translate: 100% 0; } }
+.commande-inner { display: flex; flex-direction: column; height: 100%; }
+.commande-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; background: var(--lumiere-rouge); color: #fff; }
+.commande-head h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.9rem; text-transform: uppercase; margin: 0; letter-spacing: .01em; }
+.commande-close { border: 0; background: rgba(255, 255, 255, .18); color: #fff; width: 40px; height: 40px; border-radius: 50%; font-size: 1.8rem; line-height: 1; cursor: pointer; }
+.commande-steps { list-style: none; display: flex; gap: 6px; margin: 0; padding: 14px 22px 0; }
+.commande-steps li { flex: 1; }
+.commande-steps button { width: 100%; border: 0; background: none; padding: 0 0 8px; font: 600 .8rem var(--font-body); color: var(--gris); border-bottom: 3px solid #e7d9c4; cursor: pointer; text-align: left; }
+.commande-steps button:disabled { cursor: default; opacity: .7; }
+.commande-steps .ok button { color: var(--vert); border-color: var(--vert); }
+.commande-steps .on button { color: var(--rouge); border-color: var(--rouge); }
+.commande-body { flex: 1; overflow-y: auto; padding: 18px 22px; overscroll-behavior: contain; }
+.commande-empty, .commande-intro { color: var(--gris); }
+.commande-empty a { color: var(--rouge); font-weight: 700; }
+
+.panier { list-style: none; margin: 0; padding: 0; }
+.panier li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px dashed rgba(42, 22, 8, .18); }
+.panier-nom { font-weight: 600; }
+.panier-nom small { display: block; font-size: .75rem; color: var(--gris); }
+.panier-prix { font-family: var(--font-display); font-size: 1.15rem; color: var(--rouge); min-width: 70px; text-align: right; }
+.qte { display: inline-flex; align-items: center; gap: 2px; background: #fff; border-radius: 999px; box-shadow: var(--sh-1); }
+.qte button { width: 32px; height: 32px; border: 0; background: none; font-size: 1.15rem; font-weight: 700; cursor: pointer; color: var(--rouge); }
+.qte output { min-width: 20px; text-align: center; font-weight: 700; }
+
+.locate { width: 100%; justify-content: center; }
+.locate svg { width: 20px; height: 20px; }
+.commande-error, .commande-warn { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; font-size: .88rem; }
+.commande-error { background: #fde3e1; color: var(--rouge-fonce); }
+.commande-warn { background: #fff1c4; color: var(--brun); }
+.commande-or { margin: 22px 0 10px; font: 400 1rem var(--font-hand); color: var(--rouge); }
+.commande .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.resto-pick { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.resto-pick button {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; cursor: pointer;
+  border: 2px solid transparent; border-radius: 16px; padding: 12px 14px; background: #fff; box-shadow: var(--sh-1); font: inherit; color: inherit;
+}
+.resto-pick button[aria-pressed="true"] { border-color: var(--rouge); }
+.resto-pick small { display: block; font-size: .7rem; font-weight: 700; text-transform: uppercase; color: var(--rouge); letter-spacing: .06em; }
+.resto-pick .km { font-size: .8rem; font-weight: 700; color: var(--vert); white-space: nowrap; }
+
+.livraison { display: grid; gap: 14px; align-content: start; }
+.livraison label { display: grid; gap: 5px; font-weight: 600; font-size: .9rem; }
+.livraison em { font-style: normal; font-weight: 400; color: var(--gris); }
+.livraison input:not([type="checkbox"]), .livraison textarea {
+  font: 400 1rem var(--font-body); padding: 11px 14px; border-radius: 12px; border: 2px solid #e7d9c4; background: #fff; color: var(--noir); width: 100%;
+}
+.livraison input:focus-visible, .livraison textarea:focus-visible { outline: none; border-color: var(--jaune-fonce); }
+.livraison [aria-invalid="true"] { border-color: var(--rouge) !important; }
+.field-error { color: var(--rouge-fonce); font-weight: 500; }
+.livraison .check { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+.livraison .check input { width: 20px; height: 20px; accent-color: var(--rouge); }
+.resto-choisi { margin: 0; padding: 12px 14px; border-radius: 14px; background: #fff; box-shadow: var(--sh-1); }
+.resto-choisi small { color: var(--gris); }
+.link { border: 0; background: none; padding: 0; margin-left: 6px; color: var(--rouge); font: 700 .85rem var(--font-body); text-decoration: underline; cursor: pointer; }
+.pay { margin: 0; font-size: .85rem; color: var(--gris); }
+
+.commande-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 22px max(16px, env(safe-area-inset-bottom)); border-top: 1px solid #e7d9c4; background: #fffaf0; }
+.commande-foot .btn:disabled { opacity: .5; pointer-events: none; }
+.commande-total { margin: 0; display: grid; line-height: 1.1; }
+.commande-total span { font-size: .8rem; color: var(--gris); }
+.commande-total b { font-family: var(--font-display); font-weight: 400; font-size: 1.7rem; color: var(--rouge); }
+.commande-total small { font-size: .9rem; }
+.btn-whatsapp { background: linear-gradient(#3fdc75, #1fae55); color: #fff; --btn-depth: #0f6b32; }
+.btn-whatsapp svg { width: 20px; height: 20px; }
+.commande-done .big { font-family: var(--font-display); font-size: 2rem; line-height: 1.05; text-transform: uppercase; color: var(--vert); margin-top: 6px; }
+.commande-done .muted { font-size: .85rem; color: var(--gris); }
+.commande-done .muted a { color: var(--rouge); font-weight: 700; }
+.commande-done .commande-foot { padding: 18px 0 0; border: 0; background: none; justify-content: flex-start; }
+
+@media (max-width: 560px) {
+  .commande { width: 100vw; height: 92dvh; margin: auto 0 0; border-radius: 22px 22px 0 0; }
+  .commande[open] { animation-name: slide-up; }
+  .commande-head { border-radius: 22px 22px 0 0; }
+  .cart-fab { left: 16px; right: 16px; justify-content: center; }
+  .site-footer { padding-bottom: 96px; } /* le panier flottant ne cache pas le bas de page */
+  .commande-foot .btn { flex: 1; justify-content: center; }
+}
+@keyframes slide-up { from { translate: 0 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .commande[open], .cart-pop-enter-active { animation: none; }
+}
+
+/* Clients sans WhatsApp : SMS ou appel */
+.sans-whatsapp { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px; border-radius: 16px; background: #fff; box-shadow: var(--sh-1); }
+.sans-whatsapp p { width: 100%; margin: 0; font: 400 1rem var(--font-hand); color: var(--rouge); }
+.sans-whatsapp .btn { flex: 1 1 140px; justify-content: center; padding: 11px 14px; font-size: 1rem; }
+.sans-whatsapp small { width: 100%; text-align: center; color: var(--gris); font-size: .8rem; }
+.commande-done .merci { padding: 14px 16px; border-radius: 16px; background: #fff; box-shadow: var(--sh-1); }
+.commande-done .merci p { margin: 0; }
+.commande-done .merci-titre { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.1; text-transform: uppercase; color: var(--rouge); margin-bottom: 8px !important; }
+.commande-done .merci-signature { margin-top: 12px !important; font: 400 1.15rem var(--font-hand); color: var(--rouge); }

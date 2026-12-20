@@ -1,10 +1,11 @@
 <script setup>
 import { ref, computed } from "vue";
 import MadagascarMap from "./MadagascarMap.vue";
-import { restos } from "../data/carte.js";
+import { restos } from "../data/restos.js";
+import { ouvrir } from "../stores/commande.js";
 
-const villes = [...new Set(restos.map((r) => r[0]))];
-const compte = (v) => v === "Toutes" ? restos.length : restos.filter((r) => r[0] === v).length;
+const villes = [...new Set(restos.map((r) => r.ville))];
+const compte = (v) => v === "Toutes" ? restos.length : restos.filter((r) => r.ville === v).length;
 
 const ville = ref("Toutes");
 const recherche = ref("");
@@ -13,7 +14,7 @@ const choisir = (v) => { ville.value = ville.value === v && v !== "Toutes" ? "To
 
 const liste = computed(() => {
   const q = recherche.value.trim().toLowerCase();
-  return restos.filter(([v, nom]) =>
+  return restos.filter(({ ville: v, nom }) =>
     (ville.value === "Toutes" || v === ville.value) && (!q || `${v} ${nom}`.toLowerCase().includes(q)));
 });
 const resume = computed(() => {
@@ -48,11 +49,14 @@ const itineraire = (v, nom) => `https://www.google.com/maps/search/${encodeURICo
           </div>
           <p class="resto-count" aria-live="polite">{{ resume }}</p>
           <ul class="resto-list">
-            <li v-for="([v, nom, flag], i) in liste" :key="`${ville}-${v}-${nom}`" class="resto" :style="{ animationDelay: `${Math.min(i, 12) * 25}ms` }">
-              <small>{{ v }}</small>
-              <h3>{{ nom }}</h3>
-              <span v-if="flag" class="flag">{{ flags[flag] }}</span>
-              <a :href="itineraire(v, nom)" target="_blank" rel="noopener">Itinéraire →</a>
+            <li v-for="(r, i) in liste" :key="`${ville}-${r.id}`" class="resto" :style="{ animationDelay: `${Math.min(i, 12) * 25}ms` }">
+              <small>{{ r.ville }}</small>
+              <h3>{{ r.nom }}</h3>
+              <span v-if="r.flag" class="flag">{{ flags[r.flag] }}</span>
+              <div class="resto-actions">
+                <button type="button" class="resto-order" @click="ouvrir(r.id)">Commander ici</button>
+                <a :href="itineraire(r.ville, r.nom)" target="_blank" rel="noopener">Itinéraire →</a>
+              </div>
             </li>
           </ul>
         </div>

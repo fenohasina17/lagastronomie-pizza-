@@ -66,22 +66,7 @@ const GASTRO = {
   notes: {
     pizzas: "Pizzas cuites au feu de bois · GM = grand modèle · MM = moyen modèle",
     plats: "Barquette rouge pour les plats à emporter :\u00a0+\u00a03\u00a0000\u00a0Ar"
-  },
-
-  // Liste du site actuel : les adresses précises et téléphones par point de vente restent à collecter.
-  restos: [
-    ["Antananarivo", "Analakely – Pietra"], ["Antananarivo", "Analakely – Arcades"], ["Antananarivo", "By Pass Drive (Alasora)", "drive"],
-    ["Antananarivo", "67 ha"], ["Antananarivo", "Bypass"], ["Antananarivo", "Analamahitsy"], ["Antananarivo", "Andoharanofotsy"],
-    ["Antananarivo", "Sabotsy Namehana"], ["Antananarivo", "Andranomena"], ["Antananarivo", "Mahamasina"], ["Antananarivo", "Soanierana"],
-    ["Antananarivo", "Antanimora"], ["Antananarivo", "Ankadindramamy"], ["Antananarivo", "Ampitatafika"], ["Antananarivo", "Tanjombato"],
-    ["Antananarivo", "Antanimena", "historique"], ["Antananarivo", "Itaosy"], ["Antananarivo", "Ivato"], ["Antananarivo", "Talatamaty"],
-    ["Toamasina", "Tanambao V"], ["Toamasina", "Bateau Ivre"], ["Toamasina", "Bazary Kely"], ["Toamasina", "Bazary Be"],
-    ["Mahajanga", "Bord de mer"], ["Mahajanga", "Cathédrale"], ["Mahajanga", "Tsaramandroso"],
-    ["Nosy Be", "Hell-Ville"], ["Nosy Be", "Hell-Ville Centre (parking Dar es Salam)"],
-    ["Antsiranana", "Diégo"], ["Fianarantsoa", "Fianarantsoa"], ["Toliara", "Tuléar"],
-    ["Antsirabe", "Impérial"], ["Antsirabe", "Cathédrale"], ["Antsirabe", "Ambohimena"],
-    ["Morondava", "Morondava"], ["Ihosy", "Ihosy"]
-  ]
+  }
 };
 
-export const { menu, notes, restos } = GASTRO;
+export const { menu, notes } = GASTRO;

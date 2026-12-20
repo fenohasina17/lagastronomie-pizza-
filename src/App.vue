@@ -10,6 +10,8 @@ import StorySection from "./components/StorySection.vue";
 import RestaurantsSection from "./components/RestaurantsSection.vue";
 import FranchiseSection from "./components/FranchiseSection.vue";
 import SiteFooter from "./components/SiteFooter.vue";
+import CartButton from "./components/CartButton.vue";
+import CommandeDrawer from "./components/CommandeDrawer.vue";
 </script>
 
 <template>
@@ -27,4 +29,6 @@ import SiteFooter from "./components/SiteFooter.vue";
     <FranchiseSection />
   </main>
   <SiteFooter />
+  <CartButton />
+  <CommandeDrawer />
 </template>
