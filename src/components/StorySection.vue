@@ -1,3 +1,7 @@
+<script setup>
+import { nbRestos, nbVilles } from "../data/restos.js";
+</script>
+
 <template>
   <section class="section story" id="histoire">
     <div class="wrap story-grid">
@@ -31,11 +35,11 @@
       <div>
         <h2 class="display-sm" v-reveal>D'une cabane de 9&nbsp;m² à <span class="hl-yellow-text">la plus grande chaîne</span> de Madagascar</h2>
         <p v-reveal>En 2001, Ambinintsoa Randrianaivo, dit <strong>Chef Mbinina</strong>, ouvre un petit kiosque en bois à Antanimena avec sa femme : trois marmites de sauce, deux pelles à pizza et une idée fixe, la pizza à emporter pour tous.</p>
-        <p v-reveal>Vingt-cinq ans plus tard, La Gastronomie Pizza est présente dans plus de 35 restaurants et dans les grandes villes de l'île, avec ses propres unités de production. La recette, elle, n'a pas changé : des sauces au goût malgache, des portions généreuses et des prix pour tout le monde.</p>
+        <p v-reveal>Vingt-cinq ans plus tard, La Gastronomie Pizza est présente dans {{ nbRestos }} restaurants et dans les grandes villes de l'île, avec ses propres unités de production. La recette, elle, n'a pas changé : des sauces au goût malgache, des portions généreuses et des prix pour tout le monde.</p>
         <ol class="timeline">
           <li v-reveal><b>2001</b><span>Premier kiosque à Antanimena, Antananarivo.</span></li>
           <li v-reveal><b>2008</b><span>Chef Mbinina reçoit le Trophée des jeunes entrepreneurs.</span></li>
-          <li v-reveal><b>Aujourd'hui</b><span>36 restaurants dans 10 villes, de Diégo à Tuléar, et 2 000 à 3 000 pizzas servies chaque jour.</span></li>
+          <li v-reveal><b>Aujourd'hui</b><span>{{ nbRestos }} restaurants dans {{ nbVilles }} villes, de Diégo à Tuléar, et 2 000 à 3 000 pizzas servies chaque jour.</span></li>
           <li v-reveal><b>Demain</b><span>La marque se développe en franchise, à Madagascar et à l'international.</span></li>
         </ol>
       </div>

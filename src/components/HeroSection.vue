@@ -3,6 +3,7 @@ import { ref } from "vue";
 import SplitText from "./SplitText.vue";
 import DoodleIcon from "./DoodleIcon.vue";
 import { calm, finePointer } from "../motion.js";
+import { nbRestos, nbVilles } from "../data/restos.js";
 
 // Parallax : chaque élément [data-depth] glisse plus ou moins selon la position de la souris.
 const hero = ref(null);
@@ -35,14 +36,14 @@ const stickers = [
           </span>
           <span><SplitText text="Madagascar" :start="18" /></span>
         </h1>
-        <p class="lead">Pizzas généreuses, burgers, tacos et plats maison, dans plus de 35 restaurants de la Grande Île. Sur place, en livraison, à emporter ou au drive.</p>
+        <p class="lead">Pizzas généreuses, burgers, tacos et plats maison, dans nos {{ nbRestos }} restaurants de la Grande Île. Sur place, en livraison, à emporter ou au drive.</p>
         <div class="hero-ctas">
           <a href="#menu" class="btn btn-yellow btn-lg">Voir le menu</a>
           <a href="#restos" class="btn btn-white btn-lg">Trouver un resto</a>
         </div>
         <ul class="hero-proof">
-          <li><strong>36</strong> restaurants</li>
-          <li><strong>10</strong> villes</li>
+          <li><strong>{{ nbRestos }}</strong> restaurants</li>
+          <li><strong>{{ nbVilles }}</strong> villes</li>
           <li><strong>7j/7</strong> 10h – 21h</li>
         </ul>
       </div>

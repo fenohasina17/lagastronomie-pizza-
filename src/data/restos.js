@@ -33,7 +33,6 @@ export const restos = [
   { ville: "Toamasina", nom: "Tanambao V", lat: -18.1550, lng: 49.3950 },
   { ville: "Toamasina", nom: "Bateau Ivre", lat: -18.1600, lng: 49.4100 },
   { ville: "Toamasina", nom: "Bazary Kely", lat: -18.1450, lng: 49.4030 },
-  { ville: "Toamasina", nom: "Bazary Be", lat: -18.1520, lng: 49.4010 },
   { ville: "Mahajanga", nom: "Bord de mer", lat: -15.7200, lng: 46.3080 },
   { ville: "Mahajanga", nom: "Cathédrale", lat: -15.7180, lng: 46.3150 },
   { ville: "Mahajanga", nom: "Tsaramandroso", lat: -15.7050, lng: 46.3250 },
@@ -48,3 +47,7 @@ export const restos = [
   { ville: "Morondava", nom: "Morondava", lat: -20.2840, lng: 44.2830 },
   { ville: "Ihosy", nom: "Ihosy", lat: -22.4000, lng: 46.1170 },
 ].map((r) => ({ ...r, id: `${r.ville}-${r.nom}`.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-") }));
+
+// Compteurs affichés sur le site (haut de page, histoire) : ils suivent la liste ci-dessus.
+export const nbRestos = restos.length;
+export const nbVilles = new Set(restos.map((r) => r.ville)).size;
