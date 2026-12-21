@@ -4,6 +4,12 @@ import SplitText from "./SplitText.vue";
 import DoodleIcon from "./DoodleIcon.vue";
 import { calm, finePointer } from "../motion.js";
 import { nbRestos, nbVilles } from "../data/restos.js";
+import { menu } from "../data/carte.js";
+import { prix } from "../format.js";
+
+// Prix de la moins chère des pizzas en grand modèle.
+const gms = menu.pizzas.filter((p) => Array.isArray(p.prix)).map((p) => p.prix[0]);
+const pizzaGrande = gms.length ? prix(Math.min(...gms)) : null;
 
 // Parallax : chaque élément [data-depth] glisse plus ou moins selon la position de la souris.
 const hero = ref(null);
@@ -63,9 +69,9 @@ const stickers = [
         <DoodleIcon class="doodle-free df2" name="star" />
         <DoodleIcon class="doodle-free df3" name="swirl" />
 
-        <a class="sticker-price" href="#menu" data-depth="0.3">
+        <a v-if="pizzaGrande" class="sticker-price" href="#menu" data-depth="0.3">
           <small>Pizza grande</small>
-          <b>dès 30 000 <span>Ar</span></b>
+          <b>dès {{ pizzaGrande }} <span>Ar</span></b>
         </a>
         <p class="note note-hero" aria-hidden="true">fait maison&nbsp;!<DoodleIcon name="arrow" /></p>
       </div>

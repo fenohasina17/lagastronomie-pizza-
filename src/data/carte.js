@@ -1,72 +1,39 @@
-// Carte et prix repris de la carte officielle (décembre 2026). Prix en Ariary.
-// Formats de prix :
+// Le menu vient de Supabase (modifiable depuis /admin) ou, en secours, des fichiers menu/*.json.
+// On le convertit ici dans le format qu'utilisent les composants :
 //   prix: 12000                      → un seul prix
 //   prix: [35000, 25000]             → pizza GM (grand modèle) / MM (moyen modèle)
 //   variantes: [["Sucrée", 12000]]   → plusieurs versions d'un même plat
 //   apartir: true                    → « à partir de »
-const GASTRO = {
-  menu: {
-    pizzas: [
-      { nom: "Pizza du mois : Pistou", desc: "Sauce pistou, saucisse fumée, terrine de viande, poivron rouge, fromage, pepperoni.", prix: 35000, tag: "Pizza du mois" },
-      { nom: "Pizza Moitié-Moitié", desc: "Deux recettes au choix sur une même pizza.", prix: 35000, tag: "Nouveau" },
-      { nom: "Margherita", desc: "Mozzarella, parmesan, coulis de tomate, olives, herbes.", prix: [30000, 20000] },
-      { nom: "Spéciale La Gastronomie Pizza", desc: "Crevettes, poulet, saucisse de volaille fumée, mozzarella, grana, coulis de tomate, crème fraîche.", prix: [35000, 25000], tag: "Signature" },
-      { nom: "Spéciale Fumée", desc: "Lardons, saucisses de Francfort, gasy et de volaille fumées, mozzarella, grana, sauce barbecue, crème fraîche, origan.", prix: [30000, 20000] },
-      { nom: "4 Formaggi", desc: "Mozzarella, cheddar, grana, fromage fondu, crème fraîche, herbes.", prix: [35000, 25000] },
-      { nom: "Turque", desc: "Poulet épicé façon turque, mozzarella, grana, coulis de tomate, oignons, oignon vert, brunoise, olives, origan.", prix: [35000, 25000] },
-      { nom: "Frutta di Mare", desc: "Boulettes de poisson, crevettes, miettes de thon, coulis de tomate, mozzarella, grana, crème fraîche.", prix: [35000, 25000] },
-      { nom: "Forestière", desc: "Poulet, champignons de Paris, maïs doux, coulis de tomate, mozzarella, grana, crème fraîche.", prix: [30000, 20000] },
-      { nom: "Viande Gourmande", desc: "Mortadelle, poulet, jambon, saucisse de Francfort, coulis de tomate, mozzarella, grana, crème fraîche.", prix: [35000, 25000], tag: "Best-seller" },
-      { nom: "Paysanne", desc: "Lardons fumés, saucisse de Francfort fumée, coulis de tomate, parmesan, mozzarella, fromage local, origan.", prix: [30000, 20000] },
-      { nom: "3 Saucisses", desc: "Saucisses de volaille, de Francfort et gasy fumées, coulis de tomate, mozzarella, grana, crème fraîche, sauce barbecue.", prix: [35000, 25000] }
-    ],
-    fastfood: [
-      { nom: "Chicken Burger", prix: 13000, tag: "Nouveau" },
-      { nom: "Beef Burger", prix: 8000 },
-      { nom: "Burger Double Steak", prix: 13000 },
-      { nom: "Tacos", variantes: [["Sans porc", 13000], ["Avec porc", 14000]] },
-      { nom: "Sandwich au thon et maïs doux", prix: 12000 },
-      { nom: "Sandwich jambon fromage", prix: 12000 },
-      { nom: "Sandwich kebab", prix: 12000 },
-      { nom: "Panini", prix: 12000 },
-      { nom: "Frites", prix: 4000 },
-      { nom: "Pack Bomba", desc: "Burger, tacos, sambos, frites, boisson et sauces.", prix: 32000, tag: "À partager" }
-    ],
-    plats: [
-      { nom: "Assiette Kebab", prix: 17000 },
-      { nom: "Assiette Big Love", prix: 15000 },
-      { nom: "Mine Sao poulet / spéciale", prix: 14000 },
-      { nom: "Soupe Tamatave", prix: 15000 },
-      { nom: "Cuisse de poulet grillée + frites", prix: 20000 },
-      { nom: "Steak frites", prix: 20000 },
-      { nom: "Plat rapide", prix: 20000, apartir: true },
-      { nom: "Gratin aux fruits de mer", prix: 15000 },
-      { nom: "Assiette Sambos", prix: 10000 },
-      { nom: "Assiette de nems (avec porc)", prix: 10000 },
-      { nom: "Crêpe", variantes: [["Sucrée", 12000], ["Salée", 14000]] }
-    ],
-    boissons: [
-      { nom: "Jus naturel", prix: 3500, tag: "Maison" },
-      { nom: "Jus en bouteille", desc: "Mojito, tamarin spécial, grenadelle.", prix: 3500 },
-      { nom: "Milk-shake", prix: 7000 },
-      { nom: "Smoothie", prix: 7000 },
-      { nom: "Yaourt à boire", prix: 2000 }
-    ],
-    desserts: [
-      { nom: "Glace en barquette", desc: "Pépite Crock, 350 g.", prix: 12000, tag: "Nouveau" },
-      { nom: "Glace en cornet", prix: 5000 },
-      { nom: "Glace en pot", variantes: [["PM", 5000], ["GM", 7000]] },
-      { nom: "Gâteau", variantes: [["La portion", 10000], ["Entier", 100000]] },
-      { nom: "Yaourt fait maison", prix: 2000, tag: "Maison" },
-      { nom: "Poongy", prix: 1500 }
-    ]
-  },
+import { donnees, CATEGORIES } from "./source.js";
 
-  // Une note affichée sous certaines catégories du menu.
-  notes: {
-    pizzas: "Pizzas cuites au feu de bois · GM = grand modèle · MM = moyen modèle",
-    plats: "Barquette rouge pour les plats à emporter :\u00a0+\u00a03\u00a0000\u00a0Ar"
-  }
-};
+const data = donnees.menu;
+export const categories = CATEGORIES;
 
-export const { menu, notes } = GASTRO;
+// Espaces insécables dans « 3 000 Ar » pour que le prix ne soit jamais coupé en fin de ligne.
+const insecable = (s) => (s || "").replace(/(\d) (\d{3})/g, "$1\u00a0$2").replace(/ (Ar)\b/g, "\u00a0$1").replace(/ \+ /g, "\u00a0+\u00a0");
+
+function plat(p) {
+  const o = { nom: p.nom.trim() };
+  if (p.description) o.desc = p.description;
+  if (p.tag) o.tag = p.tag;
+  if (Array.isArray(p.variantes) && p.variantes.length) o.variantes = p.variantes.map((v) => [v.nom, Number(v.prix)]);
+  else if (p.prix_gm || p.prix_mm) o.prix = [Number(p.prix_gm), Number(p.prix_mm)];
+  else o.prix = Number(p.prix);
+  if (p.apartir) o.apartir = true;
+  return o;
+}
+
+export const menu = Object.fromEntries(categories.map((c) => [c, (data[c].plats || []).filter((p) => p.nom && !p.masque).map(plat)]));
+export const notes = Object.fromEntries(categories.map((c) => [c, insecable(data[c].note)]));
+
+// Prix le plus bas d'une liste de plats (pour les « dès … » du site).
+const prixDe = (p) => p.variantes ? p.variantes.map((v) => v[1]) : [].concat(p.prix);
+export const prixMin = (plats) => Math.min(...plats.flatMap(prixDe).filter((n) => n > 0));
+// « dès 8 000 Ar », ou « 3 500 Ar » quand tous les plats ont le même prix.
+export function desPrix(plats) {
+  const tous = plats.flatMap(prixDe).filter((n) => n > 0);
+  if (!tous.length) return "";
+  const min = Math.min(...tous), f = min.toLocaleString("fr-FR").replace(/\s/g, " ");
+  return `${tous.every((n) => n === min) ? "" : "dès "}${f} Ar`;
+}
+export const trouver = (cat, nom) => menu[cat]?.find((p) => p.nom === nom);

@@ -1,0 +1,50 @@
+{
+  "note": "",
+  "plats": [
+    {
+      "nom": "Glace en barquette",
+      "description": "Pépite Crock, 350 g.",
+      "tag": "Nouveau",
+      "prix": 12000
+    },
+    {
+      "nom": "Glace en cornet",
+      "prix": 5000
+    },
+    {
+      "nom": "Glace en pot",
+      "variantes": [
+        {
+          "nom": "PM",
+          "prix": 5000
+        },
+        {
+          "nom": "GM",
+          "prix": 7000
+        }
+      ]
+    },
+    {
+      "nom": "Gâteau",
+      "variantes": [
+        {
+          "nom": "La portion",
+          "prix": 10000
+        },
+        {
+          "nom": "Entier",
+          "prix": 100000
+        }
+      ]
+    },
+    {
+      "nom": "Yaourt fait maison",
+      "tag": "Maison",
+      "prix": 2000
+    },
+    {
+      "nom": "Poongy",
+      "prix": 1500
+    }
+  ]
+}

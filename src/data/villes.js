@@ -1,7 +1,9 @@
+import { restos } from "./restos.js";
+
 // Position des villes sur la carte (viewBox 356 × 633).
 // Projection : x = (lon − 43) × 42 + 10, y = (−lat − 11,4) × 42 + 10.
 // lx / ly / anchor : position de l'étiquette par rapport à l'épingle.
-export const villes = [
+const reglees = [
   { ville: "Antananarivo", x: 199.8, y: 325.4, lx: 16, ly: -16, anchor: "start" },
   { ville: "Toamasina", x: 278.8, y: 293.5, lx: 0, ly: -42, anchor: "middle" },
   { ville: "Mahajanga", x: 149.4, y: 191.4, lx: 16, ly: -16, anchor: "start" },
@@ -13,3 +15,16 @@ export const villes = [
   { ville: "Toliara", x: 38.1, y: 511.9, lx: 16, ly: -16, anchor: "start" },
   { ville: "Antsirabe", x: 179.7, y: 365.7, lx: 16, ly: -16, anchor: "start" },
 ];
+
+// Une épingle par ville qui a au moins un restaurant ouvert.
+// Ville déjà réglée ci-dessus → sa position et son étiquette ; nouvelle ville → placée
+// automatiquement d'après la position GPS moyenne de ses restaurants.
+const projeter = (lat, lng) => ({ x: +((lng - 43) * 42 + 10).toFixed(1), y: +((-lat - 11.4) * 42 + 10).toFixed(1) });
+
+export const villes = [...new Set(restos.map((r) => r.ville))].map((ville) => {
+  const connue = reglees.find((v) => v.ville === ville);
+  if (connue) return connue;
+  const ici = restos.filter((r) => r.ville === ville);
+  const moy = (k) => ici.reduce((t, r) => t + r[k], 0) / ici.length;
+  return { ville, ...projeter(moy("lat"), moy("lng")), lx: 16, ly: -16, anchor: "start" };
+});

@@ -1,0 +1,59 @@
+{
+  "note": "Barquette rouge pour les plats à emporter : + 3 000 Ar",
+  "plats": [
+    {
+      "nom": "Assiette Kebab",
+      "prix": 17000
+    },
+    {
+      "nom": "Assiette Big Love",
+      "prix": 15000
+    },
+    {
+      "nom": "Mine Sao poulet / spéciale",
+      "prix": 14000
+    },
+    {
+      "nom": "Soupe Tamatave",
+      "prix": 15000
+    },
+    {
+      "nom": "Cuisse de poulet grillée + frites",
+      "prix": 20000
+    },
+    {
+      "nom": "Steak frites",
+      "prix": 20000
+    },
+    {
+      "nom": "Plat rapide",
+      "prix": 20000,
+      "apartir": true
+    },
+    {
+      "nom": "Gratin aux fruits de mer",
+      "prix": 15000
+    },
+    {
+      "nom": "Assiette Sambos",
+      "prix": 10000
+    },
+    {
+      "nom": "Assiette de nems (avec porc)",
+      "prix": 10000
+    },
+    {
+      "nom": "Crêpe",
+      "variantes": [
+        {
+          "nom": "Sucrée",
+          "prix": 12000
+        },
+        {
+          "nom": "Salée",
+          "prix": 14000
+        }
+      ]
+    }
+  ]
+}
