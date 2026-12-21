@@ -637,3 +637,20 @@ svg use { pointer-events: none; }
 .commande-done .merci p { margin: 0; }
 .commande-done .merci-titre { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.1; text-transform: uppercase; color: var(--rouge); margin-bottom: 8px !important; }
 .commande-done .merci-signature { margin-top: 12px !important; font: 400 1.15rem var(--font-hand); color: var(--rouge); }
+
+/* ---------- Horaires et frais de livraison ---------- */
+.horaire { justify-self: start; display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; font-weight: 600; font-style: normal; color: var(--vert); margin-top: 2px; }
+.horaire::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.horaire.ferme { color: var(--rouge-fonce); }
+.resto-order:disabled { background: #eee3d2; color: var(--gris); box-shadow: none; cursor: default; }
+.resto-pick button:disabled { cursor: default; opacity: .65; box-shadow: none; }
+.resto-pick .horaire { display: flex; margin-top: 4px; }
+.resto-pick .km { text-align: right; }
+.resto-pick .km small { color: var(--gris); text-transform: none; letter-spacing: 0; font-weight: 600; margin-top: 2px; }
+.frais { display: grid; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #e6f5ea; border: 2px solid #bfe3ca; }
+.frais.convenir { background: #fff1c4; border-color: #f3dc8a; }
+.frais p { margin: 0; display: grid; gap: 2px; }
+.frais b { font-size: 1rem; }
+.frais small { font-size: .82rem; color: var(--gris); font-weight: 400; }
+.frais-calcul { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; font-size: .88rem; }
+.frais-calcul svg { width: 18px; height: 18px; fill: var(--rouge); }

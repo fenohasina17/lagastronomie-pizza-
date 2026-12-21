@@ -6,6 +6,7 @@ import { calm, finePointer } from "../motion.js";
 import { nbRestos, nbVilles } from "../data/restos.js";
 import { menu } from "../data/carte.js";
 import { prix } from "../format.js";
+import { HORAIRES, plageLisible } from "../data/livraison.js";
 
 // Prix de la moins chère des pizzas en grand modèle.
 const gms = menu.pizzas.filter((p) => Array.isArray(p.prix)).map((p) => p.prix[0]);
@@ -50,7 +51,7 @@ const stickers = [
         <ul class="hero-proof">
           <li><strong>{{ nbRestos }}</strong> restaurants</li>
           <li><strong>{{ nbVilles }}</strong> villes</li>
-          <li><strong>7j/7</strong> 10h – 21h</li>
+          <li><strong>7j/7</strong> {{ plageLisible(HORAIRES) }}</li>
         </ul>
       </div>
 

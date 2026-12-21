@@ -3,8 +3,10 @@ import { ref, computed, watch, nextTick } from "vue";
 import { restos } from "../data/restos.js";
 import { prix } from "../format.js";
 import { distanceKm, formatDistance, maPosition } from "../geo.js";
+import { fraisPour, RAYON_MAX, tarifsLisibles } from "../data/livraison.js";
 import {
   lignes, total, prixIndicatif, nbArticles, resto, restoId, client, position, ouvert, depuisResto,
+  livraison, totalAvecLivraison, etatResto, restoOuvert, joindrePosition,
   changerQte, vider, lienWhatsApp, lienSms, lienAppel, telephoneLisible,
 } from "../stores/commande.js";
 
@@ -44,10 +46,13 @@ async function localiser() {
 
 const proches = computed(() => {
   if (!position.value) return [];
-  return restos.map((r) => ({ ...r, km: distanceKm(position.value, r) })).sort((a, b) => a.km - b.km).slice(0, 5);
+  return restos
+    .map((r) => { const km = Math.round(distanceKm(position.value, r) * 10) / 10; return { ...r, km, frais: fraisPour(km) }; })
+    .sort((a, b) => a.km - b.km).slice(0, 5);
 });
-// Au-delà de ~15 km du restaurant le plus proche, la livraison est peu probable : on prévient.
-const tropLoin = computed(() => proches.value.length && proches.value[0].km > 15);
+// Le plus proche est hors de la zone de livraison : on prévient que ça se discute.
+const tropLoin = computed(() => proches.value.length && proches.value[0].km > RAYON_MAX);
+const fraisCourt = (r) => r.frais === null ? "livraison à convenir" : `livraison ${prix(r.frais)} Ar`;
 const listeVille = computed(() => villeChoisie.value ? restos.filter((r) => r.ville === villeChoisie.value) : []);
 
 function choisirResto(id) {
@@ -57,7 +62,6 @@ function choisirResto(id) {
 
 // ---------- Étape 3 : livraison ----------
 const tente = ref(false);
-const joindrePosition = ref(true);
 const telValide = computed(() => {
   const d = client.value.telephone.replace(/\D/g, "");
   return /^0[23]\d{8}$/.test(d) || /^2610?[23]\d{8}$/.test(d);
@@ -76,11 +80,9 @@ function envoyer(canal = "whatsapp") {
     nextTick(() => dialog.value?.querySelector("[aria-invalid='true']")?.focus());
     return;
   }
-  const garde = position.value;
-  if (!joindrePosition.value) position.value = null;
+  if (!restoOuvert.value) return;
   if (canal === "sms") location.href = lienSms();
   else window.open(lienWhatsApp(), "_blank", "noopener");
-  position.value = garde;
   envoye.value = canal;
 }
 function terminer() {
@@ -113,7 +115,7 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
         <p>Appuyez sur <strong>Envoyer</strong> dans {{ envoye === "sms" ? "vos Messages" : "WhatsApp" }}.</p>
         <div class="merci">
           <p class="merci-titre">Merci, c'est presque dans votre assiette&nbsp;!</p>
-          <p>Notre équipe de <strong>{{ resto.nom }}</strong> vous appelle très vite pour confirmer votre commande et vous annoncer les frais de livraison. Pendant ce temps, on fait chauffer le four&nbsp;!</p>
+          <p>Notre équipe de <strong>{{ resto.nom }}</strong> vous appelle très vite pour confirmer votre commande{{ livraison.frais === null ? " et vous annoncer les frais de livraison" : "" }}. Pendant ce temps, on fait chauffer le four&nbsp;!</p>
           <p class="merci-signature">Toute l'équipe La Gastronomie Pizza vous souhaite une excellente journée… et bon appétit&nbsp;!</p>
         </div>
         <p class="muted">
@@ -156,12 +158,12 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
         <p v-if="localisation.erreur" class="commande-error" role="alert">{{ localisation.erreur }}</p>
 
         <template v-if="proches.length">
-          <p v-if="tropLoin" class="commande-warn">Aucun restaurant n'est vraiment proche de vous. Le plus proche est à {{ formatDistance(proches[0].km) }} : il vous dira s'il peut livrer.</p>
+          <p v-if="tropLoin" class="commande-warn">Le restaurant le plus proche est à {{ formatDistance(proches[0].km) }}, au-delà de notre zone de livraison ({{ RAYON_MAX }}&nbsp;km). Les frais se discutent par téléphone avec lui.</p>
           <ul class="resto-pick">
             <li v-for="(r, i) in proches" :key="r.id">
-              <button type="button" :aria-pressed="r.id === restoId" @click="choisirResto(r.id)">
-                <span><small>{{ r.ville }}</small><b>{{ r.nom }}</b></span>
-                <span class="km">{{ i === 0 ? "le plus proche · " : "" }}{{ formatDistance(r.km) }}</span>
+              <button type="button" :aria-pressed="r.id === restoId" :disabled="!etatResto(r).ouvert" @click="choisirResto(r.id)">
+                <span><small>{{ r.ville }}</small><b>{{ r.nom }}</b><em v-if="!etatResto(r).ouvert" class="horaire ferme">{{ etatResto(r).texte }}</em></span>
+                <span class="km">{{ i === 0 ? "le plus proche · " : "" }}{{ formatDistance(r.km) }}<small>{{ fraisCourt(r) }}</small></span>
               </button>
             </li>
           </ul>
@@ -173,8 +175,8 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
         </div>
         <ul v-if="listeVille.length" class="resto-pick">
           <li v-for="r in listeVille" :key="r.id">
-            <button type="button" :aria-pressed="r.id === restoId" @click="choisirResto(r.id)">
-              <span><small>{{ r.ville }}</small><b>{{ r.nom }}</b></span>
+            <button type="button" :aria-pressed="r.id === restoId" :disabled="!etatResto(r).ouvert" @click="choisirResto(r.id)">
+              <span><small>{{ r.ville }}</small><b>{{ r.nom }}</b><em v-if="!etatResto(r).ouvert" class="horaire ferme">{{ etatResto(r).texte }}</em></span>
             </button>
           </li>
         </ul>
@@ -186,6 +188,25 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
           Livré par <strong>{{ resto.nom }}</strong> <small>({{ resto.ville }})</small>
           <button type="button" class="link" @click="etape = 1">changer</button>
         </p>
+        <p v-if="!restoOuvert" class="commande-warn" role="alert">
+          Ce restaurant est fermé pour le moment ({{ etatResto(resto).texte.replace("Fermé · ", "") }}). Vous pourrez envoyer votre commande dès son ouverture, ou <button type="button" class="link" @click="etape = 1">choisir un autre restaurant</button>.
+        </p>
+        <div class="frais" :class="{ convenir: livraison.aConvenir }" aria-live="polite">
+          <template v-if="livraison.connue && !livraison.aConvenir">
+            <p><b>Livraison : {{ prix(livraison.frais) }} Ar</b><small>Vous êtes à {{ livraison.distance }} du restaurant.</small></p>
+          </template>
+          <template v-else-if="livraison.connue">
+            <p><b>Livraison à convenir par téléphone</b><small>Vous êtes à {{ livraison.distance }} du restaurant, au-delà de notre zone de livraison ({{ RAYON_MAX }}&nbsp;km).</small></p>
+          </template>
+          <template v-else>
+            <p><b>Frais de livraison selon la distance</b><small>{{ tarifsLisibles.join(" · ") }} · au-delà, à convenir.</small></p>
+            <button type="button" class="btn btn-white frais-calcul" :disabled="localisation.enCours" @click="localiser">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>
+              {{ localisation.enCours ? "Localisation…" : "Calculer mes frais" }}
+            </button>
+            <small v-if="localisation.erreur" class="field-error" role="alert">{{ localisation.erreur }} Le restaurant vous annoncera les frais par téléphone.</small>
+          </template>
+        </div>
         <label>
           <span>Votre nom</span>
           <input v-model="client.nom" autocomplete="name" :aria-invalid="tente && !!erreurs.nom" aria-describedby="err-nom">
@@ -213,8 +234,8 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
           <input v-model="joindrePosition" type="checkbox">
           <span>Joindre ma position GPS pour aider le livreur</span>
         </label>
-        <p class="pay">Paiement à la livraison. Le point de vente vous appellera pour confirmer la commande et les frais de livraison.</p>
-        <div class="sans-whatsapp">
+        <p class="pay">Paiement à la livraison. Le restaurant vous appelle pour confirmer la commande{{ livraison.frais === null ? " et les frais de livraison" : "" }}.</p>
+        <div v-if="restoOuvert" class="sans-whatsapp">
           <p>Pas de WhatsApp&nbsp;?</p>
           <button type="button" class="btn btn-white" @click="envoyer('sms')">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 012 2v11a2 2 0 01-2 2H8l-5 4V5a2 2 0 011-2zm3 6v2h2V9zm4 0v2h2V9zm4 0v2h2V9z"/></svg>
@@ -230,12 +251,12 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
 
       <footer v-if="!envoye" class="commande-foot">
         <p class="commande-total">
-          <span>{{ nbArticles }} article{{ nbArticles > 1 ? "s" : "" }}</span>
-          <b>{{ prixIndicatif ? "dès " : "" }}{{ prix(total) }} <small>Ar</small></b>
+          <span>{{ nbArticles }} article{{ nbArticles > 1 ? "s" : "" }}{{ etape === 2 ? (livraison.frais !== null ? " + livraison" : " · hors livraison") : "" }}</span>
+          <b>{{ prixIndicatif ? "dès " : "" }}{{ prix(etape === 2 ? totalAvecLivraison : total) }} <small>Ar</small></b>
         </p>
         <button v-if="etape === 0" type="button" class="btn btn-yellow" :disabled="!suivant" @click="etape = resto ? 2 : 1">Choisir le restaurant</button>
         <button v-else-if="etape === 1" type="button" class="btn btn-white" @click="etape = 0">Retour</button>
-        <button v-else type="button" class="btn btn-whatsapp" @click="envoyer('whatsapp')">
+        <button v-else type="button" class="btn btn-whatsapp" :disabled="!restoOuvert" @click="envoyer('whatsapp')">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
           Envoyer sur WhatsApp
         </button>

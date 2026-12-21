@@ -38,7 +38,7 @@ export async function charger() {
     const note = Object.fromEntries(n.map((x) => [x.categorie, x.note]));
     donnees.menu = Object.fromEntries(CATEGORIES.map((c) => [c, { note: note[c] || "", plats: p.filter((x) => x.categorie === c) }]));
     const reglage = Object.fromEntries(g.map((x) => [x.cle, x.valeur]));
-    donnees.restaurants = { whatsapp_general: reglage.whatsapp_general, telephone_general: reglage.telephone_general, restaurants: r };
+    donnees.restaurants = { ...restaurants, ...reglage, restaurants: r };
     donnees.origine = "supabase";
   } catch (e) {
     console.warn("Données Supabase indisponibles, utilisation des fichiers du site :", e.message);

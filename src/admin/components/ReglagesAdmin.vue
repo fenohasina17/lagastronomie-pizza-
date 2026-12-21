@@ -3,33 +3,78 @@ import { ref, onMounted } from "vue";
 import { supabase, messageErreur } from "../supabase.js";
 import { notifier } from "../notifier.js";
 import { normaliserNumero, numeroLisible } from "../outils.js";
+import { lirePaliers, lireHoraires } from "../../data/livraison.js";
 
 const wa = ref("");
 const tel = ref("");
+const ouverture = ref("10:00");
+const fermeture = ref("21:00");
+const paliers = ref([{ km: 1, prix: 3000 }, { km: 3, prix: 5000 }, { km: 5, prix: 7000 }]);
 const erreur = ref("");
+const chargement = ref(true);
 
 onMounted(async () => {
   const { data, error } = await supabase.from("reglages").select("*");
+  chargement.value = false;
   if (error) return notifier(messageErreur(error), "erreur");
   const g = Object.fromEntries(data.map((x) => [x.cle, x.valeur]));
   wa.value = numeroLisible(g.whatsapp_general);
   tel.value = numeroLisible(g.telephone_general);
+  const h = lireHoraires(g.horaires);
+  if (h) { ouverture.value = h.ouverture; fermeture.value = h.fermeture; }
+  const p = lirePaliers(g.frais_livraison);
+  if (p) paliers.value = p;
 });
+
+const ajouterPalier = () => {
+  const d = paliers.value[paliers.value.length - 1];
+  paliers.value.push({ km: d ? d.km + 2 : 1, prix: d ? d.prix + 2000 : 3000 });
+};
 
 async function enregistrer() {
   erreur.value = "";
   const a = normaliserNumero(wa.value), b = normaliserNumero(tel.value);
   if (!a || !b) return (erreur.value = "Les deux numéros sont obligatoires et doivent être des numéros malgaches (ex. : 032 07 350 26).");
-  const { error } = await supabase.from("reglages").upsert([{ cle: "whatsapp_general", valeur: a }, { cle: "telephone_general", valeur: b }]);
+  if (!lireHoraires(`${ouverture.value}-${fermeture.value}`)) return (erreur.value = "Indiquez l'heure d'ouverture et l'heure de fermeture.");
+  const p = paliers.value.map((x) => ({ km: Number(x.km), prix: Number(x.prix) }));
+  if (!p.length) return (erreur.value = "Gardez au moins un palier de livraison.");
+  if (p.some((x) => !(x.km > 0) || !Number.isInteger(x.prix) || x.prix < 0)) return (erreur.value = "Chaque palier doit avoir une distance et un prix en ariary.");
+  if (p.some((x, i) => i && x.km <= p[i - 1].km)) return (erreur.value = "Les distances doivent aller en augmentant (ex. : 1 km, puis 3 km, puis 5 km).");
+  const { error } = await supabase.from("reglages").upsert([
+    { cle: "whatsapp_general", valeur: a },
+    { cle: "telephone_general", valeur: b },
+    { cle: "horaires", valeur: `${ouverture.value}-${fermeture.value}` },
+    { cle: "frais_livraison", valeur: JSON.stringify(p) },
+  ]);
   if (error) return notifier(messageErreur(error), "erreur");
-  notifier("Réglages enregistrés.");
+  paliers.value = p;
+  notifier("Réglages enregistrés. C'est déjà visible sur le site.");
 }
 </script>
 
 <template>
   <section class="adm-card">
     <h2>Réglages</h2>
-    <form class="adm-form adm-narrow-form" @submit.prevent="enregistrer">
+    <p v-if="chargement" class="adm-wait">Chargement…</p>
+    <form v-else class="adm-form adm-narrow-form" @submit.prevent="enregistrer">
+      <h3>Frais de livraison</h3>
+      <small>Calculés selon la distance à vol d'oiseau entre le restaurant et la position du client. Au-delà du dernier palier, les frais se discutent par téléphone.</small>
+      <div v-for="(p, i) in paliers" :key="i" class="adm-row adm-palier">
+        <label><span>Jusqu'à (km)</span><input v-model.number="p.km" type="number" min="0.1" step="0.1" required></label>
+        <label><span>Frais (Ar)</span><input v-model.number="p.prix" type="number" min="0" step="1" required></label>
+        <button type="button" class="adm-link danger" :disabled="paliers.length === 1" @click="paliers.splice(i, 1)">Retirer</button>
+      </div>
+      <button type="button" class="adm-link" @click="ajouterPalier">+ Ajouter un palier</button>
+      <p class="adm-info">Au-delà de {{ paliers[paliers.length - 1]?.km }} km : à convenir par téléphone.</p>
+
+      <h3>Horaires d'ouverture</h3>
+      <small>Valables tous les jours, pour tous les restaurants (sauf ceux qui ont des horaires particuliers dans leur fiche). En dehors, le site n'envoie pas de commande.</small>
+      <div class="adm-row">
+        <label><span>Ouverture</span><input v-model="ouverture" type="time" required></label>
+        <label><span>Fermeture</span><input v-model="fermeture" type="time" required></label>
+      </div>
+
+      <h3>Numéros généraux</h3>
       <label>
         <span>WhatsApp général des commandes</span>
         <input v-model="wa" type="tel">

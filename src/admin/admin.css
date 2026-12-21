@@ -93,3 +93,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
   .adm-table td { border: 0; padding: 4px 4px; }
   .adm-actions { justify-content: flex-start; }
 }
+.adm-palier { grid-template-columns: 1fr 1fr auto; }
+.adm-palier .adm-link { margin-bottom: 12px; }
+.adm-link:disabled { opacity: .35; cursor: default; }
+.adm-narrow-form h3 { font-size: 1.2rem; margin-top: 10px; }
+.adm-narrow-form h3:first-child { margin-top: 0; }

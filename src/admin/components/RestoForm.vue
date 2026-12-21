@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
 import { normaliserNumero, numeroLisible, lireCoordonnees } from "../outils.js";
+import { lireHoraires } from "../../data/livraison.js";
 
 const props = defineProps({ resto: { type: Object, required: true }, villes: { type: Array, default: () => [] } });
 const emit = defineEmits(["annuler", "enregistrer"]);
@@ -8,6 +9,10 @@ const emit = defineEmits(["annuler", "enregistrer"]);
 const r = ref({ ...props.resto, whatsapp: numeroLisible(props.resto.whatsapp), telephone: numeroLisible(props.resto.telephone) });
 const coller = ref(props.resto.lat ? `${props.resto.lat}, ${props.resto.lng}` : "");
 const erreur = ref("");
+const h = lireHoraires(props.resto.horaires);
+const horairesPropres = ref(!!h);
+const ouverture = ref(h?.ouverture || "10:00");
+const fermeture = ref(h?.fermeture || "21:00");
 const dialog = ref(null);
 onMounted(() => dialog.value.showModal());
 
@@ -23,7 +28,9 @@ function valider() {
   const wa = normaliserNumero(x.whatsapp), tel = normaliserNumero(x.telephone);
   if (wa === null) return (erreur.value = "Numéro WhatsApp invalide (ex. : 034 12 345 67).");
   if (tel === null) return (erreur.value = "Numéro de téléphone invalide (ex. : 034 12 345 67).");
-  emit("enregistrer", { ...x, ville: x.ville.trim(), nom: x.nom.trim(), badge: x.badge || null, lat: coords.value.lat, lng: coords.value.lng, whatsapp: wa, telephone: tel });
+  const horaires = horairesPropres.value ? `${ouverture.value}-${fermeture.value}` : "";
+  if (horaires && !lireHoraires(horaires)) return (erreur.value = "Indiquez l'heure d'ouverture et l'heure de fermeture de ce restaurant.");
+  emit("enregistrer", { ...x, horaires, ville: x.ville.trim(), nom: x.nom.trim(), badge: x.badge || null, lat: coords.value.lat, lng: coords.value.lng, whatsapp: wa, telephone: tel });
 }
 </script>
 
@@ -62,7 +69,12 @@ function valider() {
           <option value="historique">Le tout premier</option>
         </select>
       </label>
-      <label class="adm-check"><input v-model="r.ferme" type="checkbox"> Fermé : ne plus l'afficher sur le site</label>
+      <label class="adm-check"><input v-model="horairesPropres" type="checkbox"> Horaires différents des horaires généraux</label>
+      <div v-if="horairesPropres" class="adm-row">
+        <label><span>Ouverture</span><input v-model="ouverture" type="time" required></label>
+        <label><span>Fermeture</span><input v-model="fermeture" type="time" required></label>
+      </div>
+      <label class="adm-check"><input v-model="r.ferme" type="checkbox"> Fermé définitivement ou pour travaux : ne plus l'afficher sur le site</label>
 
       <p v-if="erreur" class="adm-error" role="alert">{{ erreur }}</p>
       <div class="adm-buttons">
