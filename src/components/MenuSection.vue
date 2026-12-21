@@ -2,7 +2,8 @@
 import { ref, computed, nextTick } from "vue";
 import DoodleIcon from "./DoodleIcon.vue";
 import MenuDish from "./MenuDish.vue";
-import { menu, notes } from "../data/carte.js";
+import { menu, notes, trouver } from "../data/carte.js";
+import { prix } from "../format.js";
 import { categorie } from "../stores/menu.js";
 import { useScrollFrame } from "../composables/useScrollFrame.js";
 
@@ -13,6 +14,10 @@ const onglets = [
   { cat: "boissons", label: "Boissons", icon: "cup" },
   { cat: "desserts", label: "Desserts", icon: "icecream" },
 ];
+// Pizza à la une : son prix vient du menu (grand modèle).
+const signature = trouver("pizzas", "Spéciale La Gastronomie Pizza");
+const prixSignature = signature ? prix([].concat(signature.prix)[0]) : null;
+
 const note = computed(() => notes[categorie.value] || "");
 
 // Flèches gauche / droite pour passer d'un onglet à l'autre (comportement « tablist » standard).
@@ -63,7 +68,7 @@ useScrollFrame(() => { if (pizza.value) pizza.value.style.rotate = `${scrollY * 
           <div class="feature-plate"><img ref="pizza" src="/img/pizza-top.webp" alt="Pizza garnie vue de dessus" width="700" height="700" loading="lazy"></div>
           <h3>Spéciale La Gastronomie Pizza</h3>
           <p>Crevettes, poulet, saucisse de volaille fumée, mozzarella, grana et crème fraîche : la recette signature de la maison.</p>
-          <p class="price-big">35 000 <small>Ar</small></p>
+          <p v-if="prixSignature" class="price-big">{{ prixSignature }} <small>Ar</small></p>
           <DoodleIcon class="feature-doodle" name="heart" />
         </aside>
       </div>

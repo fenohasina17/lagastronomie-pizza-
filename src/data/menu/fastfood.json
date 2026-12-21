@@ -1,0 +1,57 @@
+{
+  "note": "",
+  "plats": [
+    {
+      "nom": "Chicken Burger",
+      "tag": "Nouveau",
+      "prix": 13000
+    },
+    {
+      "nom": "Beef Burger",
+      "prix": 8000
+    },
+    {
+      "nom": "Burger Double Steak",
+      "prix": 13000
+    },
+    {
+      "nom": "Tacos",
+      "variantes": [
+        {
+          "nom": "Sans porc",
+          "prix": 13000
+        },
+        {
+          "nom": "Avec porc",
+          "prix": 14000
+        }
+      ]
+    },
+    {
+      "nom": "Sandwich au thon et maïs doux",
+      "prix": 12000
+    },
+    {
+      "nom": "Sandwich jambon fromage",
+      "prix": 12000
+    },
+    {
+      "nom": "Sandwich kebab",
+      "prix": 12000
+    },
+    {
+      "nom": "Panini",
+      "prix": 12000
+    },
+    {
+      "nom": "Frites",
+      "prix": 4000
+    },
+    {
+      "nom": "Pack Bomba",
+      "description": "Burger, tacos, sambos, frites, boisson et sauces.",
+      "tag": "À partager",
+      "prix": 32000
+    }
+  ]
+}

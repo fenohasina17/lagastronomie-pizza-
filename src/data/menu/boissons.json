@@ -1,0 +1,27 @@
+{
+  "note": "",
+  "plats": [
+    {
+      "nom": "Jus naturel",
+      "tag": "Maison",
+      "prix": 3500
+    },
+    {
+      "nom": "Jus en bouteille",
+      "description": "Mojito, tamarin spécial, grenadelle.",
+      "prix": 3500
+    },
+    {
+      "nom": "Milk-shake",
+      "prix": 7000
+    },
+    {
+      "nom": "Smoothie",
+      "prix": 7000
+    },
+    {
+      "nom": "Yaourt à boire",
+      "prix": 2000
+    }
+  ]
+}

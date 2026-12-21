@@ -1,0 +1,79 @@
+{
+  "note": "Pizzas cuites au feu de bois · GM = grand modèle · MM = moyen modèle",
+  "plats": [
+    {
+      "nom": "Pizza du mois : Pistou",
+      "description": "Sauce pistou, saucisse fumée, terrine de viande, poivron rouge, fromage, pepperoni.",
+      "tag": "Pizza du mois",
+      "prix": 35000
+    },
+    {
+      "nom": "Pizza Moitié-Moitié",
+      "description": "Deux recettes au choix sur une même pizza.",
+      "tag": "Nouveau",
+      "prix": 35000
+    },
+    {
+      "nom": "Margherita",
+      "description": "Mozzarella, parmesan, coulis de tomate, olives, herbes.",
+      "prix_gm": 30000,
+      "prix_mm": 20000
+    },
+    {
+      "nom": "Spéciale La Gastronomie Pizza",
+      "description": "Crevettes, poulet, saucisse de volaille fumée, mozzarella, grana, coulis de tomate, crème fraîche.",
+      "tag": "Signature",
+      "prix_gm": 35000,
+      "prix_mm": 25000
+    },
+    {
+      "nom": "Spéciale Fumée",
+      "description": "Lardons, saucisses de Francfort, gasy et de volaille fumées, mozzarella, grana, sauce barbecue, crème fraîche, origan.",
+      "prix_gm": 30000,
+      "prix_mm": 20000
+    },
+    {
+      "nom": "4 Formaggi",
+      "description": "Mozzarella, cheddar, grana, fromage fondu, crème fraîche, herbes.",
+      "prix_gm": 35000,
+      "prix_mm": 25000
+    },
+    {
+      "nom": "Turque",
+      "description": "Poulet épicé façon turque, mozzarella, grana, coulis de tomate, oignons, oignon vert, brunoise, olives, origan.",
+      "prix_gm": 35000,
+      "prix_mm": 25000
+    },
+    {
+      "nom": "Frutta di Mare",
+      "description": "Boulettes de poisson, crevettes, miettes de thon, coulis de tomate, mozzarella, grana, crème fraîche.",
+      "prix_gm": 35000,
+      "prix_mm": 25000
+    },
+    {
+      "nom": "Forestière",
+      "description": "Poulet, champignons de Paris, maïs doux, coulis de tomate, mozzarella, grana, crème fraîche.",
+      "prix_gm": 30000,
+      "prix_mm": 20000
+    },
+    {
+      "nom": "Viande Gourmande",
+      "description": "Mortadelle, poulet, jambon, saucisse de Francfort, coulis de tomate, mozzarella, grana, crème fraîche.",
+      "tag": "Best-seller",
+      "prix_gm": 35000,
+      "prix_mm": 25000
+    },
+    {
+      "nom": "Paysanne",
+      "description": "Lardons fumés, saucisse de Francfort fumée, coulis de tomate, parmesan, mozzarella, fromage local, origan.",
+      "prix_gm": 30000,
+      "prix_mm": 20000
+    },
+    {
+      "nom": "3 Saucisses",
+      "description": "Saucisses de volaille, de Francfort et gasy fumées, coulis de tomate, mozzarella, grana, crème fraîche, sauce barbecue.",
+      "prix_gm": 35000,
+      "prix_mm": 25000
+    }
+  ]
+}

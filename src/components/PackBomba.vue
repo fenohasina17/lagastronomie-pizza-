@@ -4,6 +4,7 @@ import DoodleIcon from "./DoodleIcon.vue";
 import { categorie } from "../stores/menu.js";
 import { ajouter } from "../stores/commande.js";
 import { menu } from "../data/carte.js";
+import { prix } from "../format.js";
 
 const pack = menu.fastfood.find((p) => p.nom === "Pack Bomba");
 import { useScrollFrame } from "../composables/useScrollFrame.js";
@@ -30,7 +31,7 @@ const bits = ["cup", "chili", "fries", "sparkle", "heart", "star"];
         <ul class="bomba-list">
           <li v-for="item in contenu" :key="item">{{ item }}</li>
         </ul>
-        <p class="bomba-price">32 000 <small>Ar</small></p>
+        <p v-if="pack" class="bomba-price">{{ prix(pack.prix) }} <small>Ar</small></p>
         <div class="bomba-ctas">
           <button v-if="pack" type="button" class="btn btn-yellow btn-lg" @click="ajouter(pack)">Ajouter au panier</button>
           <a href="#menu" class="btn btn-white btn-lg" @click="categorie = 'fastfood'">Voir le fast-food</a>
