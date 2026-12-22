@@ -77,6 +77,10 @@ const erreurs = computed(() => ({
   nom: !client.value.nom.trim() && "Indiquez votre nom.",
   telephone: !telValide.value && "Numéro malgache attendu, par exemple 034 12 345 67.",
   adresse: !emporter.value && !client.value.adresse.trim() && "Indiquez l'adresse de livraison.",
+  // À emporter, l'heure de passage est obligatoire : le restaurant sait quand la commande doit être prête.
+  heure: emporter.value && !heureRetrait.value && (creneaux.value.length
+    ? "Choisissez l'heure à laquelle vous venez chercher votre commande."
+    : "Plus d'heure de retrait possible aujourd'hui dans ce restaurant : choisissez la livraison ou un autre restaurant."),
 }));
 const formValide = computed(() => !Object.values(erreurs.value).some(Boolean));
 
@@ -153,7 +157,7 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
         <div class="merci">
           <p class="merci-titre">Merci, c'est presque dans votre assiette&nbsp;!</p>
           <p>Notre équipe de <strong>{{ resto.nom }}</strong> vous appelle très vite pour confirmer votre commande{{ emporter ? " et l'heure à laquelle elle sera prête" : livraison.frais === null ? " et vous annoncer les frais de livraison" : "" }}. Pendant ce temps, on fait chauffer le four&nbsp;!</p>
-          <p v-if="emporter" class="merci-paiement">À récupérer chez <strong>{{ resto.nom }}</strong>{{ resto.adresse ? `, ${resto.adresse}` : "" }} ({{ resto.ville }}), {{ heureRetrait ? `vers ${heureLisible(heureRetrait)}` : "dès que possible" }}. <a :href="itineraireResto" target="_blank" rel="noopener">Itinéraire →</a></p>
+          <p v-if="emporter" class="merci-paiement">À récupérer chez <strong>{{ resto.nom }}</strong>{{ resto.adresse ? `, ${resto.adresse}` : "" }} ({{ resto.ville }}), à {{ heureLisible(heureRetrait) }}. <a :href="itineraireResto" target="_blank" rel="noopener">Itinéraire →</a></p>
           <p v-if="mobileChoisi" class="merci-paiement">Pour payer&nbsp;: une fois le total confirmé au téléphone, envoyez-le par <strong>{{ mobileChoisi.nom }}</strong> au <strong>{{ mobileChoisi.lisible }}</strong>{{ paiements.titulaire ? ` (${paiements.titulaire})` : "" }}.</p>
           <p class="merci-signature">Toute l'équipe La Gastronomie Pizza vous souhaite une excellente journée… et bon appétit&nbsp;!</p>
         </div>
@@ -259,12 +263,14 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
         <div v-if="emporter" class="frais retrait" aria-live="polite">
           <p><b>À récupérer chez {{ resto.nom }}</b><small>{{ resto.adresse ? `${resto.adresse}, ` : "" }}{{ resto.ville }} · pas de frais de livraison · <a :href="itineraireResto" target="_blank" rel="noopener">Itinéraire →</a></small></p>
           <label v-if="creneaux.length">
-            <span>Je passe la chercher</span>
-            <select v-model="heureRetrait">
-              <option value="">Dès que possible · 20 min</option>
-              <option v-for="h in creneaux" :key="h" :value="h">Vers {{ heureLisible(h) }}</option>
+            <span>À quelle heure venez-vous la chercher&nbsp;?</span>
+            <select v-model="heureRetrait" required :aria-invalid="tente && !!erreurs.heure" aria-describedby="err-heure">
+              <option value="" disabled>Choisissez une heure</option>
+              <option v-for="(h, i) in creneaux" :key="h" :value="h">{{ heureLisible(h) }}{{ i === 0 ? " (au plus tôt)" : "" }}</option>
             </select>
+            <small v-if="tente && erreurs.heure" id="err-heure" class="field-error">{{ erreurs.heure }}</small>
           </label>
+          <p v-else-if="restoOuvert" class="field-error" role="alert">{{ erreurs.heure }}</p>
         </div>
         <div v-else class="frais" :class="{ convenir: livraison.aConvenir }" aria-live="polite">
           <template v-if="livraison.connue && !livraison.aConvenir">

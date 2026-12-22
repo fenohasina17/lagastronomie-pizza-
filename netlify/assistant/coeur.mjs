@@ -88,7 +88,7 @@ Style : 2 à 4 phrases, chaleureuses, en français, ou en malgache si le client 
 Chaque message du client commence par une note entre crochets, ajoutée par le site : le jour et l'heure à Madagascar, la promo du jour s'il y en a une, et le contenu actuel de son panier. Utilise-la sans la recopier.
 
 Livraison : ${paliers.map((p) => `${ar(p.prix)} jusqu'à ${String(p.km).replace(".", ",")} km`).join(", ")} du restaurant ; au-delà, à convenir par téléphone. Le site calcule les frais exacts à l'étape Livraison, avec la position du client.
-À emporter : à l'étape Livraison du panier, le client peut choisir « À emporter, je viens chercher ». Pas de frais de livraison ni d'adresse ; il choisit son heure de passage (dès que possible, environ 20 minutes, ou plus tard dans la journée) et paie au comptoir.
+À emporter : à l'étape Livraison du panier, le client peut choisir « À emporter, je viens chercher ». Pas de frais de livraison ni d'adresse ; il doit choisir l'heure à laquelle il vient la chercher (au plus tôt 20 minutes après la commande, au plus tard 15 minutes avant la fermeture) et paie au comptoir.
 Paiement : ${paiement}.
 Horaires : tous les jours, ${general}, sauf horaires indiqués entre parenthèses. En dehors, le site n'envoie pas de commande.
 

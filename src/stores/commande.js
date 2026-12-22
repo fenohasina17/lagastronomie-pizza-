@@ -31,7 +31,7 @@ export const mobileChoisi = computed(() => paiements.mobiles.find((m) => m.id ==
 // Livraison, ou à emporter : le client vient chercher sa commande au restaurant (ni adresse, ni frais).
 export const mode = ref(sauvegarde.mode === "emporter" ? "emporter" : "livraison");
 export const emporter = computed(() => mode.value === "emporter");
-export const heureRetrait = ref("");                           // "" = dès que possible (jamais sauvegardée)
+export const heureRetrait = ref("");                           // heure de passage choisie, obligatoire à emporter (jamais sauvegardée)
 
 watch([lignes, restoId, client, paiement, mode], () => {
   localStorage.setItem(CLE, JSON.stringify({ lignes: lignes.value, restoId: restoId.value, client: client.value, paiement: paiement.value, mode: mode.value }));
@@ -56,7 +56,7 @@ export const etatResto = (r) => etat(r.horaires, maintenant.value);
 export const restoOuvert = computed(() => !resto.value || etatResto(resto.value).ouvert);
 
 // Heures de passage proposées aujourd'hui pour une commande à emporter (« 12:30 », …).
-// Une heure choisie qui n'est plus possible (temps écoulé, autre restaurant) revient à « dès que possible ».
+// Une heure choisie qui n'est plus possible (temps écoulé, autre restaurant) est effacée : le client en choisit une autre.
 export const creneaux = computed(() => (resto.value ? creneauxRetrait(resto.value.horaires, maintenant.value) : []));
 watch(creneaux, (c) => { if (heureRetrait.value && !c.includes(heureRetrait.value)) heureRetrait.value = ""; });
 
@@ -202,7 +202,7 @@ export function messageCommande(canal = "whatsapp") {
     ...lignesTotal(),
     ...(promoDuJour.value ? [`Promo du jour : ${promoDuJour.value.titre}`] : []),
     lignePaiement(),
-    ...(emporter.value ? [`*Je passe la chercher ${heureRetrait.value ? `vers ${heureLisible(heureRetrait.value)}` : "dès que possible"}.*`] : []),
+    ...(emporter.value ? [`*Je passe la chercher à ${heureLisible(heureRetrait.value)}.*`] : []),
     "",
     `Nom : ${c.nom.trim()}`,
     `Téléphone : ${c.telephone.trim()}`,
