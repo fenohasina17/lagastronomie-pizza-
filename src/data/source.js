@@ -16,6 +16,7 @@ export const donnees = {
   restaurants,
   origine: "fichiers",
   associations: [],   // plats souvent commandés ensemble (vide tant qu'il n'y a pas assez de commandes)
+  topVentes: [],      // les 3 plats les plus commandés sur 30 jours (badge « Le plus commandé »)
 };
 
 async function lire(table, ordre) {
@@ -32,6 +33,7 @@ export async function charger() {
   const delai = new Promise((_, ko) => setTimeout(() => ko(new Error("délai dépassé")), 4000));
   // Facultatif : absent tant que la base n'a pas la table des commandes.
   const associations = lire("rpc/associations").catch(() => []);
+  const topVentes = lire("rpc/plus_commandes").catch(() => []);
   try {
     const [p, n, r, g] = await Promise.race([
       Promise.all([lire("plats", "ordre"), lire("notes_menu"), lire("restaurants", "ordre"), lire("reglages")]),
@@ -39,6 +41,7 @@ export async function charger() {
     ]);
     if (!p.length || !r.length) throw new Error("base vide");
     donnees.associations = await Promise.race([associations, delai]).catch(() => []);
+    donnees.topVentes = await Promise.race([topVentes, delai]).catch(() => []);
     const note = Object.fromEntries(n.map((x) => [x.categorie, x.note]));
     donnees.menu = Object.fromEntries(CATEGORIES.map((c) => [c, { note: note[c] || "", plats: p.filter((x) => x.categorie === c) }]));
     const reglage = Object.fromEntries(g.map((x) => [x.cle, x.valeur]));

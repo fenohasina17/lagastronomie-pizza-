@@ -1,21 +1,44 @@
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, onBeforeUnmount } from "vue";
+import { envoyerPhoto } from "../photos.js";
+import { messageErreur } from "../supabase.js";
+import { vignette } from "../../format.js";
 
 // Formulaire d'un plat, dans une fenêtre. Trois façons d'indiquer le prix.
 const props = defineProps({ plat: { type: Object, required: true } });
 const emit = defineEmits(["annuler", "enregistrer"]);
 
-const p = ref({ ...props.plat });
+const p = ref({ photo: "", epice: false, vegetarien: false, ...props.plat });
 const type = ref(p.value.variantes?.length ? "variantes" : (p.value.prix_gm || p.value.prix_mm || (!p.value.prix && p.value.categorie === "pizzas")) ? "gmmm" : "unique");
 if (!p.value.variantes?.length) p.value.variantes = [{ nom: "", prix: null }, { nom: "", prix: null }];
 const erreur = ref("");
 const dialog = ref(null);
 onMounted(() => dialog.value.showModal());
 
+// Photo : choisie ici, réduite et envoyée seulement à l'enregistrement.
+const fichier = ref(null);
+const apercu = ref("");
+const envoi = ref(false);
+const libererApercu = () => { if (apercu.value) URL.revokeObjectURL(apercu.value); apercu.value = ""; };
+onBeforeUnmount(libererApercu);
+function choisirPhoto(e) {
+  const f = e.target.files?.[0];
+  e.target.value = "";
+  if (!f) return;
+  libererApercu();
+  fichier.value = f;
+  apercu.value = URL.createObjectURL(f);
+}
+function retirerPhoto() {
+  libererApercu();
+  fichier.value = null;
+  p.value.photo = "";
+}
+
 const tags = ["Nouveau", "Best-seller", "Signature", "Pizza du mois", "À partager", "Maison"];
 const positif = (n) => Number.isInteger(Number(n)) && Number(n) > 0;
 
-function valider() {
+async function valider() {
   erreur.value = "";
   const x = p.value;
   if (!x.nom.trim()) return (erreur.value = "Indiquez le nom du plat.");
@@ -33,6 +56,14 @@ function valider() {
     sortie.variantes = v.map((y) => ({ nom: y.nom.trim(), prix: Number(y.prix) }));
   }
   if (type.value !== "unique") sortie.apartir = false;
+  if (fichier.value) {
+    envoi.value = true;
+    try { sortie.photo = await envoyerPhoto(fichier.value); } catch (e) {
+      envoi.value = false;
+      return (erreur.value = messageErreur(e));
+    }
+    envoi.value = false;
+  }
   emit("enregistrer", sortie);
 }
 </script>
@@ -48,6 +79,28 @@ function valider() {
         <input v-model="p.tag" list="adm-tags" placeholder="Nouveau, Best-seller…">
         <datalist id="adm-tags"><option v-for="t in tags" :key="t" :value="t" /></datalist>
       </label>
+
+      <div class="adm-photo">
+        <img v-if="apercu || p.photo" :src="apercu || vignette(p.photo)" alt="" class="adm-photo-apercu">
+        <span v-else class="adm-photo-apercu vide" aria-hidden="true">📷</span>
+        <div class="adm-photo-texte">
+          <span>Photo <em>(facultatif)</em></span>
+          <div class="adm-photo-boutons">
+            <label class="adm-btn secondaire adm-fichier">
+              {{ apercu || p.photo ? "Changer la photo" : "Choisir une photo" }}
+              <input type="file" accept="image/*" @change="choisirPhoto">
+            </label>
+            <button v-if="apercu || p.photo" type="button" class="adm-link danger" @click="retirerPhoto">Retirer</button>
+          </div>
+          <small>Plat bien centré, fond uni, lumière du jour. La photo est réduite automatiquement (environ 150 Ko) ; la vignette du menu est un carré pris au centre.</small>
+        </div>
+      </div>
+
+      <fieldset class="adm-radios">
+        <legend>Repères sur le menu</legend>
+        <label><input v-model="p.epice" type="checkbox"> 🌶 Épicé</label>
+        <label><input v-model="p.vegetarien" type="checkbox"> 🌱 Végétarien (sans viande ni poisson)</label>
+      </fieldset>
 
       <fieldset class="adm-radios">
         <legend>Prix</legend>
@@ -78,7 +131,7 @@ function valider() {
       <p v-if="erreur" class="adm-error" role="alert">{{ erreur }}</p>
       <div class="adm-buttons">
         <button type="button" class="adm-btn secondaire" @click="dialog.close()">Annuler</button>
-        <button class="adm-btn">Enregistrer</button>
+        <button class="adm-btn" :disabled="envoi">{{ envoi ? "Envoi de la photo…" : "Enregistrer" }}</button>
       </div>
     </form>
   </dialog>

@@ -4,6 +4,8 @@ import { supabase, messageErreur } from "../supabase.js";
 import { notifier } from "../notifier.js";
 import { prix } from "../../format.js";
 import PlatForm from "./PlatForm.vue";
+import { supprimerPhoto } from "../photos.js";
+import { vignette } from "../../format.js";
 
 const categories = [
   { id: "pizzas", label: "Pizzas" }, { id: "fastfood", label: "Fast-food" }, { id: "plats", label: "Plats" },
@@ -38,7 +40,7 @@ const resumePrix = (p) => {
 
 function nouveau() {
   const max = Math.max(-1, ...liste.value.map((p) => p.ordre));
-  edition.value = { categorie: cat.value, ordre: max + 1, nom: "", description: "", tag: "", prix: null, prix_gm: null, prix_mm: null, variantes: [], apartir: false, suggere: false, masque: false };
+  edition.value = { categorie: cat.value, ordre: max + 1, nom: "", description: "", tag: "", prix: null, prix_gm: null, prix_mm: null, variantes: [], apartir: false, suggere: false, masque: false, photo: "", epice: false, vegetarien: false };
 }
 
 async function enregistrer(plat) {
@@ -47,7 +49,9 @@ async function enregistrer(plat) {
   const { data, error } = await req;
   if (error) return notifier(messageErreur(error), "erreur");
   const i = plats.value.findIndex((p) => p.id === data.id);
+  const anciennePhoto = i >= 0 ? plats.value[i].photo : "";
   if (i >= 0) plats.value[i] = data; else plats.value.push(data);
+  if (anciennePhoto && anciennePhoto !== data.photo) supprimerPhoto(anciennePhoto);
   edition.value = null;
   notifier(`« ${data.nom} » enregistré. C'est déjà visible sur le site.`);
 }
@@ -64,6 +68,7 @@ async function supprimer(p) {
   const { error } = await supabase.from("plats").delete().eq("id", p.id);
   if (error) return notifier(messageErreur(error), "erreur");
   plats.value = plats.value.filter((x) => x.id !== p.id);
+  supprimerPhoto(p.photo);
   notifier(`« ${p.nom} » supprimé.`);
 }
 
@@ -106,8 +111,11 @@ async function enregistrerNote() {
       <tbody>
         <tr v-for="(p, i) in liste" :key="p.id" :class="{ masque: p.masque }">
           <td>
+            <img v-if="p.photo" :src="vignette(p.photo)" alt="" class="adm-vignette" width="36" height="36" loading="lazy">
             <strong>{{ p.nom }}</strong>
             <span v-if="p.tag" class="adm-tag">{{ p.tag }}</span>
+            <span v-if="p.epice" class="adm-tag rouge" title="Épicé">🌶 Épicé</span>
+            <span v-if="p.vegetarien" class="adm-tag vert-clair" title="Végétarien">🌱 Végétarien</span>
             <span v-if="p.suggere" class="adm-tag jaune">Suggéré au panier</span>
             <span v-if="p.masque" class="adm-tag gris">Masqué</span>
             <small v-if="p.description">{{ p.description }}</small>
