@@ -2,6 +2,7 @@
 import { ref, computed, nextTick } from "vue";
 import DoodleIcon from "./DoodleIcon.vue";
 import MenuDish from "./MenuDish.vue";
+import PhotoPlat from "./PhotoPlat.vue";
 import { menu, notes, trouver } from "../data/carte.js";
 import { prix } from "../format.js";
 import { categorie } from "../stores/menu.js";
@@ -19,6 +20,8 @@ const signature = trouver("pizzas", "Spéciale La Gastronomie Pizza");
 const prixSignature = signature ? prix([].concat(signature.prix)[0]) : null;
 
 const note = computed(() => notes[categorie.value] || "");
+// Légende des repères, seulement s'il y en a dans la catégorie affichée.
+const reperes = computed(() => ({ epice: menu[categorie.value].some((p) => p.epice), vege: menu[categorie.value].some((p) => p.vegetarien) }));
 
 // Flèches gauche / droite pour passer d'un onglet à l'autre (comportement « tablist » standard).
 const boutons = ref([]);
@@ -61,6 +64,10 @@ useScrollFrame(() => { if (pizza.value) pizza.value.style.rotate = `${scrollY * 
               <MenuDish v-for="(plat, i) in menu[categorie]" :key="plat.nom" :plat="plat" :index="i" />
             </ul>
           </div>
+          <p v-if="reperes.epice || reperes.vege" class="menu-reperes">
+            <span v-if="reperes.epice"><DoodleIcon name="chili" class="repere epice" /> épicé</span>
+            <span v-if="reperes.vege"><DoodleIcon name="basil" class="repere vege" /> végétarien</span>
+          </p>
           <p class="menu-legend" :hidden="!note">{{ note }}</p>
         </div>
         <aside class="menu-feature" v-reveal aria-label="Pizza à la une">
@@ -73,5 +80,6 @@ useScrollFrame(() => { if (pizza.value) pizza.value.style.rotate = `${scrollY * 
         </aside>
       </div>
     </div>
+    <PhotoPlat />
   </section>
 </template>

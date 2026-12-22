@@ -13,6 +13,7 @@ const paliers = ref([{ km: 1, prix: 3000 }, { km: 3, prix: 5000 }, { km: 5, prix
 const erreur = ref("");
 const chargement = ref(true);
 const assistant = ref(false);
+const topVentes = ref(true);
 
 onMounted(async () => {
   const { data, error } = await supabase.from("reglages").select("*");
@@ -24,6 +25,7 @@ onMounted(async () => {
   const h = lireHoraires(g.horaires);
   if (h) { ouverture.value = h.ouverture; fermeture.value = h.fermeture; }
   assistant.value = g.assistant_actif === "oui";
+  topVentes.value = g.top_ventes !== "non";
   const p = lirePaliers(g.frais_livraison);
   if (p) paliers.value = p;
 });
@@ -48,6 +50,7 @@ async function enregistrer() {
     { cle: "horaires", valeur: `${ouverture.value}-${fermeture.value}` },
     { cle: "frais_livraison", valeur: JSON.stringify(p) },
     { cle: "assistant_actif", valeur: assistant.value ? "oui" : "non" },
+    { cle: "top_ventes", valeur: topVentes.value ? "oui" : "non" },
   ]);
   if (error) return notifier(messageErreur(error), "erreur");
   paliers.value = p;
@@ -76,6 +79,10 @@ async function enregistrer() {
         <label><span>Ouverture</span><input v-model="ouverture" type="time" required></label>
         <label><span>Fermeture</span><input v-model="fermeture" type="time" required></label>
       </div>
+
+      <h3>Badge « Le plus commandé »</h3>
+      <label class="adm-check"><input v-model="topVentes" type="checkbox"> Afficher automatiquement les plats les plus commandés</label>
+      <small>Les 3 plats présents dans le plus de commandes envoyées depuis le site ces 30 derniers jours (5 commandes au moins chacun) reçoivent un badge dans le menu : « Le plus commandé » pour le premier, « Très demandé » pour les suivants.</small>
 
       <h3>Assistant de commande (IA)</h3>
       <label class="adm-check"><input v-model="assistant" type="checkbox"> Afficher l'assistant sur le site</label>

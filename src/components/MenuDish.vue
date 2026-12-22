@@ -3,11 +3,14 @@ import { computed, ref } from "vue";
 import { prix } from "../format.js";
 import { ajouter } from "../stores/commande.js";
 import { choixDe } from "../data/carte.js";
+import { photoPlat } from "../stores/menu.js";
+import DoodleIcon from "./DoodleIcon.vue";
 
 // Un plat de la carte, avec un bouton d'ajout par taille ou version. Formats de prix : voir src/data/carte.js.
 const props = defineProps({ plat: { type: Object, required: true }, index: { type: Number, default: 0 } });
 
 const choix = computed(() => choixDe(props.plat));
+const voirPhoto = () => { photoPlat.value = props.plat; };
 
 // Petit retour visuel « Ajouté » sur le bouton cliqué.
 const ajoute = ref(null);
@@ -21,9 +24,18 @@ function onAjouter(option, montant) {
 </script>
 
 <template>
-  <li class="dish" :style="{ '--i': index }">
+  <li class="dish" :class="{ 'avec-photo': plat.photo }" :style="{ '--i': index }">
+    <button v-if="plat.photo" type="button" class="dish-photo" :aria-label="`Voir la photo : ${plat.nom}`" @click="voirPhoto">
+      <img :src="plat.vignette" alt="" width="84" height="84" loading="lazy" decoding="async">
+    </button>
     <div class="dish-top">
-      <h3>{{ plat.nom }}<span v-if="plat.tag" class="tag">{{ plat.tag }}</span></h3>
+      <h3>
+        {{ plat.nom }}
+        <span v-if="plat.epice" class="repere epice" title="Épicé"><DoodleIcon name="chili" /><span class="sr-only">(épicé)</span></span>
+        <span v-if="plat.vegetarien" class="repere vege" title="Végétarien"><DoodleIcon name="basil" /><span class="sr-only">(végétarien)</span></span>
+        <span v-if="plat.top" class="tag top">{{ plat.top === 1 ? "Le plus commandé" : "Très demandé" }}</span>
+        <span v-if="plat.tag" class="tag">{{ plat.tag }}</span>
+      </h3>
       <span class="leader"></span>
       <span v-if="Array.isArray(plat.prix)" class="price">
         <small>GM</small>{{ prix(plat.prix[0]) }}<small>MM</small><span class="m">{{ prix(plat.prix[1]) }}</span>

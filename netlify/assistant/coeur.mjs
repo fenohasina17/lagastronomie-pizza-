@@ -22,10 +22,12 @@ export async function lireContexte({ url, cle, fetchImpl = fetch }) {
     return r.json();
   };
   const [plats, notes, restaurants, reglages] = await Promise.all([lire("plats", "&order=ordre"), lire("notes_menu"), lire("restaurants", "&order=ordre"), lire("reglages")]);
-  return construireContexte({ plats, notes, restaurants, reglages });
+  // Facultatif : absent tant que la base n'a pas la fonction plus_commandes.
+  const top = await lire("rpc/plus_commandes").catch(() => []);
+  return construireContexte({ plats, notes, restaurants, reglages, top });
 }
 
-export function construireContexte({ plats, notes = [], restaurants, reglages }) {
+export function construireContexte({ plats, notes = [], restaurants, reglages, top = [] }) {
   const g = Object.fromEntries(reglages.map((x) => [x.cle, x.valeur]));
   const catalogue = new Map();   // nom → { nom, options: Map(option → prix) }
   const lignesCarte = Object.fromEntries(Object.keys(CATEGORIES).map((c) => [c, []]));
@@ -36,7 +38,8 @@ export function construireContexte({ plats, notes = [], restaurants, reglages })
     else options.set("", Number(p.prix));
     catalogue.set(nom, { nom, options });
     const prix = [...options].map(([o, n]) => (o ? `${o} ${ar(n)}` : `${p.apartir ? "dès " : ""}${ar(n)}`)).join(", ");
-    lignesCarte[p.categorie].push(`- ${nom} : ${prix}.${p.tag ? ` [${p.tag}]` : ""}${p.description ? ` ${p.description.trim()}` : ""}`);
+    const reperes = [p.tag, p.epice && "épicé", p.vegetarien && "végétarien"].filter(Boolean).map((t) => ` [${t}]`).join("");
+    lignesCarte[p.categorie].push(`- ${nom} : ${prix}.${reperes}${p.description ? ` ${p.description.trim()}` : ""}`);
   }
   const note = Object.fromEntries(notes.map((x) => [x.categorie, (x.note || "").trim()]));
   const carte = Object.entries(CATEGORIES).filter(([c]) => lignesCarte[c].length)
@@ -53,6 +56,8 @@ export function construireContexte({ plats, notes = [], restaurants, reglages })
     villes.set(r.ville, [...(villes.get(r.ville) || []), `${r.nom}${h ? ` (${h})` : ""}`]);
   }
 
+  const plusCommandes = g.top_ventes === "non" || !Array.isArray(top) ? [] : top.map((x) => String(x.nom)).filter((n) => catalogue.has(n));
+
   const systeme = `Tu es l'assistant de commande du site de La Gastronomie Pizza, une chaîne de restauration rapide à Madagascar (pizzas, burgers, tacos, plats, boissons, desserts). Tu aides les visiteurs à choisir et tu remplis leur panier sur le site.
 
 Ce que tu fais :
@@ -62,7 +67,7 @@ Ce que tu fais :
 - Si la note du message indique une promo du jour, tu peux la signaler une fois, quand elle intéresse le client. Le site ne déduit pas la remise : le restaurant l'applique en confirmant la commande. Ne la retire donc pas de tes totaux, et n'en promets pas d'autre.
 
 Ce que tu ne fais pas :
-- Tu n'inventes ni plat, ni prix, ni promotion, ni ingrédient. Si une information n'est pas écrite dans la carte (allergènes, présence de porc, piment, temps d'attente…), dis que tu ne sais pas et propose de demander au restaurant. Seuls les plats dont le nom ou la version dit « porc » ou « sans porc » permettent de répondre sur le porc.
+- Tu n'inventes ni plat, ni prix, ni promotion, ni ingrédient. Si une information n'est pas écrite dans la carte (allergènes, présence de porc, piment, temps d'attente…), dis que tu ne sais pas et propose de demander au restaurant. Seuls les plats dont le nom ou la version dit « porc » ou « sans porc » permettent de répondre sur le porc. Pour le piment et le végétarien, fie-toi seulement aux repères [épicé] et [végétarien] de la carte : sans repère, tu ne sais pas.
 - Tu n'envoies pas la commande et tu ne prends pas de paiement : le client l'envoie lui-même depuis son panier (WhatsApp ou SMS) et paie à la livraison.
 - Tu ne demandes ni nom, ni téléphone, ni adresse : le formulaire du panier s'en charge.
 - Pour une demande sans rapport avec la commande, le menu, les restaurants, les horaires ou la livraison, réponds poliment que tu es là pour aider à commander.
@@ -77,7 +82,7 @@ Horaires : tous les jours, ${general}, sauf horaires indiqués entre parenthèse
 Restaurants :
 ${[...villes].map(([v, noms]) => `- ${v} : ${noms.join(", ")}`).join("\n")}
 
-Carte :
+${plusCommandes.length ? `Les plus commandés sur le site en ce moment : ${plusCommandes.join(", ")}.\n\n` : ""}Carte :
 ${carte}
 
 Option à donner aux outils : « GM » ou « MM » pour les pizzas en deux tailles, le nom exact de la version pour les plats à versions (ex. « Sans porc »), et une option vide "" pour les autres.`;

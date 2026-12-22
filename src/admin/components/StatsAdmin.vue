@@ -37,6 +37,7 @@ const resume = computed(() => {
     suggestion: pct(a((l) => l.origine === "suggestion"), n),
     gm: pct(a((l) => l.gm), n),
     recommande: pct(a((l) => l.origine === "recommande"), n),
+    photo: pct(a((l) => l.origine === "photo"), n),
     assistant: pct(c.filter((x) => x.assistant).length, n),
     sms: pct(c.filter((x) => x.canal === "sms").length, n),
   };
@@ -104,6 +105,7 @@ const paires = computed(() => {
         <div><b>{{ resume.suggestion }}</b><span>ont ajouté une suggestion du panier</span></div>
         <div><b>{{ resume.gm }}</b><span>sont passées en GM</span></div>
         <div><b>{{ resume.recommande }}</b><span>recommandées « comme la dernière fois »</span></div>
+        <div><b>{{ resume.photo }}</b><span>avec un plat ajouté depuis sa photo</span></div>
         <div><b>{{ resume.assistant }}</b><span>avec l'assistant IA</span></div>
         <div><b>{{ resume.positionConnue }}</b><span>avec position GPS</span></div>
         <div><b>{{ resume.sms }}</b><span>envoyées par SMS</span></div>

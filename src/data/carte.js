@@ -5,10 +5,17 @@
 //   variantes: [["Sucrée", 12000]]   → plusieurs versions d'un même plat
 //   apartir: true                    → « à partir de »
 //   suggere: true                    → proposé dans le panier (« Ça irait bien avec… »)
+//   photo, vignette                  → photo envoyée depuis l'admin (grande, et carrée pour le menu)
+//   epice, vegetarien: true          → repères 🌶 / 🌱 dans le menu
+//   top: 1, 2 ou 3                   → parmi les plus commandés du moment (badge automatique)
 import { donnees, CATEGORIES } from "./source.js";
+import { vignette } from "../format.js";
 
 const data = donnees.menu;
 export const categories = CATEGORIES;
+
+// Rang des plats les plus commandés (désactivable dans l'admin, onglet Réglages).
+const rang = new Map(donnees.restaurants.top_ventes === "non" ? [] : (donnees.topVentes || []).map((x, i) => [x.nom, i + 1]));
 
 // Espaces insécables dans « 3 000 Ar » pour que le prix ne soit jamais coupé en fin de ligne.
 const insecable = (s) => (s || "").replace(/(\d) (\d{3})/g, "$1\u00a0$2").replace(/ (Ar)\b/g, "\u00a0$1").replace(/ \+ /g, "\u00a0+\u00a0");
@@ -22,6 +29,10 @@ function plat(p) {
   else o.prix = Number(p.prix);
   if (p.apartir) o.apartir = true;
   if (p.suggere) o.suggere = true;
+  if (/^https:\/\//.test(p.photo || "")) { o.photo = p.photo; o.vignette = vignette(p.photo); }
+  if (p.epice) o.epice = true;
+  if (p.vegetarien) o.vegetarien = true;
+  if (rang.has(o.nom)) o.top = rang.get(o.nom);
   return o;
 }
 

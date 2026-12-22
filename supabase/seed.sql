@@ -57,7 +57,8 @@ insert into public.plats (categorie, ordre, nom, description, tag, prix, prix_gm
 insert into public.plats (categorie, ordre, nom, description, tag, prix, prix_gm, prix_mm, variantes, apartir) values ('desserts', 5, 'Poongy', '', '', 1500, null, null, '[]'::jsonb, false);
 
 insert into public.reglages (cle, valeur) values ('whatsapp_general', '261320735026'), ('telephone_general', '261320735026'),
-  ('horaires', '10:00-21:00'), ('assistant_actif', 'non'), ('frais_livraison', '[{"km":1,"prix":3000},{"km":3,"prix":5000},{"km":5,"prix":7000}]');
+  ('horaires', '10:00-21:00'), ('assistant_actif', 'non'),
+  ('top_ventes', 'oui'), ('frais_livraison', '[{"km":1,"prix":3000},{"km":3,"prix":5000},{"km":5,"prix":7000}]');
 
 insert into public.restaurants (ordre, ville, nom, badge, lat, lng, whatsapp, telephone) values (0, 'Antananarivo', 'Analakely – Pietra', null, -18.9068, 47.5254, '', '');
 insert into public.restaurants (ordre, ville, nom, badge, lat, lng, whatsapp, telephone) values (1, 'Antananarivo', 'Analakely – Arcades', null, -18.9081, 47.5243, '', '');

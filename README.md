@@ -42,6 +42,7 @@ src/
   composables/             useScrollFrame (effets liés au défilement)
   assets/style.css         tout le style, les couleurs et les animations
   admin/                   l'application d'administration (Vue + Supabase)
+  admin/photos.js          réduit les photos des plats et les range dans le stockage Supabase
   supabase.config.js       adresse et clé publique du projet Supabase
 supabase/schema.sql        tables, droits et historique de la base
 supabase/seed.sql          menu et restaurants de départ
@@ -57,6 +58,8 @@ netlify/assistant/         carte, règles et outils « panier » de l'assistant
 | Les plats, les prix, les notes sous le menu | **/admin/** → Menu et prix |
 | Les restaurants, leur position GPS, leurs numéros | **/admin/** → Restaurants |
 | Les numéros WhatsApp et téléphone généraux | **/admin/** → Réglages |
+| La photo d'un plat, les repères 🌶 épicé / 🌱 végétarien | **/admin/** → Menu et prix → Modifier |
+| Le badge automatique « Le plus commandé » (l'activer ou non) | **/admin/** → Réglages |
 | Les produits proposés dans le panier (« Ça irait bien avec… ») | **/admin/** → Menu et prix → Modifier → « Proposer dans le panier » |
 | Les frais de livraison par distance, les horaires d'ouverture | **/admin/** → Réglages (horaires particuliers : fiche du restaurant) |
 | La promo du jour (bandeau en haut du site) | **/admin/** → Promos |
@@ -87,9 +90,17 @@ Le client remplit son panier depuis le menu, choisit un restaurant (le site lui 
 
 À compléter depuis **/admin/ → Restaurants** : le numéro WhatsApp et le téléphone de chaque restaurant (sinon les commandes partent sur les numéros généraux), et leur vraie position GPS (les positions de départ sont approximatives, au centre du quartier).
 
+## Photos et repères du menu
+
+**Photos** : dans **/admin/ → Menu et prix → Modifier**, « Choisir une photo » (depuis l'ordinateur ou le téléphone). Le navigateur la réduit avant l'envoi : une grande version (1 200 px, environ 80 à 200 Ko) et une vignette carrée prise au centre (320 px, environ 20 Ko), rangées dans le stockage Supabase (dossier « plats », lisible par tous, modifiable par les admins seulement). Sur le site, la vignette apparaît à côté du plat ; un clic l'affiche en grand avec ses boutons d'ajout au panier. Remplacer ou retirer une photo supprime l'ancienne. Conseils : plat bien centré, fond uni, lumière du jour, en commençant par les 10 à 12 plats les plus vendus. Les photos au format HEIC (iPhone) doivent être converties en JPEG si le navigateur ne les lit pas.
+
+**Repères** : deux cases dans la fiche d'un plat, 🌶 **Épicé** et 🌱 **Végétarien** (sans viande ni poisson). Le menu affiche le petit dessin à côté du nom et une légende sous la catégorie. L'assistant IA ne répond sur le piment et le végétarien qu'avec ces repères.
+
+**Le plus commandé** : les 3 plats présents dans le plus de commandes envoyées depuis le site ces 30 derniers jours (au moins 5 commandes chacun) reçoivent automatiquement un badge jaune, « Le plus commandé » pour le premier, « Très demandé » pour les suivants. L'assistant IA les connaît aussi. Désactivable dans **/admin/ → Réglages**. Comme les autres statistiques, ce classement peut être faussé par de fausses commandes ; il ne peut désigner qu'un plat de la carte.
+
 ## Statistiques
 
-Chaque commande envoyée depuis le site (WhatsApp ou SMS) est enregistrée dans la base, **sans nom, ni téléphone, ni adresse** : restaurant, plats, montant, frais de livraison, et si un plat vient d'une suggestion, d'un passage en GM, de l'assistant ou du bouton « Recommander comme la dernière fois ». L'onglet **/admin/ → Statistiques** affiche le nombre de commandes, le panier moyen, les plats et restaurants les plus demandés, les heures de pointe, les commandes par jour de la semaine (pratique pour choisir le jour d'une promo) et les plats souvent commandés ensemble. Le site public ne peut qu'ajouter des commandes : seuls les admins peuvent les lire.
+Chaque commande envoyée depuis le site (WhatsApp ou SMS) est enregistrée dans la base, **sans nom, ni téléphone, ni adresse** : restaurant, plats, montant, frais de livraison, et si un plat vient d'une suggestion, d'un passage en GM, de l'assistant, de sa photo en grand ou du bouton « Recommander comme la dernière fois ». L'onglet **/admin/ → Statistiques** affiche le nombre de commandes, le panier moyen, les plats et restaurants les plus demandés, les heures de pointe, les commandes par jour de la semaine (pratique pour choisir le jour d'une promo) et les plats souvent commandés ensemble. Le site public ne peut qu'ajouter des commandes : seuls les admins peuvent les lire.
 
 Les chiffres sont indicatifs : une commande compte dès que le client appuie sur « Envoyer », même s'il l'annule ensuite par téléphone.
 

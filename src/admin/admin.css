@@ -133,3 +133,16 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 .adm-jour input:focus-visible + span { outline: 3px solid var(--jaune); outline-offset: 1px; }
 .adm-promo-actions { display: flex; justify-content: space-between; gap: 12px; }
 .adm-jour-nom { text-transform: capitalize; }
+
+/* ---------- Photo et repères d'un plat ---------- */
+.adm-photo { display: flex; gap: 14px; align-items: center; }
+.adm-photo-apercu { flex: none; width: 84px; height: 84px; border-radius: 14px; object-fit: cover; border: 2px solid var(--ligne); background: #fff; }
+.adm-photo-apercu.vide { display: grid; place-items: center; font-size: 1.8rem; opacity: .5; }
+.adm-photo-texte { display: grid; gap: 6px; font-weight: 600; font-size: .88rem; }
+.adm-photo-boutons { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.adm-form .adm-fichier { display: inline-block; position: relative; overflow: hidden; padding: 8px 14px; font-size: .88rem; }
+.adm-fichier input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.adm-fichier:focus-within { outline: 3px solid var(--jaune); }
+.adm-vignette { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; vertical-align: middle; margin-right: 8px; }
+.adm-tag.rouge { background: #fde3e1; color: var(--rouge-fonce); }
+.adm-tag.vert-clair { background: #e6f5ea; color: #0a5e27; }

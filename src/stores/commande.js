@@ -43,7 +43,7 @@ export const totalAvecLivraison = computed(() => total.value + (livraison.value.
 export const etatResto = (r) => etat(r.horaires, maintenant.value);
 export const restoOuvert = computed(() => !resto.value || etatResto(resto.value).ouvert);
 
-// origine : d'où vient l'ajout (menu, suggestion, assistant, recommande), pour les statistiques.
+// origine : d'où vient l'ajout (menu, photo, suggestion, assistant, recommande), pour les statistiques.
 export function ajouter(plat, option = null, montant = plat.prix, origine = "menu", qte = 1) {
   const id = `${plat.nom}|${option || ""}`;
   const l = lignes.value.find((x) => x.id === id);
