@@ -12,6 +12,7 @@ const fermeture = ref("21:00");
 const paliers = ref([{ km: 1, prix: 3000 }, { km: 3, prix: 5000 }, { km: 5, prix: 7000 }]);
 const erreur = ref("");
 const chargement = ref(true);
+const assistant = ref(false);
 
 onMounted(async () => {
   const { data, error } = await supabase.from("reglages").select("*");
@@ -22,6 +23,7 @@ onMounted(async () => {
   tel.value = numeroLisible(g.telephone_general);
   const h = lireHoraires(g.horaires);
   if (h) { ouverture.value = h.ouverture; fermeture.value = h.fermeture; }
+  assistant.value = g.assistant_actif === "oui";
   const p = lirePaliers(g.frais_livraison);
   if (p) paliers.value = p;
 });
@@ -45,6 +47,7 @@ async function enregistrer() {
     { cle: "telephone_general", valeur: b },
     { cle: "horaires", valeur: `${ouverture.value}-${fermeture.value}` },
     { cle: "frais_livraison", valeur: JSON.stringify(p) },
+    { cle: "assistant_actif", valeur: assistant.value ? "oui" : "non" },
   ]);
   if (error) return notifier(messageErreur(error), "erreur");
   paliers.value = p;
@@ -73,6 +76,10 @@ async function enregistrer() {
         <label><span>Ouverture</span><input v-model="ouverture" type="time" required></label>
         <label><span>Fermeture</span><input v-model="fermeture" type="time" required></label>
       </div>
+
+      <h3>Assistant de commande (IA)</h3>
+      <label class="adm-check"><input v-model="assistant" type="checkbox"> Afficher l'assistant sur le site</label>
+      <small>Une bulle de conversation aide les clients à choisir et remplit leur panier. Chaque conversation coûte quelques centimes de dollar (compte Anthropic). Il faut d'abord avoir réglé la clé ANTHROPIC_API_KEY dans Netlify (voir le README). Décochez pour l'arrêter immédiatement.</small>
 
       <h3>Numéros généraux</h3>
       <label>

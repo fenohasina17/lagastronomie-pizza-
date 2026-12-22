@@ -2,16 +2,12 @@
 import { computed, ref } from "vue";
 import { prix } from "../format.js";
 import { ajouter } from "../stores/commande.js";
+import { choixDe } from "../data/carte.js";
 
 // Un plat de la carte, avec un bouton d'ajout par taille ou version. Formats de prix : voir src/data/carte.js.
 const props = defineProps({ plat: { type: Object, required: true }, index: { type: Number, default: 0 } });
 
-const choix = computed(() => {
-  const p = props.plat;
-  if (Array.isArray(p.prix)) return [["GM", p.prix[0]], ["MM", p.prix[1]]];
-  if (p.variantes) return p.variantes;
-  return [[null, p.prix]];
-});
+const choix = computed(() => choixDe(props.plat));
 
 // Petit retour visuel « Ajouté » sur le bouton cliqué.
 const ajoute = ref(null);

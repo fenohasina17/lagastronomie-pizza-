@@ -15,6 +15,7 @@ export const donnees = {
   menu: { pizzas, fastfood, plats, boissons, desserts },
   restaurants,
   origine: "fichiers",
+  associations: [],   // plats souvent commandés ensemble (vide tant qu'il n'y a pas assez de commandes)
 };
 
 async function lire(table, ordre) {
@@ -29,12 +30,15 @@ async function lire(table, ordre) {
 export async function charger() {
   if (!SUPABASE_URL || !SUPABASE_KEY) return;
   const delai = new Promise((_, ko) => setTimeout(() => ko(new Error("délai dépassé")), 4000));
+  // Facultatif : absent tant que la base n'a pas la table des commandes.
+  const associations = lire("rpc/associations").catch(() => []);
   try {
     const [p, n, r, g] = await Promise.race([
       Promise.all([lire("plats", "ordre"), lire("notes_menu"), lire("restaurants", "ordre"), lire("reglages")]),
       delai,
     ]);
     if (!p.length || !r.length) throw new Error("base vide");
+    donnees.associations = await Promise.race([associations, delai]).catch(() => []);
     const note = Object.fromEntries(n.map((x) => [x.categorie, x.note]));
     donnees.menu = Object.fromEntries(CATEGORIES.map((c) => [c, { note: note[c] || "", plats: p.filter((x) => x.categorie === c) }]));
     const reglage = Object.fromEntries(g.map((x) => [x.cle, x.valeur]));

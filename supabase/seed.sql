@@ -57,7 +57,7 @@ insert into public.plats (categorie, ordre, nom, description, tag, prix, prix_gm
 insert into public.plats (categorie, ordre, nom, description, tag, prix, prix_gm, prix_mm, variantes, apartir) values ('desserts', 5, 'Poongy', '', '', 1500, null, null, '[]'::jsonb, false);
 
 insert into public.reglages (cle, valeur) values ('whatsapp_general', '261320735026'), ('telephone_general', '261320735026'),
-  ('horaires', '10:00-21:00'), ('frais_livraison', '[{"km":1,"prix":3000},{"km":3,"prix":5000},{"km":5,"prix":7000}]');
+  ('horaires', '10:00-21:00'), ('assistant_actif', 'non'), ('frais_livraison', '[{"km":1,"prix":3000},{"km":3,"prix":5000},{"km":5,"prix":7000}]');
 
 insert into public.restaurants (ordre, ville, nom, badge, lat, lng, whatsapp, telephone) values (0, 'Antananarivo', 'Analakely – Pietra', null, -18.9068, 47.5254, '', '');
 insert into public.restaurants (ordre, ville, nom, badge, lat, lng, whatsapp, telephone) values (1, 'Antananarivo', 'Analakely – Arcades', null, -18.9081, 47.5243, '', '');
@@ -94,6 +94,9 @@ insert into public.restaurants (ordre, ville, nom, badge, lat, lng, whatsapp, te
 insert into public.restaurants (ordre, ville, nom, badge, lat, lng, whatsapp, telephone) values (32, 'Antsirabe', 'Ambohimena', null, -19.85, 47.04, '', '');
 insert into public.restaurants (ordre, ville, nom, badge, lat, lng, whatsapp, telephone) values (33, 'Morondava', 'Morondava', null, -20.284, 44.283, '', '');
 insert into public.restaurants (ordre, ville, nom, badge, lat, lng, whatsapp, telephone) values (34, 'Ihosy', 'Ihosy', null, -22.4, 46.117, '', '');
+
+-- Plats proposés dans le panier (« Ça irait bien avec… »).
+update public.plats set suggere = true where nom in ('Frites', 'Jus naturel', 'Milk-shake', 'Glace en cornet');
 
 -- Le remplissage initial ne compte pas comme des modifications.
 delete from public.historique;

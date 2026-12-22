@@ -9,7 +9,8 @@
     },
     {
       "nom": "Glace en cornet",
-      "prix": 5000
+      "prix": 5000,
+      "suggere": true
     },
     {
       "nom": "Glace en pot",

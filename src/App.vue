@@ -12,6 +12,7 @@ import FranchiseSection from "./components/FranchiseSection.vue";
 import SiteFooter from "./components/SiteFooter.vue";
 import CartButton from "./components/CartButton.vue";
 import CommandeDrawer from "./components/CommandeDrawer.vue";
+import AssistantChat from "./components/AssistantChat.vue";
 </script>
 
 <template>
@@ -31,4 +32,5 @@ import CommandeDrawer from "./components/CommandeDrawer.vue";
   <SiteFooter />
   <CartButton />
   <CommandeDrawer />
+  <AssistantChat />
 </template>

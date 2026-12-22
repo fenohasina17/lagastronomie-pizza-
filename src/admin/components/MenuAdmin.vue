@@ -38,7 +38,7 @@ const resumePrix = (p) => {
 
 function nouveau() {
   const max = Math.max(-1, ...liste.value.map((p) => p.ordre));
-  edition.value = { categorie: cat.value, ordre: max + 1, nom: "", description: "", tag: "", prix: null, prix_gm: null, prix_mm: null, variantes: [], apartir: false, masque: false };
+  edition.value = { categorie: cat.value, ordre: max + 1, nom: "", description: "", tag: "", prix: null, prix_gm: null, prix_mm: null, variantes: [], apartir: false, suggere: false, masque: false };
 }
 
 async function enregistrer(plat) {
@@ -108,6 +108,7 @@ async function enregistrerNote() {
           <td>
             <strong>{{ p.nom }}</strong>
             <span v-if="p.tag" class="adm-tag">{{ p.tag }}</span>
+            <span v-if="p.suggere" class="adm-tag jaune">Suggéré au panier</span>
             <span v-if="p.masque" class="adm-tag gris">Masqué</span>
             <small v-if="p.description">{{ p.description }}</small>
           </td>
