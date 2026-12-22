@@ -7,6 +7,7 @@ import { menu, platParNom, choixDe } from "../data/carte.js";
 import { donnees } from "../data/source.js";
 import { nouvelId } from "../data/journal.js";
 import { promoDuJour } from "./promo.js";
+import { lirePaiements, ESPECES } from "../data/paiement.js";
 
 // Panier + point de vente choisi + coordonnées du client.
 // Gardés dans le navigateur (localStorage) pour ne rien perdre si la page est rechargée.
@@ -21,8 +22,14 @@ export const ouvert = ref(false);                              // le volet de co
 export const depuisResto = ref(false);                         // ouvert depuis « Commander ici » ?
 export const joindrePosition = ref(true);                      // lien GPS dans le message ?
 
-watch([lignes, restoId, client], () => {
-  localStorage.setItem(CLE, JSON.stringify({ lignes: lignes.value, restoId: restoId.value, client: client.value }));
+// Paiement : espèces à la livraison, ou un opérateur Mobile Money réglé dans l'admin.
+export const paiements = lirePaiements(donnees.restaurants);
+export const modesPaiement = [ESPECES, ...paiements.mobiles];
+export const paiement = ref(modesPaiement.some((m) => m.id === sauvegarde.paiement) ? sauvegarde.paiement : ESPECES.id);
+export const mobileChoisi = computed(() => paiements.mobiles.find((m) => m.id === paiement.value) || null);
+
+watch([lignes, restoId, client, paiement], () => {
+  localStorage.setItem(CLE, JSON.stringify({ lignes: lignes.value, restoId: restoId.value, client: client.value, paiement: paiement.value }));
 }, { deep: true });
 
 export const nbArticles = computed(() => lignes.value.reduce((n, l) => n + l.qte, 0));
@@ -118,6 +125,7 @@ export function donneesCommande(canal) {
     frais_livraison: l.frais ?? null,
     distance_km: l.connue ? l.km : null,
     assistant: lignes.value.some((x) => x.origine === "assistant"),
+    paiement: mobileChoisi.value?.id || ESPECES.id,
   };
 }
 
@@ -182,7 +190,7 @@ export function messageCommande(canal = "whatsapp") {
     "",
     ...lignesTotal(),
     ...(promoDuJour.value ? [`Promo du jour : ${promoDuJour.value.titre}`] : []),
-    "Paiement à la livraison.",
+    lignePaiement(),
     "",
     `Nom : ${c.nom.trim()}`,
     `Téléphone : ${c.telephone.trim()}`,
@@ -193,6 +201,12 @@ export function messageCommande(canal = "whatsapp") {
   if (c.remarque.trim()) t.push(`Remarque : ${c.remarque.trim()}`);
   const texte = t.join("\n");
   return canal === "sms" ? texte.replace(/\*/g, "") : texte;
+}
+
+function lignePaiement() {
+  const m = mobileChoisi.value;
+  if (!m) return paiements.mobiles.length ? "Paiement : en espèces à la livraison." : "Paiement à la livraison.";
+  return `Paiement : *${m.nom}* au ${m.lisible}${paiements.titulaire ? ` (${paiements.titulaire})` : ""}, dès que vous m'avez confirmé le total.`;
 }
 
 function lignesTotal() {

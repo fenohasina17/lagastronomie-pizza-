@@ -22,7 +22,7 @@ onMounted(async () => {
 const tables = { plats: "Menu", restaurants: "Restaurant", notes_menu: "Note du menu", reglages: "Réglage" };
 const actions = { insert: "Ajout", update: "Modification", delete: "Suppression" };
 const libelles = { nom: "nom", description: "description", tag: "badge", prix: "prix", prix_gm: "prix GM", prix_mm: "prix MM", variantes: "versions", apartir: "« dès »", masque: "masqué", ordre: "position", ville: "ville", badge: "badge", lat: "GPS", lng: "GPS", whatsapp: "WhatsApp", telephone: "téléphone", ferme: "fermé", note: "note", valeur: "valeur", horaires: "horaires", suggere: "suggestion au panier", photo: "photo", epice: "épicé", vegetarien: "végétarien" , adresse: "adresse" };
-const cles = { whatsapp_general: "WhatsApp général", telephone_general: "téléphone général", horaires: "horaires généraux", frais_livraison: "frais de livraison", assistant_actif: "assistant IA", promos: "promos du site", top_ventes: "badge « le plus commandé »" };
+const cles = { whatsapp_general: "WhatsApp général", telephone_general: "téléphone général", horaires: "horaires généraux", frais_livraison: "frais de livraison", assistant_actif: "assistant IA", promos: "promos du site", top_ventes: "badge « le plus commandé »", paiement_mvola: "numéro MVola", paiement_orange: "numéro Orange Money", paiement_airtel: "numéro Airtel Money", paiement_titulaire: "titulaire Mobile Money" };
 const ignores = new Set(["modifie_le", "modifie_par", "id", "categorie"]);
 
 const quoi = (l) => { const x = l.apres || l.avant || {}; return x.nom || cles[x.cle] || x.cle || x.categorie || ""; };
