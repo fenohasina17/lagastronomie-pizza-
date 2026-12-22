@@ -1,5 +1,7 @@
 <script setup>
 import { HORAIRES, plageLisible } from "../data/livraison.js";
+import { restos, pageVille } from "../data/restos.js";
+const villes = [...new Set(restos.map((r) => r.ville))];
 const annee = new Date().getFullYear();
 </script>
 
@@ -7,7 +9,7 @@ const annee = new Date().getFullYear();
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <img src="/img/logo.webp" alt="La Gastronomie Pizza" width="150" height="93" class="footer-logo" loading="lazy">
+        <img src="/img/logo-300.webp" srcset="/img/logo-300.webp 300w, /img/logo.webp 640w" sizes="150px" alt="La Gastronomie Pizza" width="150" height="93" class="footer-logo" loading="lazy">
         <p class="note">Bon appétit&nbsp;!</p>
         <p>Tous les jours, {{ plageLisible(HORAIRES) }}.</p>
       </div>
@@ -42,6 +44,10 @@ const annee = new Date().getFullYear();
         </div>
       </div>
     </div>
+    <nav class="wrap footer-villes" aria-label="Nos restaurants par ville">
+      <a href="/restaurants/">Nos restaurants</a> :
+      <template v-for="(v, i) in villes" :key="v"><a :href="pageVille(v)">{{ v }}</a><span v-if="i < villes.length - 1" aria-hidden="true"> · </span></template>
+    </nav>
     <p class="copyright">© {{ annee }} La Gastronomie Pizza – Tous droits réservés</p>
   </footer>
 </template>

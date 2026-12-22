@@ -61,7 +61,7 @@ const stickers = [
       <div class="hero-visual">
         <div class="sunburst" aria-hidden="true"></div>
         <div class="hero-plate" aria-hidden="true"></div>
-        <img class="hero-girl" src="/img/girl-pizza-boxes.webp" alt="Cliente souriante avec une pile de boîtes La Gastronomie Pizza" width="1100" height="1482" fetchpriority="high">
+        <img class="hero-girl" src="/img/girl-pizza-boxes.webp" srcset="/img/girl-pizza-boxes-700.webp 700w, /img/girl-pizza-boxes.webp 1100w" sizes="(max-width: 560px) 92vw, 520px" alt="Cliente souriante avec une pile de boîtes La Gastronomie Pizza" width="1100" height="1482" fetchpriority="high">
 
         <!-- ingrédients qui flottent (profondeur = data-depth) -->
         <img class="float-food f-burger" data-depth="0.6" src="/img/burger.webp" alt="" width="600" height="600" aria-hidden="true">

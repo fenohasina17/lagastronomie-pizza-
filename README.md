@@ -20,7 +20,7 @@ Pour mettre le site en ligne, il suffit de publier le contenu du dossier `dist/`
 ## Organisation
 
 ```
-index.html                 balises <head> du site (titre, description, polices)
+index.html                 balises <head> du site (titre, description, partage, données pour Google), écran de chargement
 admin/index.html           page de l'interface d'administration (/admin/)
 public/img/                images, doodles et motifs (servis tels quels sous /img/…)
 src/
@@ -31,6 +31,7 @@ src/
   data/menu/*.json         menu de secours, une catégorie par fichier
   data/restaurants.json    restaurants et numéros de secours
   data/carte.js, restos.js mise en forme des données pour les composants
+  data/slug.js             identifiants des restaurants et adresses des pages par ville
   data/villes.js           position des épingles sur la carte de Madagascar
   data/journal.js          enregistre les commandes envoyées (statistiques, sans donnée personnelle)
   data/promos.js           règles des promos (jour, dates), partagées avec l'assistant IA
@@ -47,7 +48,8 @@ src/
 supabase/schema.sql        tables, droits et historique de la base
 supabase/seed.sql          menu et restaurants de départ
 supabase/migrations/       mises à jour de la base, à exécuter une fois (voir plus bas)
-netlify/functions/         fonction serveur de l'assistant IA (/api/assistant)
+netlify/functions/         fonctions serveur : assistant IA (/api/assistant), pages par ville, sitemap.xml, robots.txt
+netlify/pages/             contenu des pages par ville (/restaurants/…), du sitemap et de robots.txt
 netlify/assistant/         carte, règles et outils « panier » de l'assistant
 ```
 
@@ -56,7 +58,7 @@ netlify/assistant/         carte, règles et outils « panier » de l'assistant
 | Je veux changer… | Fichier |
 |---|---|
 | Les plats, les prix, les notes sous le menu | **/admin/** → Menu et prix |
-| Les restaurants, leur position GPS, leurs numéros | **/admin/** → Restaurants |
+| Les restaurants, leur adresse, leur position GPS, leurs numéros | **/admin/** → Restaurants |
 | Les numéros WhatsApp et téléphone généraux | **/admin/** → Réglages |
 | La photo d'un plat, les repères 🌶 épicé / 🌱 végétarien | **/admin/** → Menu et prix → Modifier |
 | Le badge automatique « Le plus commandé » (l'activer ou non) | **/admin/** → Réglages |
@@ -67,6 +69,7 @@ netlify/assistant/         carte, règles et outils « panier » de l'assistant
 | Ce que l'assistant a le droit de dire ou de faire | `netlify/assistant/coeur.mjs` |
 | Placer à la main l'épingle ou l'étiquette d'une ville | `src/data/villes.js` (une nouvelle ville est placée automatiquement) |
 | Le message de commande envoyé sur WhatsApp | `src/stores/commande.js` |
+| Le texte des pages par ville (/restaurants/…) | `netlify/pages/villes.mjs` |
 | Le texte d'une section | `src/components/<Section>.vue` |
 | L'ordre des sections | `src/App.vue` |
 | Le style, les couleurs, les animations | `src/assets/style.css` |
@@ -97,6 +100,26 @@ Le client remplit son panier depuis le menu, choisit un restaurant (le site lui 
 **Repères** : deux cases dans la fiche d'un plat, 🌶 **Épicé** et 🌱 **Végétarien** (sans viande ni poisson). Le menu affiche le petit dessin à côté du nom et une légende sous la catégorie. L'assistant IA ne répond sur le piment et le végétarien qu'avec ces repères.
 
 **Le plus commandé** : les 3 plats présents dans le plus de commandes envoyées depuis le site ces 30 derniers jours (au moins 5 commandes chacun) reçoivent automatiquement un badge jaune, « Le plus commandé » pour le premier, « Très demandé » pour les suivants. L'assistant IA les connaît aussi. Désactivable dans **/admin/ → Réglages**. Comme les autres statistiques, ce classement peut être faussé par de fausses commandes ; il ne peut désigner qu'un plat de la carte.
+
+## Être trouvé sur Google
+
+- **Une page par ville** : `/restaurants/antsirabe/`, `/restaurants/nosy-be/`… et la liste `/restaurants/`. Ce sont des pages HTML légères, lisibles par Google sans JavaScript, fabriquées par une fonction Netlify (`netlify/functions/pages.mjs`) à partir des restaurants de l'admin : adresse, horaires, « ouvert maintenant », appel, WhatsApp, itinéraire, quelques plats et leurs prix, frais de livraison. « Commander ici » ouvre le panier du site sur ce restaurant. Une nouvelle ville a sa page automatiquement. Netlify garde chaque page 15 minutes : une modification faite dans l'admin y apparaît en un quart d'heure au plus.
+- **Données structurées** (schema.org) : la marque et le site sur la page d'accueil, chaque restaurant (adresse, position, horaires, téléphone) sur la page de sa ville.
+- **`/sitemap.xml`** (liste des pages) et **`/robots.txt`** sont fabriqués de la même façon et suivent l'adresse du site.
+- **Partage** (WhatsApp, Facebook) : image `public/img/partage.jpg` (1200 × 630).
+- **À faire une fois le site sur son nom de domaine définitif** : l'ajouter dans [Google Search Console](https://search.google.com/search-console), puis y déclarer `https://<domaine>/sitemap.xml`. Et créer ou réclamer la fiche **Google Business Profile** de chaque restaurant, avec le même nom (« La Gastronomie Pizza Analakely – Pietra »), la même adresse et le lien vers la page de sa ville : c'est ce qui fait apparaître un restaurant sur Google Maps et dans « pizza près de moi ».
+
+## Vitesse sur mobile
+
+Le site vise un téléphone moyen en 3G :
+- le logo s'affiche tout de suite, sur fond rouge, le temps que le menu arrive ;
+- les données (Supabase) et le code du site se téléchargent en même temps, et non l'un après l'autre ;
+- la clé publique passe dans l'adresse des requêtes : le navigateur lit Supabase sans demander d'abord l'autorisation au serveur ;
+- les polices ne bloquent pas l'affichage ;
+- logo et photo d'accueil existent en version réduite pour les téléphones (`logo-300.webp`, `girl-pizza-boxes-700.webp`) ;
+- si Supabase ne répond pas en 6 secondes, le site utilise les données de la dernière visite réussie (gardées 30 jours dans le navigateur), sinon les fichiers de `src/data/`.
+
+En 3G simulée (1 Mbit/s, 300 ms, processeur ralenti 4 fois), le menu est prêt en 2,9 s environ au lieu de 3,4 s, et le logo apparaît à 1,2 s au lieu d'une page vide jusqu'à l'arrivée du menu.
 
 ## Statistiques
 

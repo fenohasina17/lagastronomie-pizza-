@@ -240,3 +240,12 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public.plus_commandes() from public;
 grant execute on function public.plus_commandes() to anon, authenticated;
+
+-- ---------- Restaurants : adresse (pages par ville, Google) ----------
+alter table public.restaurants add column if not exists adresse text not null default '';
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'restaurants_adresse_longueur') then
+    alter table public.restaurants add constraint restaurants_adresse_longueur check (length(adresse) <= 160);
+  end if;
+end $$;
