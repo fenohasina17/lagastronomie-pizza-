@@ -101,7 +101,7 @@ async function enregistrer() {
 
       <h3>Assistant de commande (IA)</h3>
       <label class="adm-check"><input v-model="assistant" type="checkbox"> Afficher l'assistant sur le site</label>
-      <small>Une bulle de conversation aide les clients à choisir et remplit leur panier. Chaque conversation coûte une fraction de centime de dollar (crédits achetés à l'avance sur le compte Anthropic : sans recharge automatique, la dépense ne peut pas dépasser ce qui a été acheté). Il faut d'abord avoir réglé la clé ANTHROPIC_API_KEY dans Netlify (voir le README). Décochez pour l'arrêter immédiatement.</small>
+      <small>Une bulle de conversation aide les clients à choisir et remplit leur panier. Il faut d'abord avoir réglé une clé dans Netlify (voir le README) : GEMINI_API_KEY pour Gemini de Google (gratuit, avec un nombre de questions limité par jour ; Google peut conserver les conversations), ou ANTHROPIC_API_KEY pour Claude (payant, une fraction de centime par conversation, crédits achetés à l'avance). Décochez pour l'arrêter immédiatement.</small>
 
       <h3>Paiement Mobile Money</h3>
       <small>Les clients peuvent toujours payer en espèces à la livraison. Remplissez un numéro pour proposer aussi cet opérateur dans le panier ; laissez-le vide pour ne pas le proposer. Le site ne prélève rien : le restaurant appelle le client pour confirmer le total, puis le client envoie l'argent depuis son téléphone et garde le SMS de confirmation.</small>

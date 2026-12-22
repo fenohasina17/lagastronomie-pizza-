@@ -50,7 +50,7 @@ supabase/seed.sql          menu et restaurants de départ
 supabase/migrations/       mises à jour de la base, à exécuter une fois (voir plus bas)
 netlify/functions/         fonctions serveur : assistant IA (/api/assistant), pages par ville, sitemap.xml, robots.txt
 netlify/pages/             contenu des pages par ville (/restaurants/…), du sitemap et de robots.txt
-netlify/assistant/         carte, règles et outils « panier » de l'assistant
+netlify/assistant/         carte, règles et outils « panier » de l'assistant ; gemini.mjs : passage par Gemini
 ```
 
 ## Où modifier quoi
@@ -140,19 +140,36 @@ Les chiffres sont indicatifs : une commande compte dès que le client appuie sur
 
 ## Assistant de commande (IA)
 
-Une bulle en bas de l'écran permet au client de discuter avec un assistant (Claude, d'Anthropic) : il conseille selon le nombre de personnes et le budget, répond sur le menu, la livraison et les horaires, et **remplit le panier** quand le client accepte. Le client vérifie son panier et envoie la commande lui-même, comme d'habitude. L'assistant ne connaît que la carte, les prix, les restaurants et les réglages de l'admin ; il ne reçoit ni le nom ni le téléphone du client.
+Une bulle en bas de l'écran permet au client de discuter avec un assistant : il conseille selon le nombre de personnes et le budget, répond sur le menu, la livraison et les horaires, et **remplit le panier** quand le client accepte. Le client vérifie son panier et envoie la commande lui-même, comme d'habitude. L'assistant ne connaît que la carte, les prix, les restaurants et les réglages de l'admin ; il ne reçoit ni le nom ni le téléphone du client.
 
-La clé Anthropic reste sur le serveur (fonction Netlify `/api/assistant`) : elle n'est jamais dans le code du site. Le serveur vérifie chaque plat et chaque prix avant de toucher au panier.
+Deux modèles possibles, selon la clé réglée dans Netlify :
 
-### Mise en route (une seule fois)
+| Clé dans Netlify | Modèle | Coût | À savoir |
+|---|---|---|---|
+| `GEMINI_API_KEY` | Gemini 3.5 Flash-Lite (Google) | gratuit | nombre de questions limité par minute et par jour ; Google peut conserver les conversations et les faire relire pour améliorer ses services (la bulle le dit au client) |
+| `ANTHROPIC_API_KEY` | Claude Haiku 5.5 (Anthropic) | environ 0,3 centime de dollar par conversation | crédits achetés à l'avance ; conversations non utilisées pour entraîner le modèle |
+
+Si les deux clés sont réglées, **Gemini est utilisé**. Pour passer à Claude, supprimer `GEMINI_API_KEY` dans Netlify, puis redéployer. Les clés restent sur le serveur (fonction Netlify `/api/assistant`) : elles ne sont jamais dans le code du site. Le serveur vérifie chaque plat et chaque prix avant de toucher au panier.
+
+### Mise en route avec Gemini (gratuit)
+
+1. **Créer une clé** : sur [aistudio.google.com](https://aistudio.google.com) (compte Google), menu **Get API key** → **Create API key**, dans un projet sans facturation : il reste ainsi sur l'offre gratuite et ne peut rien coûter. La copier et ne la mettre **nulle part ailleurs** que dans Netlify.
+2. **La donner à Netlify** : Site configuration → Environment variables → Add a variable → nom `GEMINI_API_KEY`, valeur : la clé. Puis Deploys → Trigger deploy.
+3. **Allumer l'assistant** : **/admin/** → Réglages → cocher « Afficher l'assistant sur le site » → Enregistrer. Décocher pour l'éteindre immédiatement.
+
+**Limites de l'offre gratuite** : elles dépendent du modèle et changent de temps en temps ; elles s'affichent dans Google AI Studio (rubrique des limites et de l'usage du projet). Une conversation utilise plusieurs demandes (une par message, plus une par ajout au panier). Quand la limite est atteinte, la bulle répond « L'assistant a reçu beaucoup de questions : réessayez plus tard, ou commandez directement depuis le menu », et le reste du site fonctionne normalement ; le compteur journalier repart à minuit, heure du Pacifique (10 h ou 11 h à Madagascar). Pour essayer un autre modèle gratuit, ajouter dans Netlify la variable `GEMINI_MODELE` (par exemple `gemini-3.6-flash`, plus fin mais souvent plus limité), puis redéployer.
+
+### Mise en route avec Claude (payant)
 
 1. **Compte Anthropic** : créer un compte sur [platform.claude.com](https://platform.claude.com) (Claude Console, distinct de claude.ai), puis ajouter des crédits dans Billing.
-2. **Limiter la dépense** : dans les réglages de la Console (Limits), fixer une limite mensuelle (par exemple 20 $). Au-delà, l'assistant affiche « indisponible » et le site continue de fonctionner.
-3. **Créer une clé** : API Keys → Create Key. La copier (elle ne s'affiche qu'une fois) et ne la mettre **nulle part ailleurs** que dans Netlify.
-4. **La donner à Netlify** : Site configuration → Environment variables → Add a variable → nom `ANTHROPIC_API_KEY`, valeur : la clé. Puis Deploys → Trigger deploy.
-5. **Allumer l'assistant** : **/admin/** → Réglages → cocher « Afficher l'assistant sur le site » → Enregistrer. Décocher pour l'éteindre immédiatement.
+2. **Limiter la dépense** : dans la Console, Spend limits, fixer une limite mensuelle (par exemple 20 $). Au-delà, l'assistant affiche « indisponible » et le site continue de fonctionner.
+3. **Créer une clé** : API keys → Create key, avec **Scope** sur un seul espace de travail (pas « Organization »). La copier (elle ne s'affiche qu'une fois) et ne la mettre **nulle part ailleurs** que dans Netlify.
+4. **La donner à Netlify** : variable `ANTHROPIC_API_KEY`, puis Deploys → Trigger deploy (et supprimer `GEMINI_API_KEY` si elle existe).
+5. **Allumer l'assistant** dans **/admin/** → Réglages.
 
-**Coût** : modèle Claude Haiku 5.5, le plus rapide et le moins cher (0,10 $ par million de jetons lus, 0,50 $ par million écrits ; la carte est mise en cache, et sa relecture coûte 10 fois moins). Compter de l'ordre de 0,3 centime de dollar par conversation, soit plus d'un millier de conversations pour 5 $ ; le détail est dans la Console Anthropic → Usage. **Pour maîtriser la dépense**, acheter les crédits à l'avance dans la Console (Billing) sans activer la recharge automatique : une fois les crédits épuisés, la bulle répond « L'assistant est indisponible pour le moment » et le reste du site fonctionne normalement. Si le modèle refuse une demande, le client reçoit une réponse polie et peut reformuler. Pour un assistant plus fin (environ 25 fois plus cher), remettre `MODELE = "claude-opus-5-5"` dans `netlify/assistant/coeur.mjs` et, dans `netlify/functions/assistant.mjs`, ajouter `betas: ["server-side-fallback-2026-07-01"], fallbacks: "default"` (essai automatique d'un autre modèle en cas de refus, qu'Haiku 5.5 n'accepte pas).
+**Coût de Claude** : modèle Claude Haiku 5.5, le plus rapide et le moins cher (0,10 $ par million de jetons lus, 0,50 $ par million écrits ; la carte est mise en cache, et sa relecture coûte 10 fois moins). Compter de l'ordre de 0,3 centime de dollar par conversation, soit plus d'un millier de conversations pour 5 $ ; le détail est dans la Console Anthropic → Usage. **Pour maîtriser la dépense**, acheter les crédits à l'avance dans la Console (Billing) sans activer la recharge automatique : une fois les crédits épuisés, la bulle ne répond plus et le reste du site fonctionne normalement. Pour un assistant plus fin (environ 25 fois plus cher), remettre `MODELE = "claude-opus-5-5"` dans `netlify/assistant/coeur.mjs` et, dans `netlify/functions/assistant.mjs`, ajouter `betas: ["server-side-fallback-2026-07-01"], fallbacks: "default"`.
+
+Avec les deux modèles, si le modèle refuse une demande, le client reçoit une réponse polie et peut reformuler.
 
 **Limites prévues** : 600 caractères par message, 15 messages par conversation, 40 messages par visiteur toutes les 10 minutes. En local (`npm run dev`), ajouter `?assistant` à l'adresse affiche la bulle ; la fonction serveur, elle, ne tourne que sur Netlify (ou avec `netlify dev`).
 
