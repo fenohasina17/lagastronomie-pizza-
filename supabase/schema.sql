@@ -262,3 +262,14 @@ begin
   end if;
 end $$;
 grant insert (paiement) on public.commandes to anon, authenticated;
+
+-- ---------- Commande en livraison ou à emporter ----------
+alter table public.commandes add column if not exists mode text;
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'commandes_mode_valeur') then
+    alter table public.commandes add constraint commandes_mode_valeur
+      check (mode in ('livraison', 'emporter'));
+  end if;
+end $$;
+grant insert (mode) on public.commandes to anon, authenticated;

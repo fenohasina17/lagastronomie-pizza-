@@ -41,6 +41,8 @@ const resume = computed(() => {
     assistant: pct(c.filter((x) => x.assistant).length, n),
     sms: pct(c.filter((x) => x.canal === "sms").length, n),
     // Mode de paiement : seulement les commandes envoyées depuis qu'il est enregistré.
+    // À emporter : seulement les commandes envoyées depuis que le mode est enregistré.
+    emporter: (() => { const p = c.filter((x) => x.mode); return p.length ? pct(p.filter((x) => x.mode === "emporter").length, p.length) : null; })(),
     mobile: (() => { const p = c.filter((x) => x.paiement); return p.length ? pct(p.filter((x) => x.paiement !== "especes").length, p.length) : null; })(),
   };
 });
@@ -111,6 +113,7 @@ const paires = computed(() => {
         <div><b>{{ resume.assistant }}</b><span>avec l'assistant IA</span></div>
         <div><b>{{ resume.positionConnue }}</b><span>avec position GPS</span></div>
         <div><b>{{ resume.sms }}</b><span>envoyées par SMS</span></div>
+        <div v-if="resume.emporter"><b>{{ resume.emporter }}</b><span>à emporter</span></div>
         <div v-if="resume.mobile"><b>{{ resume.mobile }}</b><span>à payer par Mobile Money</span></div>
       </div>
 

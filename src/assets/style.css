@@ -824,3 +824,9 @@ svg use { pointer-events: none; }
 .paiement-info .btn { padding: 8px 14px; font-size: .85rem; }
 .commande-done .merci-paiement { margin-top: 10px !important; padding: 10px 12px; border-radius: 12px; background: #fff8e1; }
 @media (prefers-reduced-motion: reduce) { .paiement-choix span { transition: none; } .paiement-choix:hover span { transform: none; } }
+
+/* ---------- À emporter : heure de passage ---------- */
+.livraison select { font: 400 1rem var(--font-body); padding: 11px 14px; border-radius: 12px; border: 2px solid #e7d9c4; background: #fff; color: var(--noir); width: 100%; }
+.livraison select:focus-visible { outline: none; border-color: var(--jaune-fonce); }
+.frais.retrait { background: #fff8e1; border-color: #f3d37a; }
+.frais.retrait a { color: var(--rouge); font-weight: 600; }
