@@ -33,7 +33,14 @@ src/
   data/carte.js, restos.js mise en forme des données pour les composants
   data/villes.js           position des épingles sur la carte de Madagascar
   data/journal.js          enregistre les commandes envoyées (statistiques, sans donnée personnelle)
+  data/promos.js           règles des promos (jour, dates), partagées avec l'assistant IA
+  stores/commande.js       panier, message de commande, « comme la dernière fois »
+  stores/promo.js          promo du jour affichée en bandeau
   stores/assistant.js      conversation avec l'assistant IA (côté navigateur)
+  stores/menu.js           catégorie du menu affichée (partagée entre sections)
+  directives/              v-reveal (apparition au scroll), v-tilt (inclinaison 3D)
+  composables/             useScrollFrame (effets liés au défilement)
+  assets/style.css         tout le style, les couleurs et les animations
   admin/                   l'application d'administration (Vue + Supabase)
   supabase.config.js       adresse et clé publique du projet Supabase
 supabase/schema.sql        tables, droits et historique de la base
@@ -41,10 +48,6 @@ supabase/seed.sql          menu et restaurants de départ
 supabase/migrations/       mises à jour de la base, à exécuter une fois (voir plus bas)
 netlify/functions/         fonction serveur de l'assistant IA (/api/assistant)
 netlify/assistant/         carte, règles et outils « panier » de l'assistant
-  stores/menu.js           catégorie du menu affichée (partagée entre sections)
-  directives/              v-reveal (apparition au scroll), v-tilt (inclinaison 3D)
-  composables/             useScrollFrame (effets liés au défilement)
-  assets/style.css         tout le style, les couleurs et les animations
 ```
 
 ## Où modifier quoi
@@ -56,6 +59,7 @@ netlify/assistant/         carte, règles et outils « panier » de l'assistant
 | Les numéros WhatsApp et téléphone généraux | **/admin/** → Réglages |
 | Les produits proposés dans le panier (« Ça irait bien avec… ») | **/admin/** → Menu et prix → Modifier → « Proposer dans le panier » |
 | Les frais de livraison par distance, les horaires d'ouverture | **/admin/** → Réglages (horaires particuliers : fiche du restaurant) |
+| La promo du jour (bandeau en haut du site) | **/admin/** → Promos |
 | Allumer ou éteindre l'assistant IA | **/admin/** → Réglages → Assistant de commande |
 | Ce que l'assistant a le droit de dire ou de faire | `netlify/assistant/coeur.mjs` |
 | Placer à la main l'épingle ou l'étiquette d'une ville | `src/data/villes.js` (une nouvelle ville est placée automatiquement) |
@@ -75,13 +79,17 @@ Le client remplit son panier depuis le menu, choisit un restaurant (le site lui 
 
 **Souvent pris ensemble** : dès qu'une paire de plats a été commandée au moins 3 fois en 90 jours, le panier la propose en premier (avec la mention « souvent pris ensemble »), avant les produits marqués « suggéré ».
 
+**Comme la dernière fois** : après l'envoi d'une commande, le navigateur du client garde la liste des plats et le restaurant (rien n'est envoyé ailleurs). À sa visite suivante, une carte « Content de vous revoir ! » en haut de page et dans le panier vide lui propose de **recommander en un clic**, aux prix du jour ; un plat retiré de la carte est signalé et laissé de côté. Le client peut l'effacer avec la croix.
+
+**Promo du jour** : un bandeau noir et jaune au-dessus de l'en-tête affiche la première promo valable aujourd'hui (heure de Madagascar), avec « J'en profite » (vers le menu) et « Partager » (feuille de partage du téléphone, ou Facebook sur ordinateur). Le client peut le masquer pendant sa visite. La promo est rappelée à l'étape Livraison et écrite dans le message de commande ; **le site ne calcule pas la remise** : le restaurant l'applique en confirmant la commande. Les promos se règlent dans **/admin/ → Promos** : titre, détail, jours de la semaine (aucun coché = tous les jours), dates de début et de fin facultatives, et un interrupteur Active. L'assistant IA connaît aussi la promo du jour.
+
 **Horaires** : chaque restaurant affiche « Ouvert · ferme à 21h » ou « Fermé · ouvre à 10h » (heure de Madagascar). Hors horaires, il ne peut pas être choisi et la commande ne part pas.
 
 À compléter depuis **/admin/ → Restaurants** : le numéro WhatsApp et le téléphone de chaque restaurant (sinon les commandes partent sur les numéros généraux), et leur vraie position GPS (les positions de départ sont approximatives, au centre du quartier).
 
 ## Statistiques
 
-Chaque commande envoyée depuis le site (WhatsApp ou SMS) est enregistrée dans la base, **sans nom, ni téléphone, ni adresse** : restaurant, plats, montant, frais de livraison, et si un plat vient d'une suggestion, d'un passage en GM ou de l'assistant. L'onglet **/admin/ → Statistiques** affiche le nombre de commandes, le panier moyen, les plats et restaurants les plus demandés, les heures de pointe et les plats souvent commandés ensemble. Le site public ne peut qu'ajouter des commandes : seuls les admins peuvent les lire.
+Chaque commande envoyée depuis le site (WhatsApp ou SMS) est enregistrée dans la base, **sans nom, ni téléphone, ni adresse** : restaurant, plats, montant, frais de livraison, et si un plat vient d'une suggestion, d'un passage en GM, de l'assistant ou du bouton « Recommander comme la dernière fois ». L'onglet **/admin/ → Statistiques** affiche le nombre de commandes, le panier moyen, les plats et restaurants les plus demandés, les heures de pointe, les commandes par jour de la semaine (pratique pour choisir le jour d'une promo) et les plats souvent commandés ensemble. Le site public ne peut qu'ajouter des commandes : seuls les admins peuvent les lire.
 
 Les chiffres sont indicatifs : une commande compte dès que le client appuie sur « Envoyer », même s'il l'annule ensuite par téléphone.
 

@@ -718,3 +718,49 @@ svg use { pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   .assistant-invite, .bulle-attente span { animation: none; }
 }
+
+/* ---------- Promo du jour (bandeau au-dessus de l'en-tête) ---------- */
+.promo-bandeau { position: relative; z-index: 51; background: var(--noir); color: var(--blanc); font-size: .92rem; }
+.promo-bandeau::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: repeating-linear-gradient(90deg, var(--jaune) 0 18px, var(--rouge) 18px 36px); }
+.promo-inner { display: flex; align-items: center; gap: 10px 16px; min-height: 48px; padding-block: 8px 11px; }
+.promo-etiquette { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border-radius: 999px; background: var(--jaune); color: var(--brun); font: 400 .95rem/1.2 var(--font-display); letter-spacing: .03em; text-transform: uppercase; transform: rotate(-2deg); }
+.promo-etiquette svg { width: 16px; height: 16px; }
+.promo-texte { flex: 1; min-width: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.promo-texte b { color: var(--jaune); font-weight: 700; }
+.promo-texte span { opacity: .85; }
+.promo-actions { flex: none; display: flex; align-items: center; gap: 6px; }
+.promo-cta, .promo-partager { border: 2px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: 4px 12px; background: none; color: var(--blanc); font: 600 .82rem var(--font-body); text-decoration: none; cursor: pointer; white-space: nowrap; }
+.promo-partager { display: inline-flex; align-items: center; gap: 6px; }
+.promo-partager svg { width: 15px; height: 15px; fill: currentColor; }
+.promo-cta { border-color: var(--jaune); background: var(--jaune); color: var(--brun); }
+.promo-cta:hover, .promo-partager:hover { border-color: var(--blanc); }
+.promo-fermer { width: 30px; height: 30px; border: 0; border-radius: 50%; background: none; color: var(--blanc); font-size: 1.4rem; line-height: 1; cursor: pointer; opacity: .7; }
+.promo-fermer:hover { opacity: 1; background: rgba(255, 255, 255, .12); }
+@media (max-width: 560px) {
+  .promo-inner { flex-wrap: wrap; gap: 6px 10px; padding-block: 7px 10px; }
+  .promo-actions { margin-left: auto; }
+  .promo-texte { flex-basis: 100%; order: 2; font-size: .88rem; }
+  .promo-texte span { display: none; }
+  .promo-cta, .promo-partager { padding: 3px 10px; }
+  .promo-partager { padding: 4px 7px; }
+  .promo-partager span { display: none; }
+  .promo-etiquette { font-size: .85rem; }
+  .promo-etiquette svg { display: none; }
+  .promo-fermer { width: 26px; height: 26px; }
+}
+
+/* Rappel de la promo à l'étape Livraison */
+.promo-rappel { margin: 0; display: grid; gap: 2px; padding: 10px 14px; border-radius: 14px; background: var(--noir); color: var(--jaune); }
+.promo-rappel small { color: rgba(255, 255, 255, .8); font-size: .8rem; }
+
+/* ---------- « Comme la dernière fois » ---------- */
+.rebonjour { position: relative; display: grid; gap: 6px; justify-items: start; padding: 16px 44px 16px 18px; border-radius: 18px; background: var(--creme); color: var(--brun); box-shadow: var(--sh-2); }
+.rebonjour-titre { margin: 0; font: 400 1.3rem/1.1 var(--font-display); letter-spacing: .02em; color: var(--rouge); text-transform: uppercase; }
+.rebonjour-texte { margin: 0; font-size: .92rem; }
+.rebonjour-btn { margin-top: 6px; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; font-size: 1rem; }
+.rebonjour-absents { color: var(--gris); font-size: .8rem; }
+.rebonjour-oublier { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: none; color: var(--gris); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.rebonjour-oublier:hover { background: rgba(0, 0, 0, .06); color: var(--brun); }
+.rebonjour-hero { margin-top: 26px; max-width: 520px; transform: rotate(-.6deg); border: 3px dashed rgba(230, 27, 33, .28); }
+.rebonjour-hero::before { content: ""; position: absolute; top: -10px; left: 28px; width: 64px; height: 20px; background: rgba(241, 197, 52, .85); transform: rotate(-4deg); box-shadow: var(--sh-1); }
+.rebonjour-panier { margin-top: 14px; box-shadow: none; border: 2px solid #f0e2c2; }

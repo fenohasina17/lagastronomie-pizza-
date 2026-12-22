@@ -3,9 +3,10 @@ import { restos, WHATSAPP_GENERAL, TELEPHONE_GENERAL } from "../data/restos.js";
 import { prix } from "../format.js";
 import { distanceKm, formatDistance } from "../geo.js";
 import { fraisPour, RAYON_MAX, etat, maintenant } from "../data/livraison.js";
-import { menu, platParNom } from "../data/carte.js";
+import { menu, platParNom, choixDe } from "../data/carte.js";
 import { donnees } from "../data/source.js";
 import { nouvelId } from "../data/journal.js";
+import { promoDuJour } from "./promo.js";
 
 // Panier + point de vente choisi + coordonnées du client.
 // Gardés dans le navigateur (localStorage) pour ne rien perdre si la page est rechargée.
@@ -42,7 +43,7 @@ export const totalAvecLivraison = computed(() => total.value + (livraison.value.
 export const etatResto = (r) => etat(r.horaires, maintenant.value);
 export const restoOuvert = computed(() => !resto.value || etatResto(resto.value).ouvert);
 
-// origine : d'où vient l'ajout (menu, suggestion, assistant), pour les statistiques.
+// origine : d'où vient l'ajout (menu, suggestion, assistant, recommande), pour les statistiques.
 export function ajouter(plat, option = null, montant = plat.prix, origine = "menu", qte = 1) {
   const id = `${plat.nom}|${option || ""}`;
   const l = lignes.value.find((x) => x.id === id);
@@ -120,6 +121,49 @@ export function donneesCommande(canal) {
   };
 }
 
+// ---------- « Comme la dernière fois » ----------
+// La dernière commande envoyée reste dans le navigateur du client (rien n'est envoyé ailleurs),
+// pour la refaire en un clic à sa prochaine visite.
+const CLE_DERNIERE = "gastro-derniere-v1";
+export const derniere = ref((() => { try { return JSON.parse(localStorage.getItem(CLE_DERNIERE)); } catch { return null; } })());
+export function memoriserCommande() {
+  derniere.value = { le: new Date().toISOString(), restoId: restoId.value, lignes: lignes.value.map(({ nom, option, qte }) => ({ nom, option: option ?? null, qte })) };
+  localStorage.setItem(CLE_DERNIERE, JSON.stringify(derniere.value));
+}
+export function oublierDerniere() {
+  derniere.value = null;
+  localStorage.removeItem(CLE_DERNIERE);
+}
+
+// La dernière commande aux prix d'aujourd'hui. Les plats retirés de la carte sont mis de côté.
+export const commandePrecedente = computed(() => {
+  const d = derniere.value;
+  if (!Array.isArray(d?.lignes)) return null;
+  const dispo = [], absents = [];
+  for (const l of d.lignes) {
+    const p = platParNom(l.nom);
+    const choix = p && choixDe(p).find(([o]) => (o ?? null) === (l.option ?? null));
+    const qte = Math.min(Math.max(Math.round(Number(l.qte)) || 1, 1), 50);
+    if (choix) dispo.push({ plat: p, option: choix[0], montant: choix[1], qte });
+    else absents.push(l.nom);
+  }
+  if (!dispo.length) return null;
+  return {
+    le: d.le, dispo, absents,
+    resto: restos.find((r) => r.id === d.restoId) || null,
+    nb: dispo.reduce((n, x) => n + x.qte, 0),
+    total: dispo.reduce((t, x) => t + x.qte * x.montant, 0),
+    apartir: dispo.some((x) => x.plat.apartir),
+  };
+});
+export function recommander() {
+  const c = commandePrecedente.value;
+  if (!c) return;
+  for (const x of c.dispo) ajouter(x.plat, x.option, x.montant, "recommande", x.qte);
+  if (c.resto) restoId.value = c.resto.id;
+  ouvrir();
+}
+
 export function ouvrir(id) {
   depuisResto.value = !!id;
   if (id) restoId.value = id;
@@ -137,6 +181,7 @@ export function messageCommande(canal = "whatsapp") {
     ...lignes.value.map((l) => `• ${l.qte} × ${l.nom}${l.option ? ` (${l.option})` : ""} : ${l.apartir ? "dès " : ""}${prix(l.qte * l.prix)} Ar`),
     "",
     ...lignesTotal(),
+    ...(promoDuJour.value ? [`Promo du jour : ${promoDuJour.value.titre}`] : []),
     "Paiement à la livraison.",
     "",
     `Nom : ${c.nom.trim()}`,

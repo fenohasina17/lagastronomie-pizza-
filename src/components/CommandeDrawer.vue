@@ -4,12 +4,14 @@ import { restos } from "../data/restos.js";
 import { prix } from "../format.js";
 import { choixDe } from "../data/carte.js";
 import { enregistrerCommande } from "../data/journal.js";
+import CommeLaDerniereFois from "./CommeLaDerniereFois.vue";
+import { promoDuJour } from "../stores/promo.js";
 import { distanceKm, formatDistance, maPosition } from "../geo.js";
 import { fraisPour, RAYON_MAX, tarifsLisibles } from "../data/livraison.js";
 import {
   lignes, total, prixIndicatif, nbArticles, resto, restoId, client, position, ouvert, depuisResto,
   livraison, totalAvecLivraison, etatResto, restoOuvert, joindrePosition,
-  suggestions, tailleAuDessus, passerEnGM, ajouter, donneesCommande,
+  suggestions, tailleAuDessus, passerEnGM, ajouter, donneesCommande, memoriserCommande,
   changerQte, vider, lienWhatsApp, lienSms, lienAppel, telephoneLisible,
 } from "../stores/commande.js";
 
@@ -85,6 +87,7 @@ function envoyer(canal = "whatsapp") {
   }
   if (!restoOuvert.value) return;
   enregistrerCommande(donneesCommande(canal));
+  memoriserCommande();
   if (canal === "sms") location.href = lienSms();
   else window.open(lienWhatsApp(), "_blank", "noopener");
   envoye.value = canal;
@@ -136,9 +139,12 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
 
       <!-- ===== 1. Panier ===== -->
       <section v-else-if="etape === 0" class="commande-body">
-        <p v-if="!lignes.length" class="commande-empty">
-          Votre panier est vide. Choisissez vos plats dans <a href="#menu" @click="fermer">le menu</a> avec les boutons «&nbsp;+&nbsp;».
-        </p>
+        <template v-if="!lignes.length">
+          <p class="commande-empty">
+            Votre panier est vide. Choisissez vos plats dans <a href="#menu" @click="fermer">le menu</a> avec les boutons «&nbsp;+&nbsp;».
+          </p>
+          <CommeLaDerniereFois variante="panier" />
+        </template>
         <ul v-else class="panier">
           <li v-for="l in lignes" :key="l.id">
             <span class="panier-nom">{{ l.nom }}<small v-if="l.option">{{ l.option }}</small></span>
@@ -256,6 +262,7 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
           <input v-model="joindrePosition" type="checkbox">
           <span>Joindre ma position GPS pour aider le livreur</span>
         </label>
+        <p v-if="promoDuJour" class="promo-rappel"><b>Promo du jour : {{ promoDuJour.titre }}</b><small>Elle figure dans votre message ; le restaurant applique la remise en confirmant la commande.</small></p>
         <p class="pay">Paiement à la livraison. Le restaurant vous appelle pour confirmer la commande{{ livraison.frais === null ? " et les frais de livraison" : "" }}.</p>
         <div v-if="restoOuvert" class="sans-whatsapp">
           <p>Pas de WhatsApp&nbsp;?</p>

@@ -1,4 +1,5 @@
 <script setup>
+import PromoBanniere from "./components/PromoBanniere.vue";
 import SiteHeader from "./components/SiteHeader.vue";
 import HeroSection from "./components/HeroSection.vue";
 import TapesBand from "./components/TapesBand.vue";
@@ -17,6 +18,7 @@ import AssistantChat from "./components/AssistantChat.vue";
 
 <template>
   <a class="skip" href="#contenu">Aller au contenu</a>
+  <PromoBanniere />
   <SiteHeader />
   <main id="contenu">
     <HeroSection />

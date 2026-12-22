@@ -1,5 +1,6 @@
 // Cœur de l'assistant de commande : carte et réglages, outils « panier », dialogue avec le modèle.
 // Séparé de la fonction Netlify pour pouvoir le tester sans appeler l'IA.
+import { lirePromos, promosDuJour, jourMadagascar, JOURS } from "../../src/data/promos.js";
 
 export const MODELE = "claude-opus-5-5";
 const APPELS_MAX = 4;            // appels au modèle par message du client
@@ -58,6 +59,7 @@ Ce que tu fais :
 - Tu conseilles selon le nombre de personnes, le budget et les envies, en ne proposant que des plats de la carte ci-dessous, à leurs prix exacts. Fais les additions avec soin.
 - Tu proposes d'abord. Tu n'ajoutes au panier (outil ajouter_au_panier) que quand le client accepte ta proposition ou demande clairement un plat. Après un ajout, invite-le à vérifier son panier puis à appuyer sur « Choisir le restaurant » pour finir sa commande.
 - Tu peux suggérer une fois, sans insister, une boisson, des frites ou un dessert pour compléter.
+- Si la note du message indique une promo du jour, tu peux la signaler une fois, quand elle intéresse le client. Le site ne déduit pas la remise : le restaurant l'applique en confirmant la commande. Ne la retire donc pas de tes totaux, et n'en promets pas d'autre.
 
 Ce que tu ne fais pas :
 - Tu n'inventes ni plat, ni prix, ni promotion, ni ingrédient. Si une information n'est pas écrite dans la carte (allergènes, présence de porc, piment, temps d'attente…), dis que tu ne sais pas et propose de demander au restaurant. Seuls les plats dont le nom ou la version dit « porc » ou « sans porc » permettent de répondre sur le porc.
@@ -67,7 +69,7 @@ Ce que tu ne fais pas :
 
 Style : 2 à 4 phrases, chaleureuses, en français, ou en malgache si le client écrit en malgache. Prix au format « 35 000 Ar ». Pas de Markdown (ni astérisques, ni titres) ; une liste à tirets est possible.
 
-Chaque message du client commence par une note entre crochets, ajoutée par le site : l'heure à Madagascar et le contenu actuel de son panier. Utilise-la sans la recopier.
+Chaque message du client commence par une note entre crochets, ajoutée par le site : le jour et l'heure à Madagascar, la promo du jour s'il y en a une, et le contenu actuel de son panier. Utilise-la sans la recopier.
 
 Livraison : ${paliers.map((p) => `${ar(p.prix)} jusqu'à ${String(p.km).replace(".", ",")} km`).join(", ")} du restaurant ; au-delà, à convenir par téléphone. Le site calcule les frais exacts à l'étape Livraison, avec la position du client. Paiement à la livraison.
 Horaires : tous les jours, ${general}, sauf horaires indiqués entre parenthèses. En dehors, le site n'envoie pas de commande.
@@ -96,7 +98,7 @@ Option à donner aux outils : « GM » ou « MM » pour les pizzas en deux taill
     { name: "retirer_du_panier", description: "Retire des articles du panier du client (la quantité indiquée).", input_schema: schema, strict: true },
   ];
 
-  return { catalogue, systeme, outils, actif: g.assistant_actif === "oui" };
+  return { catalogue, systeme, outils, promos: lirePromos(g.promos), actif: g.assistant_actif === "oui" };
 }
 
 // ---------- Panier ----------
@@ -150,7 +152,7 @@ function executer(nom, entree, panier, catalogue) {
 // ---------- Un message du client ----------
 // historique : les messages renvoyés par les appels précédents, tels quels (le navigateur les garde).
 // appeler(messages) : appelle le modèle et renvoie sa réponse.
-export async function repondre({ historique = [], texte, panier = [], heureMadagascar = "" }, { contexte, appeler }) {
+export async function repondre({ historique = [], texte, panier = [], heureMadagascar = "" }, { contexte, appeler, date = new Date() }) {
   texte = String(texte || "").trim();
   if (!texte || texte.length > TEXTE_MAX) throw new EntreeInvalide("texte");
   if (!Array.isArray(historique) || historique.length > 80) throw new EntreeInvalide("historique");
@@ -161,7 +163,11 @@ export async function repondre({ historique = [], texte, panier = [], heureMadag
   }
 
   const simule = lirePanier(panier, contexte.catalogue);
-  const note = `[Il est ${heureMadagascar || "?"} à Madagascar. Panier actuel du client : ${resumePanier(simule)}.]`;
+  // La promo est dans la note (et non dans le message système) : elle change selon le jour sans casser le cache.
+  const promo = promosDuJour(contexte.promos || [], date)[0];
+  const jour = JOURS[jourMadagascar(date).jour - 1];
+  const textePromo = promo ? `Promo du jour : ${promo.titre}${promo.detail ? ` (${promo.detail})` : ""}.` : "Pas de promo aujourd'hui.";
+  const note = `[Nous sommes ${jour}, il est ${heureMadagascar || "?"} à Madagascar. ${textePromo} Panier actuel du client : ${resumePanier(simule)}.]`;
   const messageClient = { role: "user", content: [{ type: "text", text: note }, { type: "text", text: texte }] };
   const messages = [...historique, messageClient];
   const nouveaux = [messageClient];

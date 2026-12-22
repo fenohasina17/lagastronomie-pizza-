@@ -1,6 +1,8 @@
 <script setup>
 import { ref } from "vue";
 import SplitText from "./SplitText.vue";
+import CommeLaDerniereFois from "./CommeLaDerniereFois.vue";
+import { nbArticles } from "../stores/commande.js";
 import DoodleIcon from "./DoodleIcon.vue";
 import { calm, finePointer } from "../motion.js";
 import { nbRestos, nbVilles } from "../data/restos.js";
@@ -48,6 +50,7 @@ const stickers = [
           <a href="#menu" class="btn btn-yellow btn-lg">Voir le menu</a>
           <a href="#restos" class="btn btn-white btn-lg">Trouver un resto</a>
         </div>
+        <CommeLaDerniereFois v-if="!nbArticles" variante="hero" />
         <ul class="hero-proof">
           <li><strong>{{ nbRestos }}</strong> restaurants</li>
           <li><strong>{{ nbVilles }}</strong> villes</li>
