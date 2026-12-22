@@ -119,3 +119,17 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 .adm-heures span { font-size: .68rem; color: var(--gris); }
 .adm-paires { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: .9rem; }
 .adm-paires b { color: var(--vert); margin-left: 6px; }
+
+/* ---------- Promos ---------- */
+.adm-promo { display: grid; gap: 12px; margin: 0; padding: 14px 16px 16px; border: 2px solid var(--ligne); border-radius: 14px; background: #fffdf8; }
+.adm-promo legend { padding: 0 6px; font-weight: 700; }
+.adm-jours { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.adm-jours > span { flex-basis: 100%; font-weight: 600; font-size: .88rem; }
+.adm-jours > small { flex-basis: 100%; }
+.adm-form .adm-jour { display: block; cursor: pointer; }
+.adm-jour input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.adm-jour span { display: inline-block; min-width: 48px; padding: 6px 10px; border: 2px solid var(--ligne); border-radius: 999px; background: #fff; text-align: center; font-weight: 600; text-transform: capitalize; }
+.adm-jour input:checked + span { border-color: var(--rouge); background: var(--rouge); color: #fff; }
+.adm-jour input:focus-visible + span { outline: 3px solid var(--jaune); outline-offset: 1px; }
+.adm-promo-actions { display: flex; justify-content: space-between; gap: 12px; }
+.adm-jour-nom { text-transform: capitalize; }
