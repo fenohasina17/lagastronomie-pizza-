@@ -13,6 +13,7 @@ import {
   livraison, totalAvecLivraison, etatResto, restoOuvert, joindrePosition,
   suggestions, tailleAuDessus, passerEnGM, ajouter, donneesCommande, memoriserCommande,
   changerQte, vider, lienWhatsApp, lienSms, lienAppel, telephoneLisible,
+  paiements, modesPaiement, paiement, mobileChoisi,
 } from "../stores/commande.js";
 
 // Volet de commande en 3 étapes : panier → point de vente → livraison, puis envoi sur WhatsApp.
@@ -99,6 +100,28 @@ function terminer() {
   fermer();
 }
 
+// Numéro Mobile Money copié sans espaces, prêt à coller dans l'application de l'opérateur.
+const copie = ref("");                  // "" | "ok" | "ko"
+async function copier(n) {
+  const texte = n.replace(/\s/g, "");
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(texte);
+    ok = true;
+  } catch {
+    // Anciens navigateurs ou presse-papiers refusé : méthode de secours. Le champ va dans
+    // le volet, car tout ce qui est hors d'une fenêtre modale ouverte est inactif.
+    const t = Object.assign(document.createElement("textarea"), { value: texte, readOnly: true });
+    t.style.cssText = "position:fixed;top:0;opacity:0";
+    dialog.value.append(t);
+    t.select();
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
+    t.remove();
+  }
+  copie.value = ok ? "ok" : "ko";
+  setTimeout(() => { copie.value = ""; }, 2500);
+}
+
 const suivant = computed(() => etape.value === 0 && lignes.value.length);
 </script>
 
@@ -123,6 +146,7 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
         <div class="merci">
           <p class="merci-titre">Merci, c'est presque dans votre assiette&nbsp;!</p>
           <p>Notre équipe de <strong>{{ resto.nom }}</strong> vous appelle très vite pour confirmer votre commande{{ livraison.frais === null ? " et vous annoncer les frais de livraison" : "" }}. Pendant ce temps, on fait chauffer le four&nbsp;!</p>
+          <p v-if="mobileChoisi" class="merci-paiement">Pour payer&nbsp;: une fois le total confirmé au téléphone, envoyez-le par <strong>{{ mobileChoisi.nom }}</strong> au <strong>{{ mobileChoisi.lisible }}</strong>{{ paiements.titulaire ? ` (${paiements.titulaire})` : "" }}.</p>
           <p class="merci-signature">Toute l'équipe La Gastronomie Pizza vous souhaite une excellente journée… et bon appétit&nbsp;!</p>
         </div>
         <p class="muted">
@@ -263,7 +287,19 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
           <span>Joindre ma position GPS pour aider le livreur</span>
         </label>
         <p v-if="promoDuJour" class="promo-rappel"><b>Promo du jour : {{ promoDuJour.titre }}</b><small>Elle figure dans votre message ; le restaurant applique la remise en confirmant la commande.</small></p>
-        <p class="pay">Paiement à la livraison. Le restaurant vous appelle pour confirmer la commande{{ livraison.frais === null ? " et les frais de livraison" : "" }}.</p>
+        <fieldset v-if="paiements.mobiles.length" class="paiement">
+          <legend>Comment payez-vous&nbsp;?</legend>
+          <label v-for="m in modesPaiement" :key="m.id" class="paiement-choix">
+            <input v-model="paiement" type="radio" name="paiement" :value="m.id">
+            <span>{{ m.nom }}</span>
+          </label>
+        </fieldset>
+        <div v-if="mobileChoisi" class="paiement-info" aria-live="polite">
+          <p><b>{{ mobileChoisi.nom }} : {{ mobileChoisi.lisible }}</b><small v-if="paiements.titulaire">au nom de {{ paiements.titulaire }}</small></p>
+          <button type="button" class="btn btn-white" @click="copier(mobileChoisi.lisible)">{{ copie === "ok" ? "Numéro copié" : copie === "ko" ? "Copie impossible : notez le numéro" : "Copier le numéro" }}</button>
+          <small>N'envoyez rien tout de suite&nbsp;: le restaurant vous appelle d'abord pour confirmer le total{{ livraison.frais === null ? ", livraison comprise" : "" }}. Envoyez alors ce montant depuis votre téléphone et gardez le SMS de confirmation, le livreur peut vous le demander.</small>
+        </div>
+        <p v-else class="pay">{{ paiements.mobiles.length ? "Vous payez en espèces au livreur." : "Paiement à la livraison." }} Le restaurant vous appelle pour confirmer la commande{{ livraison.frais === null ? " et les frais de livraison" : "" }}.</p>
         <div v-if="restoOuvert" class="sans-whatsapp">
           <p>Pas de WhatsApp&nbsp;?</p>
           <button type="button" class="btn btn-white" @click="envoyer('sms')">

@@ -807,3 +807,20 @@ svg use { pointer-events: none; }
 .footer-villes { position: relative; margin-top: 40px; text-align: center; font-size: .85rem; line-height: 1.9; color: #d9cbbd; }
 .footer-villes + .copyright { margin-top: 12px; }
 .footer-villes a { color: inherit; }
+
+/* ---------- Paiement : espèces ou Mobile Money (étape Livraison du panier) ---------- */
+.paiement { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.paiement legend { padding: 0; margin-bottom: 8px; font-weight: 600; font-size: .9rem; }
+.livraison .paiement-choix { display: block; position: relative; }
+.livraison .paiement-choix input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.paiement-choix span { display: block; font: 600 .88rem var(--font-body); padding: 8px 14px; border-radius: 999px; background: #fff; box-shadow: 0 3px 0 #e2d4bf, var(--sh-1); transition: transform .15s; }
+.paiement-choix:hover span { transform: translateY(-2px); }
+.paiement-choix input:checked + span { background: var(--rouge); color: #fff; box-shadow: 0 3px 0 #7e090e, var(--sh-1); }
+.paiement-choix input:focus-visible + span { outline: 3px solid var(--jaune-fonce); outline-offset: 2px; }
+.paiement-info { display: grid; gap: 8px; justify-items: start; padding: 12px 14px; border-radius: 14px; background: #fff8e1; border: 2px solid #f3d37a; }
+.paiement-info p { margin: 0; display: grid; gap: 2px; }
+.paiement-info b { font-size: 1.05rem; }
+.paiement-info small { font-size: .82rem; color: var(--gris); font-weight: 400; }
+.paiement-info .btn { padding: 8px 14px; font-size: .85rem; }
+.commande-done .merci-paiement { margin-top: 10px !important; padding: 10px 12px; border-radius: 12px; background: #fff8e1; }
+@media (prefers-reduced-motion: reduce) { .paiement-choix span { transition: none; } .paiement-choix:hover span { transform: none; } }

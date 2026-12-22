@@ -146,3 +146,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 .adm-vignette { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; vertical-align: middle; margin-right: 8px; }
 .adm-tag.rouge { background: #fde3e1; color: var(--rouge-fonce); }
 .adm-tag.vert-clair { background: #e6f5ea; color: #0a5e27; }
+
+/* Réglages : numéros Mobile Money (un avertissement peut s'afficher sous une case) */
+.adm-mobiles { align-items: start; }
+.adm-warn { color: #9a5b00; }

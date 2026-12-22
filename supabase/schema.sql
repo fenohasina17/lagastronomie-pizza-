@@ -249,3 +249,16 @@ begin
     alter table public.restaurants add constraint restaurants_adresse_longueur check (length(adresse) <= 160);
   end if;
 end $$;
+
+-- ---------- Mode de paiement des commandes (espèces ou Mobile Money) ----------
+-- Les numéros MVola / Orange Money / Airtel Money sont des réglages (paiement_mvola,
+-- paiement_orange, paiement_airtel, paiement_titulaire) : pas de table à créer.
+alter table public.commandes add column if not exists paiement text;
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'commandes_paiement_valeur') then
+    alter table public.commandes add constraint commandes_paiement_valeur
+      check (paiement in ('especes', 'mvola', 'orange', 'airtel'));
+  end if;
+end $$;
+grant insert (paiement) on public.commandes to anon, authenticated;

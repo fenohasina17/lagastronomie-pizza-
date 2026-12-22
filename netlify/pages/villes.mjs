@@ -2,6 +2,7 @@
 // Fonctions pures : elles reçoivent les lignes des tables Supabase et renvoient du texte.
 // Testées sans réseau ; servies par netlify/functions/pages.mjs.
 import { idResto, slugVille } from "../../src/data/slug.js";
+import { lirePaiements } from "../../src/data/paiement.js";
 
 const MARQUE = "La Gastronomie Pizza";
 const RESEAUX = [
@@ -77,6 +78,7 @@ export function preparer({ restaurants = [], reglages = [], plats = [] }) {
     incontournables: [...choisir("pizzas", 3), ...choisir("fastfood", 3)],
     fourchette: tous.length ? `${prix(Math.min(...tous))} – ${prix(Math.max(...tous))} Ar` : "",
     paliers: lirePaliers(g.frais_livraison) || [{ km: 1, prix: 3000 }, { km: 3, prix: 5000 }, { km: 5, prix: 7000 }],
+    paiements: ["Espèces", ...lirePaiements(g).mobiles.map((m) => m.nom)],
   };
 }
 
@@ -108,6 +110,7 @@ function fiche(ville, r, d, origine, adresse) {
   if (r.geo) o.geo = { "@type": "GeoCoordinates", latitude: r.geo.lat, longitude: r.geo.lng };
   if (tel) o.telephone = `+${tel}`;
   if (d.fourchette) o.priceRange = d.fourchette;
+  if (d.paiements) { o.paymentAccepted = d.paiements.join(", "); o.currenciesAccepted = "MGA"; }
   return o;
 }
 
@@ -246,6 +249,7 @@ export function pageVille(ville, d, origine) {
   const livraison = `<section><div class="wrap">
   <h2>Livraison à ${esc(ville.nom)}</h2>
   <p>Frais selon la distance du restaurant : ${d.paliers.map((p) => `${prix(p.prix)} Ar jusqu'à ${String(p.km).replace(".", ",")} km`).join(", ")}. Au-delà, le restaurant vous appelle pour convenir du prix. Vous pouvez aussi commander à emporter.</p>
+  ${d.paiements?.length > 1 ? `<p>Paiement en espèces à la livraison, ou par ${d.paiements.slice(1).join(" ou ")} une fois la commande confirmée par téléphone.</p>` : ""}
 </div></section>`;
   const corps = `<header class="entete">
   ${barre}
