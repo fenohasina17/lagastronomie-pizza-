@@ -31,8 +31,19 @@ function voirPanier() {
   ouvrirPanier();
 }
 
+// Qui traite les messages (Gemini ou Claude) : demandé au serveur à la première ouverture, pour le dire au client.
+const traitePar = ref("");
+let demande = false;
+const MENTIONS = {
+  gemini: "Vos messages sont traités par Google (Gemini), qui peut les conserver et les faire relire pour améliorer ses services",
+  claude: "Vos messages sont traités par Anthropic",
+};
 watch(ouvert, async (o) => {
   if (!o) return;
+  if (!demande) {
+    demande = true;
+    fetch("/api/assistant").then((r) => r.json()).then((d) => { traitePar.value = MENTIONS[d?.fournisseur] || ""; }).catch(() => {});
+  }
   await nextTick();
   fil.value?.scrollTo({ top: fil.value.scrollHeight });   // rouverte : on reprend au dernier message
   champ.value?.focus();
@@ -85,7 +96,7 @@ watch([() => bulles.value.length, enCours, erreur], async () => {
         <input id="assistant-champ" ref="champ" v-model="saisie" maxlength="600" autocomplete="off" placeholder="Écrivez votre message…" :disabled="enCours">
         <button class="btn btn-yellow" :disabled="enCours || !saisie.trim()">Envoyer</button>
       </form>
-      <p class="assistant-mention">Assistant automatique (IA) : il peut se tromper, vérifiez votre panier avant d'envoyer. Vos messages sont traités par Anthropic ; n'y écrivez pas d'informations personnelles.</p>
+      <p class="assistant-mention">Assistant automatique (IA) : il peut se tromper, vérifiez votre panier avant d'envoyer. {{ traitePar || "Vos messages sont traités par un service d'IA externe" }} ; n'y écrivez pas d'informations personnelles.</p>
     </section>
   </template>
 </template>
