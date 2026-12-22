@@ -20,16 +20,16 @@
     {
       "ville": "Antananarivo",
       "nom": "Analakely – Pietra",
-      "lat": -18.9068,
-      "lng": 47.5254,
+      "lat": -18.90754,
+      "lng": 47.52528,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Antananarivo",
       "nom": "Analakely – Arcades",
-      "lat": -18.9081,
-      "lng": 47.5243,
+      "lat": -18.90597,
+      "lng": 47.52411,
       "whatsapp": "",
       "telephone": ""
     },
@@ -37,8 +37,8 @@
       "ville": "Antananarivo",
       "nom": "By Pass Drive (Alasora)",
       "badge": "drive",
-      "lat": -18.959,
-      "lng": 47.566,
+      "lat": -18.95078,
+      "lng": 47.56123,
       "whatsapp": "",
       "telephone": ""
     },
@@ -53,88 +53,88 @@
     {
       "ville": "Antananarivo",
       "nom": "Bypass",
-      "lat": -18.948,
-      "lng": 47.561,
+      "lat": -18.96912,
+      "lng": 47.55845,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Antananarivo",
       "nom": "Analamahitsy",
-      "lat": -18.87,
-      "lng": 47.56,
+      "lat": -18.88214,
+      "lng": 47.54589,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Antananarivo",
       "nom": "Andoharanofotsy",
-      "lat": -18.985,
-      "lng": 47.533,
+      "lat": -18.96644,
+      "lng": 47.52889,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Antananarivo",
       "nom": "Sabotsy Namehana",
-      "lat": -18.836,
-      "lng": 47.585,
+      "lat": -18.83514,
+      "lng": 47.54228,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Antananarivo",
       "nom": "Andranomena",
-      "lat": -18.877,
-      "lng": 47.508,
+      "lat": -18.86872,
+      "lng": 47.48128,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Antananarivo",
       "nom": "Mahamasina",
-      "lat": -18.918,
-      "lng": 47.524,
+      "lat": -18.91887,
+      "lng": 47.52825,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Antananarivo",
       "nom": "Soanierana",
-      "lat": -18.933,
-      "lng": 47.52,
+      "lat": -18.93175,
+      "lng": 47.52552,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Antananarivo",
       "nom": "Antanimora",
-      "lat": -18.926,
-      "lng": 47.535,
+      "lat": -18.91337,
+      "lng": 47.54169,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Antananarivo",
       "nom": "Ankadindramamy",
-      "lat": -18.894,
-      "lng": 47.556,
+      "lat": -18.90011,
+      "lng": 47.55642,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Antananarivo",
       "nom": "Ampitatafika",
-      "lat": -18.93,
-      "lng": 47.49,
+      "lat": -18.93297,
+      "lng": 47.49122,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Antananarivo",
       "nom": "Tanjombato",
-      "lat": -18.96,
-      "lng": 47.529,
+      "lat": -18.95152,
+      "lng": 47.52467,
       "whatsapp": "",
       "telephone": ""
     },
@@ -142,24 +142,24 @@
       "ville": "Antananarivo",
       "nom": "Antanimena",
       "badge": "historique",
-      "lat": -18.899,
-      "lng": 47.524,
+      "lat": -18.897177,
+      "lng": 47.519251,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Antananarivo",
       "nom": "Itaosy",
-      "lat": -18.923,
-      "lng": 47.478,
+      "lat": -18.90842,
+      "lng": 47.47841,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Antananarivo",
       "nom": "Ivato",
-      "lat": -18.8,
-      "lng": 47.48,
+      "lat": -18.81574,
+      "lng": 47.46956,
       "whatsapp": "",
       "telephone": ""
     },
@@ -172,10 +172,66 @@
       "telephone": ""
     },
     {
+      "ville": "Antananarivo",
+      "nom": "Andohatapenaka",
+      "lat": -18.91014,
+      "lng": 47.50289,
+      "whatsapp": "",
+      "telephone": ""
+    },
+    {
+      "ville": "Antananarivo",
+      "nom": "Mahazoarivo",
+      "lat": -18.92723,
+      "lng": 47.53982,
+      "whatsapp": "",
+      "telephone": ""
+    },
+    {
+      "ville": "Antananarivo",
+      "nom": "Soavimasoandro",
+      "lat": -18.87412,
+      "lng": 47.53456,
+      "whatsapp": "",
+      "telephone": ""
+    },
+    {
+      "ville": "Antananarivo",
+      "nom": "Itaosy Cité",
+      "lat": -18.91225,
+      "lng": 47.46654,
+      "whatsapp": "",
+      "telephone": ""
+    },
+    {
+      "ville": "Antananarivo",
+      "nom": "Mahitsy",
+      "lat": -18.74233,
+      "lng": 47.33251,
+      "whatsapp": "",
+      "telephone": ""
+    },
+    {
+      "ville": "Antananarivo",
+      "nom": "Anosy",
+      "lat": -18.91811,
+      "lng": 47.52236,
+      "whatsapp": "",
+      "telephone": ""
+    },
+    {
+      "ville": "Antananarivo",
+      "nom": "Kiosque Antaninarenina",
+      "lat": -18.91028,
+      "lng": 47.52552,
+      "whatsapp": "",
+      "telephone": ""
+    },
+    {
       "ville": "Toamasina",
       "nom": "Tanambao V",
-      "lat": -18.155,
-      "lng": 49.395,
+      "lat": -18.14725,
+      "lng": 49.33862,
       "whatsapp": "",
       "telephone": ""
     },
@@ -190,40 +246,49 @@
     {
       "ville": "Toamasina",
       "nom": "Bazary Kely",
-      "lat": -18.145,
-      "lng": 49.403,
+      "lat": -18.15112,
+      "lng": 49.40874,
+      "whatsapp": "",
+      "telephone": ""
+    },
+    {
+      "ville": "Toamasina",
+      "nom": "Miami",
+      "lat": -18.14955,
+      "lng": 49.41655,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Mahajanga",
       "nom": "Bord de mer",
-      "lat": -15.72,
-      "lng": 46.308,
+      "lat": -15.72028,
+      "lng": 46.31215,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Mahajanga",
       "nom": "Cathédrale",
-      "lat": -15.718,
-      "lng": 46.315,
+      "lat": -15.71792,
+      "lng": 46.31514,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Mahajanga",
       "nom": "Tsaramandroso",
-      "lat": -15.705,
-      "lng": 46.325,
+      "lat": -15.705357,
+      "lng": 46.321198,
       "whatsapp": "",
-      "telephone": ""
+      "telephone": "",
+      "ferme": true
     },
     {
       "ville": "Nosy Be",
       "nom": "Hell-Ville",
-      "lat": -13.403,
-      "lng": 48.269,
+      "lat": -13.40455,
+      "lng": 48.26941,
       "whatsapp": "",
       "telephone": ""
     },
@@ -236,50 +301,66 @@
       "telephone": ""
     },
     {
+      "ville": "Nosy Be",
+      "nom": "Ambatoloaka",
+      "lat": -13.39312,
+      "lng": 48.22125,
+      "whatsapp": "",
+      "telephone": ""
+    },
+    {
       "ville": "Antsiranana",
       "nom": "Diégo",
-      "lat": -12.279,
-      "lng": 49.291,
+      "lat": -12.27824,
+      "lng": 49.29175,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Fianarantsoa",
       "nom": "Fianarantsoa",
-      "lat": -21.453,
-      "lng": 47.086,
+      "lat": -21.45265,
+      "lng": 47.08643,
+      "whatsapp": "",
+      "telephone": ""
+    },
+    {
+      "ville": "Fianarantsoa",
+      "nom": "Ampasambazaha",
+      "lat": -21.44852,
+      "lng": 47.08112,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Toliara",
       "nom": "Tuléar",
-      "lat": -23.35,
-      "lng": 43.667,
+      "lat": -23.35243,
+      "lng": 43.66874,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Antsirabe",
       "nom": "Impérial",
-      "lat": -19.865,
-      "lng": 47.033,
+      "lat": -19.86431,
+      "lng": 47.03452,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Antsirabe",
       "nom": "Cathédrale",
-      "lat": -19.87,
-      "lng": 47.03,
+      "lat": -19.8665,
+      "lng": 47.03058,
       "whatsapp": "",
       "telephone": ""
     },
     {
       "ville": "Antsirabe",
       "nom": "Ambohimena",
-      "lat": -19.85,
-      "lng": 47.04,
+      "lat": -19.85121,
+      "lng": 47.03612,
       "whatsapp": "",
       "telephone": ""
     },
@@ -294,8 +375,32 @@
     {
       "ville": "Ihosy",
       "nom": "Ihosy",
-      "lat": -22.4,
-      "lng": 46.117,
+      "lat": -22.40315,
+      "lng": 46.12642,
+      "whatsapp": "",
+      "telephone": ""
+    },
+    {
+      "ville": "Ambositra",
+      "nom": "Ambositra",
+      "lat": -20.53124,
+      "lng": 47.24352,
+      "whatsapp": "",
+      "telephone": ""
+    },
+    {
+      "ville": "Moramanga",
+      "nom": "Moramanga",
+      "lat": -18.94491,
+      "lng": 48.22258,
+      "whatsapp": "",
+      "telephone": ""
+    },
+    {
+      "ville": "Antsohihy",
+      "nom": "Antsohihy",
+      "lat": -14.87754,
+      "lng": 47.98684,
       "whatsapp": "",
       "telephone": ""
     }
