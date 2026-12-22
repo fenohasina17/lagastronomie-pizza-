@@ -17,3 +17,9 @@
 # Fonctions serveur (netlify/functions) : l'assistant de commande, sous /api/assistant.
 [functions]
   node_bundler = "esbuild"
+
+# Images du site (public/img) : gardées un jour par le navigateur, puis revérifiées en arrière-plan.
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"

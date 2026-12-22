@@ -793,3 +793,17 @@ svg use { pointer-events: none; }
   .dish.avec-photo { grid-template-columns: 68px minmax(0, 1fr); column-gap: 12px; }
   .dish-photo { width: 68px; height: 68px; border-radius: 14px; }
 }
+
+/* ---------- Écran de chargement (index.html, avant l'arrivée du menu) ---------- */
+.chargement { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 24px; text-align: center; background: var(--lumiere-rouge); color: #fff; font-weight: 600; }
+.chargement img { width: 150px; height: auto; filter: drop-shadow(0 6px 10px rgba(60, 0, 0, .4)); animation: chargement-pulse 1.4s ease-in-out infinite; }
+.chargement p { margin: 0; }
+@keyframes chargement-pulse { 50% { transform: scale(1.06) rotate(-2deg); } }
+@media (prefers-reduced-motion: reduce) { .chargement img { animation: none; } }
+
+/* ---------- Liens vers les pages par ville ---------- */
+.resto-adresse { margin: 2px 0 0; font-size: .82rem; color: var(--gris); }
+.resto-page { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--rouge); }
+.footer-villes { position: relative; margin-top: 40px; text-align: center; font-size: .85rem; line-height: 1.9; color: #d9cbbd; }
+.footer-villes + .copyright { margin-top: 12px; }
+.footer-villes a { color: inherit; }

@@ -31,7 +31,7 @@ async function charger() {
 onMounted(charger);
 
 function nouveau() {
-  edition.value = { ordre: Math.max(-1, ...restos.value.map((r) => r.ordre)) + 1, ville: ville.value === "Toutes" ? "" : ville.value, nom: "", badge: null, lat: null, lng: null, whatsapp: "", telephone: "", horaires: "", ferme: false };
+  edition.value = { ordre: Math.max(-1, ...restos.value.map((r) => r.ordre)) + 1, ville: ville.value === "Toutes" ? "" : ville.value, nom: "", badge: null, lat: null, lng: null, whatsapp: "", telephone: "", horaires: "", adresse: "", ferme: false };
 }
 
 async function enregistrer(r) {
@@ -89,6 +89,7 @@ const badges = { drive: "Drive", historique: "Le tout premier" };
             <strong>{{ r.nom }}</strong>
             <span v-if="r.badge" class="adm-tag">{{ badges[r.badge] }}</span>
             <span v-if="r.ferme" class="adm-tag gris">Fermé</span>
+            <small v-if="r.adresse" class="adm-muted">{{ r.adresse }}</small>
             <small v-if="lireHoraires(r.horaires)">Horaires : {{ plageLisible(lireHoraires(r.horaires)) }}</small>
           </td>
           <td>

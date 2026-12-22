@@ -14,6 +14,18 @@ import SiteFooter from "./components/SiteFooter.vue";
 import CartButton from "./components/CartButton.vue";
 import CommandeDrawer from "./components/CommandeDrawer.vue";
 import AssistantChat from "./components/AssistantChat.vue";
+import { onMounted } from "vue";
+import { restos } from "./data/restos.js";
+import { ouvrir } from "./stores/commande.js";
+
+// Lien « Commander ici » des pages par ville : /?resto=<identifiant> ouvre le panier sur ce restaurant.
+onMounted(() => {
+  const url = new URL(location.href), id = url.searchParams.get("resto");
+  if (!id) return;
+  if (restos.some((r) => r.id === id)) ouvrir(id);
+  url.searchParams.delete("resto");
+  history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+});
 </script>
 
 <template>

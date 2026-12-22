@@ -53,7 +53,8 @@ export function construireContexte({ plats, notes = [], restaurants, reglages, t
   const villes = new Map();
   for (const r of restaurants.filter((x) => !x.ferme)) {
     const h = plage(r.horaires);
-    villes.set(r.ville, [...(villes.get(r.ville) || []), `${r.nom}${h ? ` (${h})` : ""}`]);
+    const adresse = String(r.adresse || "").trim();
+    villes.set(r.ville, [...(villes.get(r.ville) || []), `${r.nom}${adresse ? `, ${adresse}` : ""}${h ? ` (${h})` : ""}`]);
   }
 
   const plusCommandes = g.top_ventes === "non" || !Array.isArray(top) ? [] : top.map((x) => String(x.nom)).filter((n) => catalogue.has(n));

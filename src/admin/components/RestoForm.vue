@@ -6,7 +6,7 @@ import { lireHoraires } from "../../data/livraison.js";
 const props = defineProps({ resto: { type: Object, required: true }, villes: { type: Array, default: () => [] } });
 const emit = defineEmits(["annuler", "enregistrer"]);
 
-const r = ref({ ...props.resto, whatsapp: numeroLisible(props.resto.whatsapp), telephone: numeroLisible(props.resto.telephone) });
+const r = ref({ adresse: "", ...props.resto, whatsapp: numeroLisible(props.resto.whatsapp), telephone: numeroLisible(props.resto.telephone) });
 const coller = ref(props.resto.lat ? `${props.resto.lat}, ${props.resto.lng}` : "");
 const erreur = ref("");
 const h = lireHoraires(props.resto.horaires);
@@ -30,7 +30,7 @@ function valider() {
   if (tel === null) return (erreur.value = "Numéro de téléphone invalide (ex. : 034 12 345 67).");
   const horaires = horairesPropres.value ? `${ouverture.value}-${fermeture.value}` : "";
   if (horaires && !lireHoraires(horaires)) return (erreur.value = "Indiquez l'heure d'ouverture et l'heure de fermeture de ce restaurant.");
-  emit("enregistrer", { ...x, horaires, ville: x.ville.trim(), nom: x.nom.trim(), badge: x.badge || null, lat: coords.value.lat, lng: coords.value.lng, whatsapp: wa, telephone: tel });
+  emit("enregistrer", { ...x, horaires, adresse: (x.adresse || "").trim(), ville: x.ville.trim(), nom: x.nom.trim(), badge: x.badge || null, lat: coords.value.lat, lng: coords.value.lng, whatsapp: wa, telephone: tel });
 }
 </script>
 
@@ -46,6 +46,11 @@ function valider() {
         </label>
         <label><span>Nom / quartier</span><input v-model="r.nom" required placeholder="Ex. : Analakely – Pietra"></label>
       </div>
+      <label>
+        <span>Adresse <em>(facultatif)</em></span>
+        <input v-model="r.adresse" maxlength="160" placeholder="Ex. : Lot II M 85, face à la pharmacie, Analakely">
+        <small>Rue, quartier ou repère connu. Affichée sur le site et sur la page de la ville, lue par Google.</small>
+      </label>
       <p v-if="nouvelleVille" class="adm-info">Nouvelle ville : son épingle sera placée automatiquement sur la carte, d'après la position GPS.</p>
 
       <label>

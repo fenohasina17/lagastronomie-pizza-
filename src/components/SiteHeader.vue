@@ -20,7 +20,7 @@ const liens = [
   <header class="site-header" id="top">
     <div class="wrap header-inner">
       <a href="#top" class="brand" aria-label="La Gastronomie Pizza – accueil">
-        <img src="/img/logo.webp" alt="La Gastronomie Pizza – Bon appétit !" width="150" height="93">
+        <img src="/img/logo-300.webp" srcset="/img/logo-300.webp 300w, /img/logo.webp 640w" sizes="128px" alt="La Gastronomie Pizza – Bon appétit !" width="150" height="93">
       </a>
       <button class="burger" :aria-expanded="open" aria-controls="nav"
               :aria-label="open ? 'Fermer le menu' : 'Ouvrir le menu'" @click="open = !open">

@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed } from "vue";
 import MadagascarMap from "./MadagascarMap.vue";
-import { restos } from "../data/restos.js";
+import { restos, pageVille } from "../data/restos.js";
 import { ouvrir, etatResto } from "../stores/commande.js";
 import { HORAIRES, plageLisible } from "../data/livraison.js";
 
@@ -24,7 +24,8 @@ const resume = computed(() => {
 });
 
 const flags = { drive: "Drive", historique: "Le tout premier" };
-const itineraire = (v, nom) => `https://www.google.com/maps/search/${encodeURIComponent(`La Gastronomie Pizza ${nom} ${v}`)}`;
+// Lien universel de Google Maps : ouvre l'application sur téléphone, le site sinon.
+const itineraire = (v, nom) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`La Gastronomie Pizza ${nom} ${v}`)}`;
 </script>
 
 <template>
@@ -53,6 +54,7 @@ const itineraire = (v, nom) => `https://www.google.com/maps/search/${encodeURICo
             <li v-for="(r, i) in liste" :key="`${ville}-${r.id}`" class="resto" :style="{ animationDelay: `${Math.min(i, 12) * 25}ms` }">
               <small>{{ r.ville }}</small>
               <h3>{{ r.nom }}</h3>
+              <p v-if="r.adresse" class="resto-adresse">{{ r.adresse }}</p>
               <span v-if="r.flag" class="flag">{{ flags[r.flag] }}</span>
               <span class="horaire" :class="{ ferme: !etatResto(r).ouvert }">{{ etatResto(r).texte }}</span>
               <div class="resto-actions">
@@ -61,6 +63,7 @@ const itineraire = (v, nom) => `https://www.google.com/maps/search/${encodeURICo
               </div>
             </li>
           </ul>
+          <a v-if="ville !== 'Toutes'" class="resto-page" :href="pageVille(ville)">Page de nos restaurants à {{ ville }} →</a>
         </div>
       </div>
     </div>

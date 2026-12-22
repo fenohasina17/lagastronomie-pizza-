@@ -1,12 +1,15 @@
-import { createApp } from "vue";
 import { charger } from "./data/source.js";
-import { reveal } from "./directives/reveal.js";
-import { tilt } from "./directives/tilt.js";
 import "./assets/style.css";
 
-// Les données (menu, restaurants) sont chargées avant le reste du site :
-// App.vue et ses composants ne sont importés qu'une fois qu'elles sont prêtes.
-await charger();
+// Les données (menu, restaurants) sont demandées tout de suite ; Vue et le code du site
+// se téléchargent pendant ce temps. App.vue n'est exécuté qu'une fois les données prêtes,
+// car ses composants les lisent dès leur chargement.
+const [{ createApp }, { reveal }, { tilt }] = await Promise.all([
+  import("vue"),
+  import("./directives/reveal.js"),
+  import("./directives/tilt.js"),
+  charger(),
+]);
 const { default: App } = await import("./App.vue");
 
 createApp(App)
