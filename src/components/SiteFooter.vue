@@ -1,4 +1,5 @@
 <script setup>
+import { HORAIRES, plageLisible } from "../data/livraison.js";
 const annee = new Date().getFullYear();
 </script>
 
@@ -8,7 +9,7 @@ const annee = new Date().getFullYear();
       <div>
         <img src="/img/logo.webp" alt="La Gastronomie Pizza" width="150" height="93" class="footer-logo" loading="lazy">
         <p class="note">Bon appétit&nbsp;!</p>
-        <p>Tous les jours, 10h – 21h.</p>
+        <p>Tous les jours, {{ plageLisible(HORAIRES) }}.</p>
       </div>
       <div>
         <h3>Contact</h3>

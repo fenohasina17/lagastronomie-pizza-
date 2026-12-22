@@ -49,6 +49,7 @@ supabase/seed.sql          menu et restaurants de départ
 | Les plats, les prix, les notes sous le menu | **/admin/** → Menu et prix |
 | Les restaurants, leur position GPS, leurs numéros | **/admin/** → Restaurants |
 | Les numéros WhatsApp et téléphone généraux | **/admin/** → Réglages |
+| Les frais de livraison par distance, les horaires d'ouverture | **/admin/** → Réglages (horaires particuliers : fiche du restaurant) |
 | Placer à la main l'épingle ou l'étiquette d'une ville | `src/data/villes.js` (une nouvelle ville est placée automatiquement) |
 | Le message de commande envoyé sur WhatsApp | `src/stores/commande.js` |
 | Le texte d'une section | `src/components/<Section>.vue` |
@@ -59,6 +60,10 @@ supabase/seed.sql          menu et restaurants de départ
 ## Commande en ligne
 
 Le client remplit son panier depuis le menu, choisit un restaurant (le site lui propose les plus proches s'il accepte d'être localisé, sinon il choisit sa ville), puis donne son adresse de livraison. Le site ouvre alors WhatsApp avec la commande déjà rédigée, adressée au numéro du restaurant choisi ; le client n'a plus qu'à appuyer sur Envoyer. Les clients sans WhatsApp peuvent envoyer la même commande par SMS (l'application Messages s'ouvre avec le texte prêt) ou appeler le restaurant. Paiement à la livraison. Aucun serveur n'est nécessaire.
+
+**Frais de livraison** : calculés selon la distance à vol d'oiseau entre le restaurant et la position du client (par défaut 3 000 Ar jusqu'à 1 km, 5 000 Ar jusqu'à 3 km, 7 000 Ar jusqu'à 5 km ; au-delà, à convenir par téléphone). Sans position partagée, le client voit les tarifs et le restaurant confirme les frais. Le montant et le total sont écrits dans le message de commande.
+
+**Horaires** : chaque restaurant affiche « Ouvert · ferme à 21h » ou « Fermé · ouvre à 10h » (heure de Madagascar). Hors horaires, il ne peut pas être choisi et la commande ne part pas.
 
 À compléter depuis **/admin/ → Restaurants** : le numéro WhatsApp et le téléphone de chaque restaurant (sinon les commandes partent sur les numéros généraux), et leur vraie position GPS (les positions de départ sont approximatives, au centre du quartier).
 
@@ -75,6 +80,10 @@ Si Supabase ne répond pas, le site s'affiche quand même avec les fichiers de `
 3. **Fermer les inscriptions** : Authentication → Sign In / Providers → décocher « Allow new users to sign up ». Seules les personnes invitées pourront avoir un compte.
 4. **Adresses autorisées** : Authentication → URL Configuration → Site URL `https://lagastronomiepizza.netlify.app/admin/`, et dans Redirect URLs ajouter `https://lagastronomiepizza.netlify.app/admin/` et `http://127.0.0.1:5180/admin/`.
 5. **Brancher le site** : Project Settings → API → copier « Project URL » et la clé publique (« anon » ou « publishable », **jamais** la clé « service_role » / « secret ») dans `src/supabase.config.js`, puis publier le site.
+
+### Mettre à jour la base
+
+Quand une nouvelle version du site ajoute des réglages ou des champs, un fichier apparaît dans `supabase/migrations/`. Il faut l'exécuter une fois (SQL Editor → New query → coller → Run) **avant** de fusionner la version sur GitHub. Ces fichiers peuvent être relancés sans danger.
 
 ### Ajouter une personne
 

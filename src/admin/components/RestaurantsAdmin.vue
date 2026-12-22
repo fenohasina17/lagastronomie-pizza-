@@ -3,6 +3,7 @@ import { ref, computed, onMounted } from "vue";
 import { supabase, messageErreur } from "../supabase.js";
 import { notifier } from "../notifier.js";
 import { numeroLisible } from "../outils.js";
+import { lireHoraires, plageLisible } from "../../data/livraison.js";
 import RestoForm from "./RestoForm.vue";
 
 const restos = ref([]);
@@ -30,7 +31,7 @@ async function charger() {
 onMounted(charger);
 
 function nouveau() {
-  edition.value = { ordre: Math.max(-1, ...restos.value.map((r) => r.ordre)) + 1, ville: ville.value === "Toutes" ? "" : ville.value, nom: "", badge: null, lat: null, lng: null, whatsapp: "", telephone: "", ferme: false };
+  edition.value = { ordre: Math.max(-1, ...restos.value.map((r) => r.ordre)) + 1, ville: ville.value === "Toutes" ? "" : ville.value, nom: "", badge: null, lat: null, lng: null, whatsapp: "", telephone: "", horaires: "", ferme: false };
 }
 
 async function enregistrer(r) {
@@ -88,6 +89,7 @@ const badges = { drive: "Drive", historique: "Le tout premier" };
             <strong>{{ r.nom }}</strong>
             <span v-if="r.badge" class="adm-tag">{{ badges[r.badge] }}</span>
             <span v-if="r.ferme" class="adm-tag gris">Fermé</span>
+            <small v-if="lireHoraires(r.horaires)">Horaires : {{ plageLisible(lireHoraires(r.horaires)) }}</small>
           </td>
           <td>
             <span v-if="r.whatsapp">{{ numeroLisible(r.whatsapp) }}</span><span v-else class="adm-muted">numéro général</span>

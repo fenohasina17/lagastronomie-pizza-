@@ -3,7 +3,9 @@
 //   whatsapp / telephone : numéros qui reçoivent les commandes (format 261XXXXXXXXX).
 //               Vides → numéros généraux.
 //   badge     : "drive" ou "historique".
+//   horaires  : "10:00-21:00" si différents des horaires généraux, sinon vide.
 import { donnees } from "./source.js";
+import { lireHoraires, HORAIRES } from "./livraison.js";
 
 const data = donnees.restaurants;
 
@@ -23,6 +25,7 @@ export const restos = (data.restaurants || [])
     lng: Number(r.lng),
     whatsapp: numero(r.whatsapp),
     telephone: numero(r.telephone),
+    horaires: lireHoraires(r.horaires) || HORAIRES,
     id: slug(`${r.ville}-${r.nom}`),
   }));
 

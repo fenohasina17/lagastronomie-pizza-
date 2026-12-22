@@ -54,9 +54,15 @@ create table if not exists public.restaurants (
   whatsapp    text not null default '',
   telephone   text not null default '',
   ferme       boolean not null default false,  -- caché du site sans perdre la fiche
+  horaires    text not null default '',         -- "10:00-21:00" ; vide = horaires généraux
   modifie_le  timestamptz not null default now(),
   modifie_par text
 );
+-- Pour une base créée avant l'ajout des horaires.
+alter table public.restaurants add column if not exists horaires text not null default '';
+alter table public.restaurants drop constraint if exists restaurants_horaires_format;
+alter table public.restaurants add constraint restaurants_horaires_format
+  check (horaires = '' or horaires ~ '^([01][0-9]|2[0-3]):[0-5][0-9]-([01][0-9]|2[0-3]):[0-5][0-9]$');
 
 create table if not exists public.reglages (
   cle         text primary key,

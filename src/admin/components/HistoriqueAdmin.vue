@@ -21,10 +21,11 @@ onMounted(async () => {
 
 const tables = { plats: "Menu", restaurants: "Restaurant", notes_menu: "Note du menu", reglages: "Réglage" };
 const actions = { insert: "Ajout", update: "Modification", delete: "Suppression" };
-const libelles = { nom: "nom", description: "description", tag: "badge", prix: "prix", prix_gm: "prix GM", prix_mm: "prix MM", variantes: "versions", apartir: "« dès »", masque: "masqué", ordre: "position", ville: "ville", badge: "badge", lat: "GPS", lng: "GPS", whatsapp: "WhatsApp", telephone: "téléphone", ferme: "fermé", note: "note", valeur: "valeur" };
+const libelles = { nom: "nom", description: "description", tag: "badge", prix: "prix", prix_gm: "prix GM", prix_mm: "prix MM", variantes: "versions", apartir: "« dès »", masque: "masqué", ordre: "position", ville: "ville", badge: "badge", lat: "GPS", lng: "GPS", whatsapp: "WhatsApp", telephone: "téléphone", ferme: "fermé", note: "note", valeur: "valeur", horaires: "horaires" };
+const cles = { whatsapp_general: "WhatsApp général", telephone_general: "téléphone général", horaires: "horaires généraux", frais_livraison: "frais de livraison" };
 const ignores = new Set(["modifie_le", "modifie_par", "id", "categorie"]);
 
-const quoi = (l) => { const x = l.apres || l.avant || {}; return x.nom || x.cle || x.categorie || ""; };
+const quoi = (l) => { const x = l.apres || l.avant || {}; return x.nom || cles[x.cle] || x.cle || x.categorie || ""; };
 const details = (l) => {
   if (l.action !== "update") return "";
   const changes = [...new Set(Object.keys(l.apres).filter((k) => !ignores.has(k) && JSON.stringify(l.apres[k]) !== JSON.stringify(l.avant[k])).map((k) => libelles[k] || k))];

@@ -1,6 +1,21 @@
 {
   "whatsapp_general": "261320735026",
   "telephone_general": "261320735026",
+  "horaires": "10:00-21:00",
+  "frais_livraison": [
+    {
+      "km": 1,
+      "prix": 3000
+    },
+    {
+      "km": 3,
+      "prix": 5000
+    },
+    {
+      "km": 5,
+      "prix": 7000
+    }
+  ],
   "restaurants": [
     {
       "ville": "Antananarivo",

@@ -2,7 +2,8 @@
 import { ref, computed } from "vue";
 import MadagascarMap from "./MadagascarMap.vue";
 import { restos } from "../data/restos.js";
-import { ouvrir } from "../stores/commande.js";
+import { ouvrir, etatResto } from "../stores/commande.js";
+import { HORAIRES, plageLisible } from "../data/livraison.js";
 
 const villes = [...new Set(restos.map((r) => r.ville))];
 const compte = (v) => v === "Toutes" ? restos.length : restos.filter((r) => r.ville === v).length;
@@ -30,7 +31,7 @@ const itineraire = (v, nom) => `https://www.google.com/maps/search/${encodeURICo
   <section class="section restos" id="restos">
     <div class="wrap">
       <header class="title-center">
-        <p class="note" aria-hidden="true">ouverts 7j/7 · 10h – 21h</p>
+        <p class="note" aria-hidden="true">ouverts 7j/7 · {{ plageLisible(HORAIRES) }}</p>
         <h2 class="display-sm" v-reveal>Nos <span class="hl-red marker-underline">restaurants</span></h2>
       </header>
       <div class="restos-grid">
@@ -53,8 +54,9 @@ const itineraire = (v, nom) => `https://www.google.com/maps/search/${encodeURICo
               <small>{{ r.ville }}</small>
               <h3>{{ r.nom }}</h3>
               <span v-if="r.flag" class="flag">{{ flags[r.flag] }}</span>
+              <span class="horaire" :class="{ ferme: !etatResto(r).ouvert }">{{ etatResto(r).texte }}</span>
               <div class="resto-actions">
-                <button type="button" class="resto-order" @click="ouvrir(r.id)">Commander ici</button>
+                <button type="button" class="resto-order" :disabled="!etatResto(r).ouvert" @click="ouvrir(r.id)">Commander ici</button>
                 <a :href="itineraire(r.ville, r.nom)" target="_blank" rel="noopener">Itinéraire →</a>
               </div>
             </li>

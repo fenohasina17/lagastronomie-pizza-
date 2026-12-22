@@ -1,6 +1,8 @@
 import { ref, computed, watch } from "vue";
 import { restos, WHATSAPP_GENERAL, TELEPHONE_GENERAL } from "../data/restos.js";
 import { prix } from "../format.js";
+import { distanceKm, formatDistance } from "../geo.js";
+import { fraisPour, RAYON_MAX, etat, maintenant } from "../data/livraison.js";
 
 // Panier + point de vente choisi + coordonnées du client.
 // Gardés dans le navigateur (localStorage) pour ne rien perdre si la page est rechargée.
@@ -13,6 +15,7 @@ export const client = ref({ nom: "", telephone: "", adresse: "", repere: "", rem
 export const position = ref(null);                             // position GPS du client (jamais sauvegardée)
 export const ouvert = ref(false);                              // le volet de commande est-il ouvert ?
 export const depuisResto = ref(false);                         // ouvert depuis « Commander ici » ?
+export const joindrePosition = ref(true);                      // lien GPS dans le message ?
 
 watch([lignes, restoId, client], () => {
   localStorage.setItem(CLE, JSON.stringify({ lignes: lignes.value, restoId: restoId.value, client: client.value }));
@@ -22,6 +25,19 @@ export const nbArticles = computed(() => lignes.value.reduce((n, l) => n + l.qte
 export const total = computed(() => lignes.value.reduce((t, l) => t + l.qte * l.prix, 0));
 export const prixIndicatif = computed(() => lignes.value.some((l) => l.apartir));
 export const resto = computed(() => restos.find((r) => r.id === restoId.value) || null);
+
+// Distance à vol d'oiseau entre le restaurant et le client, arrondie à 100 m, et frais correspondants.
+//   connue : false tant que le client n'a pas partagé sa position.
+//   frais  : null au-delà du dernier palier → à convenir par téléphone.
+export const livraison = computed(() => {
+  if (!resto.value || !position.value) return { connue: false, frais: null };
+  const km = Math.round(distanceKm(position.value, resto.value) * 10) / 10;
+  const frais = fraisPour(km);
+  return { connue: true, km, distance: formatDistance(km), frais, aConvenir: frais === null, rayon: RAYON_MAX };
+});
+export const totalAvecLivraison = computed(() => total.value + (livraison.value.frais || 0));
+export const etatResto = (r) => etat(r.horaires, maintenant.value);
+export const restoOuvert = computed(() => !resto.value || etatResto(resto.value).ouvert);
 
 export function ajouter(plat, option = null, montant = plat.prix) {
   const id = `${plat.nom}|${option || ""}`;
@@ -53,7 +69,7 @@ export function messageCommande(canal = "whatsapp") {
     "",
     ...lignes.value.map((l) => `• ${l.qte} × ${l.nom}${l.option ? ` (${l.option})` : ""} : ${l.apartir ? "dès " : ""}${prix(l.qte * l.prix)} Ar`),
     "",
-    `*Total : ${prixIndicatif.value ? "dès " : ""}${prix(total.value)} Ar* (hors frais de livraison)`,
+    ...lignesTotal(),
     "Paiement à la livraison.",
     "",
     `Nom : ${c.nom.trim()}`,
@@ -61,10 +77,23 @@ export function messageCommande(canal = "whatsapp") {
     `Adresse : ${c.adresse.trim()}`,
   ];
   if (c.repere.trim()) t.push(`Repère : ${c.repere.trim()}`);
-  if (position.value) t.push(`Ma position : https://maps.google.com/?q=${position.value.lat.toFixed(6)},${position.value.lng.toFixed(6)}`);
+  if (position.value && joindrePosition.value) t.push(`Ma position : https://maps.google.com/?q=${position.value.lat.toFixed(6)},${position.value.lng.toFixed(6)}`);
   if (c.remarque.trim()) t.push(`Remarque : ${c.remarque.trim()}`);
   const texte = t.join("\n");
   return canal === "sms" ? texte.replace(/\*/g, "") : texte;
+}
+
+function lignesTotal() {
+  const des = prixIndicatif.value ? "dès " : "", l = livraison.value;
+  if (l.connue && !l.aConvenir) return [
+    `Sous-total : ${des}${prix(total.value)} Ar`,
+    `Livraison (${l.distance}) : ${prix(l.frais)} Ar`,
+    `*Total : ${des}${prix(totalAvecLivraison.value)} Ar*`,
+  ];
+  return [
+    `*Total : ${des}${prix(total.value)} Ar* + livraison`,
+    l.connue ? `Livraison : à convenir par téléphone (je suis à ${l.distance} du restaurant)` : "Livraison : frais à confirmer",
+  ];
 }
 
 export const telephoneResto = () => resto.value?.telephone || TELEPHONE_GENERAL;
