@@ -55,9 +55,11 @@ export default async (req, context) => {
       appeler: (messages) => client.beta.messages.create({
         model: MODELE,
         max_tokens: 4096,
-        output_config: { effort: "low" },          // conversation simple : réponses rapides et économiques
-        betas: ["server-side-fallback-2026-07-01"], // si le modèle refuse, l'API essaie un autre modèle
-        fallbacks: "default",
+        // « medium » (valeur par défaut d'Haiku 5.5) : additions justes et règles bien suivies, pour un
+        // coût de l'ordre de 0,3 centime de dollar par conversation. « low » coûte encore moins.
+        // Pas d'option « fallbacks » : Haiku 5.5 ne l'accepte pas. Un refus du modèle reçoit une
+        // réponse polie dans coeur.mjs (stop_reason « refusal »).
+        output_config: { effort: "medium" },
         system: [{ type: "text", text: ctx.systeme, cache_control: { type: "ephemeral" } }],
         cache_control: { type: "ephemeral" },        // met aussi en cache la conversation qui grandit
         tools: ctx.outils,
