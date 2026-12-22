@@ -60,3 +60,22 @@ export function etat(h, n = maintenant.value) {
   const demain = o < f && n >= f;
   return { ouvert, texte: `Fermé · ouvre ${demain ? "demain " : ""}à ${heureLisible(h.ouverture)}` };
 }
+
+// Heures de passage proposées pour une commande à emporter, aujourd'hui (heure de Madagascar) :
+// toutes les 15 minutes, à partir de 20 minutes de préparation, jusqu'à 15 minutes avant la
+// fermeture. Gère les plages qui passent minuit et l'ouverture 24h/24. [] si le restaurant est fermé.
+export function creneauxRetrait(h, n = maintenant.value, { preparation = 20, pas = 15, max = 16 } = {}) {
+  if (!h || !etat(h, n).ouvert) return [];
+  const o = minutes(h.ouverture), f = minutes(h.fermeture);
+  const debut = Math.ceil((n + preparation) / pas) * pas;
+  let fin;
+  if (o === f) fin = debut + (max - 1) * pas;
+  else if (o < f || n < f) fin = f - pas;
+  else fin = f + 1440 - pas;               // ouvert ce soir, ferme après minuit
+  const t = [];
+  for (let m = debut; m <= fin && t.length < max; m += pas) {
+    const j = m % 1440;
+    t.push(`${String(Math.floor(j / 60)).padStart(2, "0")}:${String(j % 60).padStart(2, "0")}`);
+  }
+  return t;
+}

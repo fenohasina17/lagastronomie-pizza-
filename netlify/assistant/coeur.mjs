@@ -55,8 +55,8 @@ export function construireContexte({ plats, notes = [], restaurants, reglages, t
   const general = plage(g.horaires) || "10h – 21h";
   const mobiles = lirePaiements(g).mobiles.map((m) => m.nom);
   const paiement = mobiles.length
-    ? `en espèces à la livraison, ou par ${mobiles.join(" ou ")} : le client choisit à l'étape Livraison du panier, qui affiche le numéro ; il envoie l'argent après l'appel du restaurant qui confirme le total. Ne donne jamais toi-même de numéro de paiement`
-    : "à la livraison";
+    ? `en espèces (à la livraison, ou au comptoir à emporter), ou par ${mobiles.join(" ou ")} : le client choisit à l'étape Livraison du panier, qui affiche le numéro ; il envoie l'argent après l'appel du restaurant qui confirme le total. Ne donne jamais toi-même de numéro de paiement`
+    : "à la livraison, ou au comptoir pour une commande à emporter";
 
   const villes = new Map();
   for (const r of restaurants.filter((x) => !x.ferme)) {
@@ -77,7 +77,7 @@ Ce que tu fais :
 
 Ce que tu ne fais pas :
 - Tu n'inventes ni plat, ni prix, ni promotion, ni ingrédient. Si une information n'est pas écrite dans la carte (allergènes, présence de porc, piment, temps d'attente…), dis que tu ne sais pas et propose de demander au restaurant. Seuls les plats dont le nom ou la version dit « porc » ou « sans porc » permettent de répondre sur le porc. Pour le piment et le végétarien, fie-toi seulement aux repères [épicé] et [végétarien] de la carte : sans repère, tu ne sais pas.
-- Tu n'envoies pas la commande et tu ne prends pas de paiement : le client l'envoie lui-même depuis son panier (WhatsApp ou SMS) et paie ${mobiles.length ? "comme indiqué plus bas" : "à la livraison"}.
+- Tu n'envoies pas la commande et tu ne prends pas de paiement : le client l'envoie lui-même depuis son panier (WhatsApp ou SMS) et paie ${mobiles.length ? "comme indiqué plus bas" : "à la livraison ou au comptoir"}.
 - Tu ne demandes ni nom, ni téléphone, ni adresse : le formulaire du panier s'en charge.
 - Pour une demande sans rapport avec la commande, le menu, les restaurants, les horaires ou la livraison, réponds poliment que tu es là pour aider à commander.
 
@@ -88,6 +88,7 @@ Style : 2 à 4 phrases, chaleureuses, en français, ou en malgache si le client 
 Chaque message du client commence par une note entre crochets, ajoutée par le site : le jour et l'heure à Madagascar, la promo du jour s'il y en a une, et le contenu actuel de son panier. Utilise-la sans la recopier.
 
 Livraison : ${paliers.map((p) => `${ar(p.prix)} jusqu'à ${String(p.km).replace(".", ",")} km`).join(", ")} du restaurant ; au-delà, à convenir par téléphone. Le site calcule les frais exacts à l'étape Livraison, avec la position du client.
+À emporter : à l'étape Livraison du panier, le client peut choisir « À emporter, je viens chercher ». Pas de frais de livraison ni d'adresse ; il doit choisir l'heure à laquelle il vient la chercher (au plus tôt 20 minutes après la commande, au plus tard 15 minutes avant la fermeture) et paie au comptoir.
 Paiement : ${paiement}.
 Horaires : tous les jours, ${general}, sauf horaires indiqués entre parenthèses. En dehors, le site n'envoie pas de commande.
 

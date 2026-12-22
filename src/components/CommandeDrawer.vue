@@ -7,17 +7,18 @@ import { enregistrerCommande } from "../data/journal.js";
 import CommeLaDerniereFois from "./CommeLaDerniereFois.vue";
 import { promoDuJour } from "../stores/promo.js";
 import { distanceKm, formatDistance, maPosition } from "../geo.js";
-import { fraisPour, RAYON_MAX, tarifsLisibles } from "../data/livraison.js";
+import { fraisPour, RAYON_MAX, tarifsLisibles, heureLisible } from "../data/livraison.js";
 import {
   lignes, total, prixIndicatif, nbArticles, resto, restoId, client, position, ouvert, depuisResto,
   livraison, totalAvecLivraison, etatResto, restoOuvert, joindrePosition,
   suggestions, tailleAuDessus, passerEnGM, ajouter, donneesCommande, memoriserCommande,
   changerQte, vider, lienWhatsApp, lienSms, lienAppel, telephoneLisible,
   paiements, modesPaiement, paiement, mobileChoisi,
+  mode, emporter, heureRetrait, creneaux,
 } from "../stores/commande.js";
 
-// Volet de commande en 3 étapes : panier → point de vente → livraison, puis envoi sur WhatsApp.
-const etapes = ["Panier", "Restaurant", "Livraison"];
+// Volet de commande en 3 étapes : panier → point de vente → livraison (ou à emporter), puis envoi sur WhatsApp.
+const etapes = computed(() => ["Panier", "Restaurant", emporter.value ? "À emporter" : "Livraison"]);
 const etape = ref(0);
 const envoye = ref(null);                // canal utilisé : "whatsapp" | "sms" | null
 const dialog = ref(null);
@@ -58,7 +59,7 @@ const proches = computed(() => {
 });
 // Le plus proche est hors de la zone de livraison : on prévient que ça se discute.
 const tropLoin = computed(() => proches.value.length && proches.value[0].km > RAYON_MAX);
-const fraisCourt = (r) => r.frais === null ? "livraison à convenir" : `livraison ${prix(r.frais)} Ar`;
+const fraisCourt = (r) => emporter.value ? "" : r.frais === null ? "livraison à convenir" : `livraison ${prix(r.frais)} Ar`;
 const listeVille = computed(() => villeChoisie.value ? restos.filter((r) => r.ville === villeChoisie.value) : []);
 
 function choisirResto(id) {
@@ -75,7 +76,11 @@ const telValide = computed(() => {
 const erreurs = computed(() => ({
   nom: !client.value.nom.trim() && "Indiquez votre nom.",
   telephone: !telValide.value && "Numéro malgache attendu, par exemple 034 12 345 67.",
-  adresse: !client.value.adresse.trim() && "Indiquez l'adresse de livraison.",
+  adresse: !emporter.value && !client.value.adresse.trim() && "Indiquez l'adresse de livraison.",
+  // À emporter, l'heure de passage est obligatoire : le restaurant sait quand la commande doit être prête.
+  heure: emporter.value && !heureRetrait.value && (creneaux.value.length
+    ? "Choisissez l'heure à laquelle vous venez chercher votre commande."
+    : "Plus d'heure de retrait possible aujourd'hui dans ce restaurant : choisissez la livraison ou un autre restaurant."),
 }));
 const formValide = computed(() => !Object.values(erreurs.value).some(Boolean));
 
@@ -99,6 +104,12 @@ function terminer() {
   tente.value = false;
   fermer();
 }
+
+// À emporter : le client va au restaurant.
+const itineraireResto = computed(() => resto.value
+  ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`La Gastronomie Pizza ${resto.value.nom} ${resto.value.ville}`)}`
+  : "#");
+const nomPaiement = (m) => (m.id === "especes" && emporter.value ? "Espèces au comptoir" : m.nom);
 
 // Numéro Mobile Money copié sans espaces, prêt à coller dans l'application de l'opérateur.
 const copie = ref("");                  // "" | "ok" | "ko"
@@ -145,7 +156,8 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
         <p>Appuyez sur <strong>Envoyer</strong> dans {{ envoye === "sms" ? "vos Messages" : "WhatsApp" }}.</p>
         <div class="merci">
           <p class="merci-titre">Merci, c'est presque dans votre assiette&nbsp;!</p>
-          <p>Notre équipe de <strong>{{ resto.nom }}</strong> vous appelle très vite pour confirmer votre commande{{ livraison.frais === null ? " et vous annoncer les frais de livraison" : "" }}. Pendant ce temps, on fait chauffer le four&nbsp;!</p>
+          <p>Notre équipe de <strong>{{ resto.nom }}</strong> vous appelle très vite pour confirmer votre commande{{ emporter ? " et l'heure à laquelle elle sera prête" : livraison.frais === null ? " et vous annoncer les frais de livraison" : "" }}. Pendant ce temps, on fait chauffer le four&nbsp;!</p>
+          <p v-if="emporter" class="merci-paiement">À récupérer chez <strong>{{ resto.nom }}</strong>{{ resto.adresse ? `, ${resto.adresse}` : "" }} ({{ resto.ville }}), à {{ heureLisible(heureRetrait) }}. <a :href="itineraireResto" target="_blank" rel="noopener">Itinéraire →</a></p>
           <p v-if="mobileChoisi" class="merci-paiement">Pour payer&nbsp;: une fois le total confirmé au téléphone, envoyez-le par <strong>{{ mobileChoisi.nom }}</strong> au <strong>{{ mobileChoisi.lisible }}</strong>{{ paiements.titulaire ? ` (${paiements.titulaire})` : "" }}.</p>
           <p class="merci-signature">Toute l'équipe La Gastronomie Pizza vous souhaite une excellente journée… et bon appétit&nbsp;!</p>
         </div>
@@ -210,7 +222,7 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
         <p v-if="localisation.erreur" class="commande-error" role="alert">{{ localisation.erreur }}</p>
 
         <template v-if="proches.length">
-          <p v-if="tropLoin" class="commande-warn">Le restaurant le plus proche est à {{ formatDistance(proches[0].km) }}, au-delà de notre zone de livraison ({{ RAYON_MAX }}&nbsp;km). Les frais se discutent par téléphone avec lui.</p>
+          <p v-if="tropLoin && !emporter" class="commande-warn">Le restaurant le plus proche est à {{ formatDistance(proches[0].km) }}, au-delà de notre zone de livraison ({{ RAYON_MAX }}&nbsp;km). Les frais se discutent par téléphone avec lui.</p>
           <ul class="resto-pick">
             <li v-for="(r, i) in proches" :key="r.id">
               <button type="button" :aria-pressed="r.id === restoId" :disabled="!etatResto(r).ouvert" @click="choisirResto(r.id)">
@@ -237,13 +249,30 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
       <!-- ===== 3. Livraison ===== -->
       <form v-else class="commande-body livraison" novalidate @submit.prevent="envoyer">
         <p class="resto-choisi">
-          Livré par <strong>{{ resto.nom }}</strong> <small>({{ resto.ville }})</small>
+          {{ emporter ? "Votre restaurant :" : "Livré par" }} <strong>{{ resto.nom }}</strong> <small>({{ resto.ville }})</small>
           <button type="button" class="link" @click="etape = 1">changer</button>
         </p>
         <p v-if="!restoOuvert" class="commande-warn" role="alert">
           Ce restaurant est fermé pour le moment ({{ etatResto(resto).texte.replace("Fermé · ", "") }}). Vous pourrez envoyer votre commande dès son ouverture, ou <button type="button" class="link" @click="etape = 1">choisir un autre restaurant</button>.
         </p>
-        <div class="frais" :class="{ convenir: livraison.aConvenir }" aria-live="polite">
+        <fieldset class="paiement mode">
+          <legend>Comment récupérez-vous votre commande&nbsp;?</legend>
+          <label class="paiement-choix"><input v-model="mode" type="radio" name="mode" value="livraison"><span>Livraison</span></label>
+          <label class="paiement-choix"><input v-model="mode" type="radio" name="mode" value="emporter"><span>À emporter</span></label>
+        </fieldset>
+        <div v-if="emporter" class="frais retrait" aria-live="polite">
+          <p><b>À récupérer chez {{ resto.nom }}</b><small>{{ resto.adresse ? `${resto.adresse}, ` : "" }}{{ resto.ville }} · pas de frais de livraison · <a :href="itineraireResto" target="_blank" rel="noopener">Itinéraire →</a></small></p>
+          <label v-if="creneaux.length">
+            <span>À quelle heure venez-vous la chercher&nbsp;?</span>
+            <select v-model="heureRetrait" required :aria-invalid="tente && !!erreurs.heure" aria-describedby="err-heure">
+              <option value="" disabled>Choisissez une heure</option>
+              <option v-for="(h, i) in creneaux" :key="h" :value="h">{{ heureLisible(h) }}{{ i === 0 ? " (au plus tôt)" : "" }}</option>
+            </select>
+            <small v-if="tente && erreurs.heure" id="err-heure" class="field-error">{{ erreurs.heure }}</small>
+          </label>
+          <p v-else-if="restoOuvert" class="field-error" role="alert">{{ erreurs.heure }}</p>
+        </div>
+        <div v-else class="frais" :class="{ convenir: livraison.aConvenir }" aria-live="polite">
           <template v-if="livraison.connue && !livraison.aConvenir">
             <p><b>Livraison : {{ prix(livraison.frais) }} Ar</b><small>Vous êtes à {{ livraison.distance }} du restaurant.</small></p>
           </template>
@@ -269,12 +298,12 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
           <input v-model="client.telephone" type="tel" inputmode="tel" autocomplete="tel" placeholder="034 12 345 67" :aria-invalid="tente && !!erreurs.telephone" aria-describedby="err-tel">
           <small v-if="tente && erreurs.telephone" id="err-tel" class="field-error">{{ erreurs.telephone }}</small>
         </label>
-        <label>
+        <label v-if="!emporter">
           <span>Adresse de livraison</span>
           <input v-model="client.adresse" autocomplete="street-address" placeholder="Lot, rue, quartier" :aria-invalid="tente && !!erreurs.adresse" aria-describedby="err-adr">
           <small v-if="tente && erreurs.adresse" id="err-adr" class="field-error">{{ erreurs.adresse }}</small>
         </label>
-        <label>
+        <label v-if="!emporter">
           <span>Point de repère <em>(facultatif)</em></span>
           <input v-model="client.repere" placeholder="Portail vert, en face de la pharmacie…">
         </label>
@@ -282,7 +311,7 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
           <span>Remarque <em>(facultatif)</em></span>
           <textarea v-model="client.remarque" rows="2" placeholder="Moitié-Moitié : Margherita + Forestière, sans oignon…"></textarea>
         </label>
-        <label v-if="position" class="check">
+        <label v-if="position && !emporter" class="check">
           <input v-model="joindrePosition" type="checkbox">
           <span>Joindre ma position GPS pour aider le livreur</span>
         </label>
@@ -291,15 +320,15 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
           <legend>Comment payez-vous&nbsp;?</legend>
           <label v-for="m in modesPaiement" :key="m.id" class="paiement-choix">
             <input v-model="paiement" type="radio" name="paiement" :value="m.id">
-            <span>{{ m.nom }}</span>
+            <span>{{ nomPaiement(m) }}</span>
           </label>
         </fieldset>
         <div v-if="mobileChoisi" class="paiement-info" aria-live="polite">
           <p><b>{{ mobileChoisi.nom }} : {{ mobileChoisi.lisible }}</b><small v-if="paiements.titulaire">au nom de {{ paiements.titulaire }}</small></p>
           <button type="button" class="btn btn-white" @click="copier(mobileChoisi.lisible)">{{ copie === "ok" ? "Numéro copié" : copie === "ko" ? "Copie impossible : notez le numéro" : "Copier le numéro" }}</button>
-          <small>N'envoyez rien tout de suite&nbsp;: le restaurant vous appelle d'abord pour confirmer le total{{ livraison.frais === null ? ", livraison comprise" : "" }}. Envoyez alors ce montant depuis votre téléphone et gardez le SMS de confirmation, le livreur peut vous le demander.</small>
+          <small>N'envoyez rien tout de suite&nbsp;: le restaurant vous appelle d'abord pour confirmer le total{{ !emporter && livraison.frais === null ? ", livraison comprise" : "" }}. Envoyez alors ce montant depuis votre téléphone et gardez le SMS de confirmation{{ emporter ? " pour le montrer au comptoir" : ", le livreur peut vous le demander" }}.</small>
         </div>
-        <p v-else class="pay">{{ paiements.mobiles.length ? "Vous payez en espèces au livreur." : "Paiement à la livraison." }} Le restaurant vous appelle pour confirmer la commande{{ livraison.frais === null ? " et les frais de livraison" : "" }}.</p>
+        <p v-else class="pay">{{ emporter ? "Vous payez au comptoir en venant chercher votre commande." : paiements.mobiles.length ? "Vous payez en espèces au livreur." : "Paiement à la livraison." }} Le restaurant vous appelle pour confirmer la commande{{ emporter ? "" : livraison.frais === null ? " et les frais de livraison" : "" }}.</p>
         <div v-if="restoOuvert" class="sans-whatsapp">
           <p>Pas de WhatsApp&nbsp;?</p>
           <button type="button" class="btn btn-white" @click="envoyer('sms')">
@@ -316,7 +345,7 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
 
       <footer v-if="!envoye" class="commande-foot">
         <p class="commande-total">
-          <span>{{ nbArticles }} article{{ nbArticles > 1 ? "s" : "" }}{{ etape === 2 ? (livraison.frais !== null ? " + livraison" : " · hors livraison") : "" }}</span>
+          <span>{{ nbArticles }} article{{ nbArticles > 1 ? "s" : "" }}{{ etape === 2 && !emporter ? (livraison.frais !== null ? " + livraison" : " · hors livraison") : "" }}</span>
           <b>{{ prixIndicatif ? "dès " : "" }}{{ prix(etape === 2 ? totalAvecLivraison : total) }} <small>Ar</small></b>
         </p>
         <button v-if="etape === 0" type="button" class="btn btn-yellow" :disabled="!suivant" @click="etape = resto ? 2 : 1">Choisir le restaurant</button>

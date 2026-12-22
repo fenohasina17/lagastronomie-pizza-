@@ -2,7 +2,7 @@ import { ref, computed, watch } from "vue";
 import { restos, WHATSAPP_GENERAL, TELEPHONE_GENERAL } from "../data/restos.js";
 import { prix } from "../format.js";
 import { distanceKm, formatDistance } from "../geo.js";
-import { fraisPour, RAYON_MAX, etat, maintenant } from "../data/livraison.js";
+import { fraisPour, RAYON_MAX, etat, maintenant, creneauxRetrait, heureLisible } from "../data/livraison.js";
 import { menu, platParNom, choixDe } from "../data/carte.js";
 import { donnees } from "../data/source.js";
 import { nouvelId } from "../data/journal.js";
@@ -28,8 +28,13 @@ export const modesPaiement = [ESPECES, ...paiements.mobiles];
 export const paiement = ref(modesPaiement.some((m) => m.id === sauvegarde.paiement) ? sauvegarde.paiement : ESPECES.id);
 export const mobileChoisi = computed(() => paiements.mobiles.find((m) => m.id === paiement.value) || null);
 
-watch([lignes, restoId, client, paiement], () => {
-  localStorage.setItem(CLE, JSON.stringify({ lignes: lignes.value, restoId: restoId.value, client: client.value, paiement: paiement.value }));
+// Livraison, ou à emporter : le client vient chercher sa commande au restaurant (ni adresse, ni frais).
+export const mode = ref(sauvegarde.mode === "emporter" ? "emporter" : "livraison");
+export const emporter = computed(() => mode.value === "emporter");
+export const heureRetrait = ref("");                           // heure de passage choisie, obligatoire à emporter (jamais sauvegardée)
+
+watch([lignes, restoId, client, paiement, mode], () => {
+  localStorage.setItem(CLE, JSON.stringify({ lignes: lignes.value, restoId: restoId.value, client: client.value, paiement: paiement.value, mode: mode.value }));
 }, { deep: true });
 
 export const nbArticles = computed(() => lignes.value.reduce((n, l) => n + l.qte, 0));
@@ -46,9 +51,14 @@ export const livraison = computed(() => {
   const frais = fraisPour(km);
   return { connue: true, km, distance: formatDistance(km), frais, aConvenir: frais === null, rayon: RAYON_MAX };
 });
-export const totalAvecLivraison = computed(() => total.value + (livraison.value.frais || 0));
+export const totalAvecLivraison = computed(() => total.value + (emporter.value ? 0 : livraison.value.frais || 0));
 export const etatResto = (r) => etat(r.horaires, maintenant.value);
 export const restoOuvert = computed(() => !resto.value || etatResto(resto.value).ouvert);
+
+// Heures de passage proposées aujourd'hui pour une commande à emporter (« 12:30 », …).
+// Une heure choisie qui n'est plus possible (temps écoulé, autre restaurant) est effacée : le client en choisit une autre.
+export const creneaux = computed(() => (resto.value ? creneauxRetrait(resto.value.horaires, maintenant.value) : []));
+watch(creneaux, (c) => { if (heureRetrait.value && !c.includes(heureRetrait.value)) heureRetrait.value = ""; });
 
 // origine : d'où vient l'ajout (menu, photo, suggestion, assistant, recommande), pour les statistiques.
 export function ajouter(plat, option = null, montant = plat.prix, origine = "menu", qte = 1) {
@@ -122,10 +132,11 @@ export function donneesCommande(canal) {
     resto_id: r.id, resto_nom: r.nom, ville: r.ville,
     lignes: lignes.value.map((x) => ({ nom: x.nom, option: x.option, qte: x.qte, prix: x.prix, origine: x.origine || "menu", ...(x.gm ? { gm: true } : {}) })),
     sous_total: total.value,
-    frais_livraison: l.frais ?? null,
+    frais_livraison: emporter.value ? null : l.frais ?? null,
     distance_km: l.connue ? l.km : null,
     assistant: lignes.value.some((x) => x.origine === "assistant"),
     paiement: mobileChoisi.value?.id || ESPECES.id,
+    mode: mode.value,
   };
 }
 
@@ -184,20 +195,21 @@ export function messageCommande(canal = "whatsapp") {
   const c = client.value, r = resto.value;
   const t = [
     `Bonjour La Gastronomie Pizza ${r.nom} (${r.ville}) !`,
-    "Je voudrais commander en *livraison* :",
+    `Je voudrais commander ${emporter.value ? "*à emporter*" : "en *livraison*"} :`,
     "",
     ...lignes.value.map((l) => `• ${l.qte} × ${l.nom}${l.option ? ` (${l.option})` : ""} : ${l.apartir ? "dès " : ""}${prix(l.qte * l.prix)} Ar`),
     "",
     ...lignesTotal(),
     ...(promoDuJour.value ? [`Promo du jour : ${promoDuJour.value.titre}`] : []),
     lignePaiement(),
+    ...(emporter.value ? [`*Je passe la chercher à ${heureLisible(heureRetrait.value)}.*`] : []),
     "",
     `Nom : ${c.nom.trim()}`,
     `Téléphone : ${c.telephone.trim()}`,
-    `Adresse : ${c.adresse.trim()}`,
   ];
-  if (c.repere.trim()) t.push(`Repère : ${c.repere.trim()}`);
-  if (position.value && joindrePosition.value) t.push(`Ma position : https://maps.google.com/?q=${position.value.lat.toFixed(6)},${position.value.lng.toFixed(6)}`);
+  if (!emporter.value) t.push(`Adresse : ${c.adresse.trim()}`);
+  if (!emporter.value && c.repere.trim()) t.push(`Repère : ${c.repere.trim()}`);
+  if (!emporter.value && position.value && joindrePosition.value) t.push(`Ma position : https://maps.google.com/?q=${position.value.lat.toFixed(6)},${position.value.lng.toFixed(6)}`);
   if (c.remarque.trim()) t.push(`Remarque : ${c.remarque.trim()}`);
   const texte = t.join("\n");
   return canal === "sms" ? texte.replace(/\*/g, "") : texte;
@@ -205,12 +217,16 @@ export function messageCommande(canal = "whatsapp") {
 
 function lignePaiement() {
   const m = mobileChoisi.value;
-  if (!m) return paiements.mobiles.length ? "Paiement : en espèces à la livraison." : "Paiement à la livraison.";
+  if (!m) {
+    if (emporter.value) return paiements.mobiles.length ? "Paiement : en espèces au comptoir." : "Paiement au comptoir.";
+    return paiements.mobiles.length ? "Paiement : en espèces à la livraison." : "Paiement à la livraison.";
+  }
   return `Paiement : *${m.nom}* au ${m.lisible}${paiements.titulaire ? ` (${paiements.titulaire})` : ""}, dès que vous m'avez confirmé le total.`;
 }
 
 function lignesTotal() {
   const des = prixIndicatif.value ? "dès " : "", l = livraison.value;
+  if (emporter.value) return [`*Total : ${des}${prix(total.value)} Ar*`];
   if (l.connue && !l.aConvenir) return [
     `Sous-total : ${des}${prix(total.value)} Ar`,
     `Livraison (${l.distance}) : ${prix(l.frais)} Ar`,
