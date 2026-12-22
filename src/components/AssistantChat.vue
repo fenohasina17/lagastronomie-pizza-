@@ -32,11 +32,13 @@ function voirPanier() {
 }
 
 // Qui traite les messages (Gemini ou Claude) : demandé au serveur à la première ouverture, pour le dire au client.
+// La mention reste courte et discrète, mais dit toujours que les réponses sont automatiques (le client ne doit pas
+// croire parler à une personne) et à qui partent ses messages (Google peut les faire relire).
 const traitePar = ref("");
 let demande = false;
 const MENTIONS = {
-  gemini: "Vos messages sont traités par Google (Gemini), qui peut les conserver et les faire relire pour améliorer ses services",
-  claude: "Vos messages sont traités par Anthropic",
+  gemini: "Messages transmis à Google",
+  claude: "Messages transmis à Anthropic",
 };
 watch(ouvert, async (o) => {
   if (!o) return;
@@ -70,7 +72,7 @@ watch([() => bulles.value.length, enCours, erreur], async () => {
 
     <section v-if="ouvert" id="assistant" class="assistant-panneau" role="dialog" aria-labelledby="assistant-titre" @keydown.esc="ouvert = false">
       <header class="assistant-tete">
-        <p id="assistant-titre">Assistant <span class="assistant-ia">IA</span></p>
+        <p id="assistant-titre">Assistant</p>
         <button v-if="bulles.length" type="button" class="assistant-lien" @click="recommencer">Recommencer</button>
         <button type="button" class="assistant-fermer" aria-label="Fermer l'assistant" @click="ouvert = false">×</button>
       </header>
@@ -96,7 +98,7 @@ watch([() => bulles.value.length, enCours, erreur], async () => {
         <input id="assistant-champ" ref="champ" v-model="saisie" maxlength="600" autocomplete="off" placeholder="Écrivez votre message…" :disabled="enCours">
         <button class="btn btn-yellow" :disabled="enCours || !saisie.trim()">Envoyer</button>
       </form>
-      <p class="assistant-mention">Assistant automatique (IA) : il peut se tromper, vérifiez votre panier avant d'envoyer. {{ traitePar || "Vos messages sont traités par un service d'IA externe" }} ; n'y écrivez pas d'informations personnelles.</p>
+      <p class="assistant-mention">Réponses automatiques : vérifiez votre panier avant d'envoyer. {{ traitePar || "Messages transmis à un service externe" }} : n'y écrivez pas d'informations personnelles.</p>
     </section>
   </template>
 </template>
