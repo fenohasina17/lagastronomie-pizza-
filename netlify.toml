@@ -13,3 +13,7 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Fonctions serveur (netlify/functions) : l'assistant de commande, sous /api/assistant.
+[functions]
+  node_bundler = "esbuild"

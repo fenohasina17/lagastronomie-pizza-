@@ -73,6 +73,7 @@ function valider() {
         <button type="button" class="adm-link" @click="p.variantes.push({ nom: '', prix: null })">+ Ajouter une version</button>
       </div>
 
+      <label class="adm-check"><input v-model="p.suggere" type="checkbox"> Proposer dans le panier (« Ça irait bien avec… »)</label>
       <label class="adm-check"><input v-model="p.masque" type="checkbox"> Masquer ce plat sur le site (rupture, retrait temporaire)</label>
       <p v-if="erreur" class="adm-error" role="alert">{{ erreur }}</p>
       <div class="adm-buttons">

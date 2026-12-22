@@ -4,6 +4,7 @@
 //   prix: [35000, 25000]             → pizza GM (grand modèle) / MM (moyen modèle)
 //   variantes: [["Sucrée", 12000]]   → plusieurs versions d'un même plat
 //   apartir: true                    → « à partir de »
+//   suggere: true                    → proposé dans le panier (« Ça irait bien avec… »)
 import { donnees, CATEGORIES } from "./source.js";
 
 const data = donnees.menu;
@@ -20,6 +21,7 @@ function plat(p) {
   else if (p.prix_gm || p.prix_mm) o.prix = [Number(p.prix_gm), Number(p.prix_mm)];
   else o.prix = Number(p.prix);
   if (p.apartir) o.apartir = true;
+  if (p.suggere) o.suggere = true;
   return o;
 }
 
@@ -37,3 +39,19 @@ export function desPrix(plats) {
   return `${tous.every((n) => n === min) ? "" : "dès "}${f} Ar`;
 }
 export const trouver = (cat, nom) => menu[cat]?.find((p) => p.nom === nom);
+
+// Les boutons d'ajout d'un plat : [option, prix] pour chaque taille ou version.
+export function choixDe(p) {
+  if (Array.isArray(p.prix)) return [["GM", p.prix[0]], ["MM", p.prix[1]]];
+  if (p.variantes) return p.variantes;
+  return [[null, p.prix]];
+}
+
+// Retrouve un plat (et sa catégorie) d'après son nom.
+export function platParNom(nom) {
+  for (const c of categories) {
+    const p = menu[c].find((x) => x.nom === nom);
+    if (p) return { ...p, categorie: c };
+  }
+  return null;
+}

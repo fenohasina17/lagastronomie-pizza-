@@ -2,11 +2,14 @@
 import { ref, computed, watch, nextTick } from "vue";
 import { restos } from "../data/restos.js";
 import { prix } from "../format.js";
+import { choixDe } from "../data/carte.js";
+import { enregistrerCommande } from "../data/journal.js";
 import { distanceKm, formatDistance, maPosition } from "../geo.js";
 import { fraisPour, RAYON_MAX, tarifsLisibles } from "../data/livraison.js";
 import {
   lignes, total, prixIndicatif, nbArticles, resto, restoId, client, position, ouvert, depuisResto,
   livraison, totalAvecLivraison, etatResto, restoOuvert, joindrePosition,
+  suggestions, tailleAuDessus, passerEnGM, ajouter, donneesCommande,
   changerQte, vider, lienWhatsApp, lienSms, lienAppel, telephoneLisible,
 } from "../stores/commande.js";
 
@@ -81,6 +84,7 @@ function envoyer(canal = "whatsapp") {
     return;
   }
   if (!restoOuvert.value) return;
+  enregistrerCommande(donneesCommande(canal));
   if (canal === "sms") location.href = lienSms();
   else window.open(lienWhatsApp(), "_blank", "noopener");
   envoye.value = canal;
@@ -144,8 +148,26 @@ const suivant = computed(() => etape.value === 0 && lignes.value.length);
               <button type="button" :aria-label="`Ajouter un ${l.nom}`" @click="changerQte(l.id, 1)">+</button>
             </span>
             <span class="panier-prix">{{ l.apartir ? "dès " : "" }}{{ prix(l.qte * l.prix) }}</span>
+            <button v-if="tailleAuDessus(l)" type="button" class="upsize" @click="passerEnGM(l.id)">
+              <span aria-hidden="true">⬆</span> Passer {{ l.qte > 1 ? `les ${l.qte}` : "" }} en grand modèle (GM) : <b>+{{ prix(tailleAuDessus(l).ecart) }} Ar</b>
+            </button>
           </li>
         </ul>
+        <div v-if="suggestions.length" class="extras">
+          <p class="extras-titre">Ça irait bien avec…</p>
+          <ul>
+            <li v-for="p in suggestions" :key="p.nom">
+              <span class="extras-nom">{{ p.nom }}<small v-if="p.souvent">souvent pris ensemble</small></span>
+              <span class="extras-boutons">
+                <button v-for="[option, montant] in choixDe(p)" :key="option ?? 'unique'" type="button"
+                        :aria-label="`Ajouter ${p.nom}${option ? ` ${option}` : ''}, ${prix(montant)} ariary`"
+                        @click="ajouter(p, option, montant, 'suggestion')">
+                  + {{ option ? `${option} · ` : "" }}{{ prix(montant) }} Ar
+                </button>
+              </span>
+            </li>
+          </ul>
+        </div>
       </section>
 
       <!-- ===== 2. Restaurant ===== -->

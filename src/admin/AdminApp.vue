@@ -8,6 +8,7 @@ import MenuAdmin from "./components/MenuAdmin.vue";
 import RestaurantsAdmin from "./components/RestaurantsAdmin.vue";
 import ReglagesAdmin from "./components/ReglagesAdmin.vue";
 import HistoriqueAdmin from "./components/HistoriqueAdmin.vue";
+import StatsAdmin from "./components/StatsAdmin.vue";
 
 const session = ref(null);
 const admin = ref(null);          // null = en cours de vérification, true / false ensuite
@@ -18,6 +19,7 @@ const choisirMotDePasse = ref(typeLien === "invite" || typeLien === "recovery");
 const onglets = [
   { id: "menu", label: "Menu et prix" },
   { id: "restos", label: "Restaurants" },
+  { id: "stats", label: "Statistiques" },
   { id: "reglages", label: "Réglages" },
   { id: "historique", label: "Historique" },
 ];
@@ -85,6 +87,7 @@ const deconnecter = () => supabase.auth.signOut();
         </nav>
         <MenuAdmin v-if="onglet === 'menu'" />
         <RestaurantsAdmin v-else-if="onglet === 'restos'" />
+        <StatsAdmin v-else-if="onglet === 'stats'" />
         <ReglagesAdmin v-else-if="onglet === 'reglages'" />
         <HistoriqueAdmin v-else />
       </template>

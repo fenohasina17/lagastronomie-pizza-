@@ -45,7 +45,8 @@
     },
     {
       "nom": "Frites",
-      "prix": 4000
+      "prix": 4000,
+      "suggere": true
     },
     {
       "nom": "Pack Bomba",

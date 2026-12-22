@@ -4,7 +4,8 @@
     {
       "nom": "Jus naturel",
       "tag": "Maison",
-      "prix": 3500
+      "prix": 3500,
+      "suggere": true
     },
     {
       "nom": "Jus en bouteille",
@@ -13,7 +14,8 @@
     },
     {
       "nom": "Milk-shake",
-      "prix": 7000
+      "prix": 7000,
+      "suggere": true
     },
     {
       "nom": "Smoothie",

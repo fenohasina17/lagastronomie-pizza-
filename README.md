@@ -32,10 +32,15 @@ src/
   data/restaurants.json    restaurants et numéros de secours
   data/carte.js, restos.js mise en forme des données pour les composants
   data/villes.js           position des épingles sur la carte de Madagascar
+  data/journal.js          enregistre les commandes envoyées (statistiques, sans donnée personnelle)
+  stores/assistant.js      conversation avec l'assistant IA (côté navigateur)
   admin/                   l'application d'administration (Vue + Supabase)
   supabase.config.js       adresse et clé publique du projet Supabase
 supabase/schema.sql        tables, droits et historique de la base
 supabase/seed.sql          menu et restaurants de départ
+supabase/migrations/       mises à jour de la base, à exécuter une fois (voir plus bas)
+netlify/functions/         fonction serveur de l'assistant IA (/api/assistant)
+netlify/assistant/         carte, règles et outils « panier » de l'assistant
   stores/menu.js           catégorie du menu affichée (partagée entre sections)
   directives/              v-reveal (apparition au scroll), v-tilt (inclinaison 3D)
   composables/             useScrollFrame (effets liés au défilement)
@@ -49,7 +54,10 @@ supabase/seed.sql          menu et restaurants de départ
 | Les plats, les prix, les notes sous le menu | **/admin/** → Menu et prix |
 | Les restaurants, leur position GPS, leurs numéros | **/admin/** → Restaurants |
 | Les numéros WhatsApp et téléphone généraux | **/admin/** → Réglages |
+| Les produits proposés dans le panier (« Ça irait bien avec… ») | **/admin/** → Menu et prix → Modifier → « Proposer dans le panier » |
 | Les frais de livraison par distance, les horaires d'ouverture | **/admin/** → Réglages (horaires particuliers : fiche du restaurant) |
+| Allumer ou éteindre l'assistant IA | **/admin/** → Réglages → Assistant de commande |
+| Ce que l'assistant a le droit de dire ou de faire | `netlify/assistant/coeur.mjs` |
 | Placer à la main l'épingle ou l'étiquette d'une ville | `src/data/villes.js` (une nouvelle ville est placée automatiquement) |
 | Le message de commande envoyé sur WhatsApp | `src/stores/commande.js` |
 | Le texte d'une section | `src/components/<Section>.vue` |
@@ -59,13 +67,41 @@ supabase/seed.sql          menu et restaurants de départ
 
 ## Commande en ligne
 
-Le client remplit son panier depuis le menu, choisit un restaurant (le site lui propose les plus proches s'il accepte d'être localisé, sinon il choisit sa ville), puis donne son adresse de livraison. Le site ouvre alors WhatsApp avec la commande déjà rédigée, adressée au numéro du restaurant choisi ; le client n'a plus qu'à appuyer sur Envoyer. Les clients sans WhatsApp peuvent envoyer la même commande par SMS (l'application Messages s'ouvre avec le texte prêt) ou appeler le restaurant. Paiement à la livraison. Aucun serveur n'est nécessaire.
+Le client remplit son panier depuis le menu, choisit un restaurant (le site lui propose les plus proches s'il accepte d'être localisé, sinon il choisit sa ville), puis donne son adresse de livraison. Le site ouvre alors WhatsApp avec la commande déjà rédigée, adressée au numéro du restaurant choisi ; le client n'a plus qu'à appuyer sur Envoyer. Les clients sans WhatsApp peuvent envoyer la même commande par SMS (l'application Messages s'ouvre avec le texte prêt) ou appeler le restaurant. Paiement à la livraison. Aucun serveur n'est nécessaire (sauf pour l'assistant IA, facultatif).
 
 **Frais de livraison** : calculés selon la distance à vol d'oiseau entre le restaurant et la position du client (par défaut 3 000 Ar jusqu'à 1 km, 5 000 Ar jusqu'à 3 km, 7 000 Ar jusqu'à 5 km ; au-delà, à convenir par téléphone). Sans position partagée, le client voit les tarifs et le restaurant confirme les frais. Le montant et le total sont écrits dans le message de commande.
+
+**Ventes additionnelles** : dans le panier, le site propose jusqu'à 3 produits marqués « suggéré » dans l'admin (une boisson, un accompagnement, un dessert… en priorité ceux d'une catégorie absente du panier), et propose de passer une pizza MM en GM en affichant la différence de prix.
+
+**Souvent pris ensemble** : dès qu'une paire de plats a été commandée au moins 3 fois en 90 jours, le panier la propose en premier (avec la mention « souvent pris ensemble »), avant les produits marqués « suggéré ».
 
 **Horaires** : chaque restaurant affiche « Ouvert · ferme à 21h » ou « Fermé · ouvre à 10h » (heure de Madagascar). Hors horaires, il ne peut pas être choisi et la commande ne part pas.
 
 À compléter depuis **/admin/ → Restaurants** : le numéro WhatsApp et le téléphone de chaque restaurant (sinon les commandes partent sur les numéros généraux), et leur vraie position GPS (les positions de départ sont approximatives, au centre du quartier).
+
+## Statistiques
+
+Chaque commande envoyée depuis le site (WhatsApp ou SMS) est enregistrée dans la base, **sans nom, ni téléphone, ni adresse** : restaurant, plats, montant, frais de livraison, et si un plat vient d'une suggestion, d'un passage en GM ou de l'assistant. L'onglet **/admin/ → Statistiques** affiche le nombre de commandes, le panier moyen, les plats et restaurants les plus demandés, les heures de pointe et les plats souvent commandés ensemble. Le site public ne peut qu'ajouter des commandes : seuls les admins peuvent les lire.
+
+Les chiffres sont indicatifs : une commande compte dès que le client appuie sur « Envoyer », même s'il l'annule ensuite par téléphone.
+
+## Assistant de commande (IA)
+
+Une bulle en bas de l'écran permet au client de discuter avec un assistant (Claude, d'Anthropic) : il conseille selon le nombre de personnes et le budget, répond sur le menu, la livraison et les horaires, et **remplit le panier** quand le client accepte. Le client vérifie son panier et envoie la commande lui-même, comme d'habitude. L'assistant ne connaît que la carte, les prix, les restaurants et les réglages de l'admin ; il ne reçoit ni le nom ni le téléphone du client.
+
+La clé Anthropic reste sur le serveur (fonction Netlify `/api/assistant`) : elle n'est jamais dans le code du site. Le serveur vérifie chaque plat et chaque prix avant de toucher au panier.
+
+### Mise en route (une seule fois)
+
+1. **Compte Anthropic** : créer un compte sur [platform.claude.com](https://platform.claude.com) (Claude Console, distinct de claude.ai), puis ajouter des crédits dans Billing.
+2. **Limiter la dépense** : dans les réglages de la Console (Limits), fixer une limite mensuelle (par exemple 20 $). Au-delà, l'assistant affiche « indisponible » et le site continue de fonctionner.
+3. **Créer une clé** : API Keys → Create Key. La copier (elle ne s'affiche qu'une fois) et ne la mettre **nulle part ailleurs** que dans Netlify.
+4. **La donner à Netlify** : Site configuration → Environment variables → Add a variable → nom `ANTHROPIC_API_KEY`, valeur : la clé. Puis Deploys → Trigger deploy.
+5. **Allumer l'assistant** : **/admin/** → Réglages → cocher « Afficher l'assistant sur le site » → Enregistrer. Décocher pour l'éteindre immédiatement.
+
+**Coût** : modèle Claude Opus 5.5 (4 $ par million de jetons lus, 20 $ par million écrits ; la carte est mise en cache, ce qui divise son coût par 20). Compter quelques centimes de dollar par conversation ; le détail est dans la Console Anthropic → Usage. Pour payer moins, on peut passer au modèle Claude Haiku 5.5 (environ 40 fois moins cher, un peu moins fin) en changeant `MODELE` dans `netlify/assistant/coeur.mjs`. Si le modèle refuse une demande, l'API essaie automatiquement un autre modèle (option « fallbacks »).
+
+**Limites prévues** : 600 caractères par message, 15 messages par conversation, 40 messages par visiteur toutes les 10 minutes. En local (`npm run dev`), ajouter `?assistant` à l'adresse affiche la bulle ; la fonction serveur, elle, ne tourne que sur Netlify (ou avec `netlify dev`).
 
 ## Interface admin
 
